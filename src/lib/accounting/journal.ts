@@ -50,6 +50,7 @@ export const ACCOUNTS = {
   cogs: "5000",
   dropshipCogs: "5010",
   shrinkage: "5020",
+  courierExpense: "5300",
   loyaltyExpense: "5500",
 } as const;
 

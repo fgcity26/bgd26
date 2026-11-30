@@ -34,7 +34,9 @@ consent, delivery receipts and a durable retry queue — is complete and approve
 (27 Nov 2026); live sends wait only for Meta credentials and approved templates,
 while the local simulator works today. Phase 3 module 4d — self-service customer
 password reset over a WhatsApp code — is complete and approved (27 Nov 2026);
-the local simulator works today. See `docs/PHASE_2_STATUS.md`.
+the local simulator works today. Phase 3 module 8b — COD dropshipping with a
+supplier net-margin remittance — is built and awaiting owner approval
+(30 Nov 2026). See `docs/PHASE_2_STATUS.md`.
 
 ## Requirements
 
@@ -270,21 +272,36 @@ to the sale and to the exact sale line, and it has no warehouse.
 
 The console at `/purchases/dropship` lists supplier orders with open, in-transit
 and delivered counts. A supplier order moves draft, sent, confirmed, shipped and
-delivered; it can be cancelled only before shipping. Shipping is refused while
-the customer still owes money, because dropship is prepaid only. Marking the
-supplier order shipped posts **DR `5010` Dropship Cost of Goods Sold / CR `1300`
-Accounts Payable** once, creates a `DROPSHIP_DIRECT` shipment with no warehouse
-and the supplier's tracking number. The sale becomes ready on the first
-supplier dispatch and shipped only when every live supplier order has shipped;
-delivery closes each parcel and the sale becomes delivered and fulfilled when
-the last one arrives.
+delivered; it can be cancelled only before shipping. A prepaid sale must be paid
+before shipping. A COD sale may ship after the supplier confirms when every
+unpaid taka is a COD payment; a pending bKash or bank claim blocks it. Marking
+the supplier order shipped posts **DR `5010` Dropship Cost of Goods Sold / CR
+`1300` Accounts Payable** once, creates a `DROPSHIP_DIRECT` shipment with no
+warehouse and the supplier's tracking number. The sale becomes ready on the
+first supplier dispatch and shipped only when every live supplier order has
+shipped; delivery closes each parcel and the sale becomes delivered and
+fulfilled when the last one arrives.
+
+For a COD dropship, the supplier's courier collects the cash and the shipment
+carries the amount due. Delivery leaves the COD payment pending. The supplier
+keeps its product cost and the courier fee and sends the shop the remaining
+margin; `/shipping/supplier-remittances` records that payout for one or more
+delivered parcels from the same supplier. The entry verifies the COD payment
+(**DR `1060` / CR `1050`**), then posts **DR cash or bank (net) + DR `1300`
+(supplier cost) + DR `5300` Courier & Delivery Expense (fee) / CR `1060` (gross
+collected)**. The expected net is `gross − cost − fee`; a mismatch, a negative
+margin or a second remittance for the same parcel is refused. The COD balance
+must cover the supplier cost, and an order with two parcels cannot ship on COD,
+because one collection cannot be split.
 
 The supplier order is never received into stock: there is no GRN, no received
 quantity and no inventory movement. The shipping journal is the only cost
 movement, and the supplier's share of `1300` is what the existing settlement
 statement and payables balance read. Standard `/purchases` hides dropship orders;
 `/purchases/[id]` redirects them to their own detail page. `STOCK` can run
-dropship orders, `ACCOUNTANT` can read, and `CASHIER` is refused.
+dropship orders, `ACCOUNTANT` can read, and `CASHIER` is refused. On the shipping
+side, `STOCK` can post a supplier remittance, `CASHIER` can read the waiting
+list, and `ACCOUNTANT` is refused.
 
 ## Counter, orders and payments
 
@@ -642,7 +659,7 @@ pins functions to `hnd1` (Tokyo) beside the Supabase project.
 | `npm run db:local:detach` | Same, in the background |
 | `npm run env:setup` | Interactive `.env.local` writer |
 | `npm run secrets:init` | Generate missing app secrets (`AUTH_SECRET`, pepper, …) |
-| `npm test` | Unit + database tests for auth, RBAC, pricing, media, CRM, CMS, inventory, purchasing, supplier settlement, production, dropshipping, sales, accounting, loyalty, the storefront, customer accounts, shipping, the financial statements and the AI assistant (serial, for PGlite) |
+| `npm test` | Unit + database tests for auth, RBAC, pricing, media, CRM, CMS, inventory, purchasing, supplier settlement, production, dropshipping (prepaid and COD remittance), sales, accounting, loyalty, the storefront, customer accounts, shipping, the financial statements and the AI assistant (serial, for PGlite) |
 | `npm run verify:auth` | HTTP auth checks against a running `npm start` |
 | `npm run verify:catalog` | HTTP catalog + media checks against a running `npm start` |
 | `npm run verify:crm` | HTTP CRM/CMS checks against a running `npm start` |
@@ -651,6 +668,7 @@ pins functions to `hnd1` (Tokyo) beside the Supabase project.
 | `npm run verify:purchasing-settlement` | HTTP supplier payment, return, refund, statement and permission checks against a running `npm start` |
 | `npm run verify:production` | HTTP production job, design approval, material issue, completion, cancellation and permission checks against a running `npm start` |
 | `npm run verify:dropship` | HTTP dropship list, detail, supplier-order transitions, direct shipment, cost of goods sold, prepaid guard and permission checks against a running `npm start` |
+| `npm run verify:dropship-cod` | HTTP COD dropship ship gate, pending payment, supplier net-margin remittance, clearing/payable journal, double-remittance refusal and permission checks against a running `npm start` |
 | `npm run verify:account` | HTTP customer login redirects, account dashboard, order history, ownership isolation, addresses, points, profile, token separation and account-aware checkout checks against a running `npm start` |
 | `npm run verify:ai` | HTTP assistant access, provider/guardrail state, product, delivery and order answers, draft inertness, conversion and audit masking checks against a running `npm start` |
 | `npm run verify:orders` | HTTP till, order, payment, refund and shift checks against a running `npm start` |
@@ -665,13 +683,13 @@ pins functions to `hnd1` (Tokyo) beside the Supabase project.
 | `npm run sample:catalog:archive` | Archive the sample products (stock and media are retained) |
 | `npm run sample:images` | Re-render the placeholder product photos into `prisma/sample-images` |
 | `npm run env:check` | Validate `.env.local` without printing secrets |
-| `npm run schema:check` | Offline structural validator (90 tables / 81 enums) |
+| `npm run schema:check` | Offline structural validator (96 tables / 83 enums) |
 
 ## Layout
 
 ```text
 prisma/
-  schema.prisma                90 tables, 81 enums — the source of truth
+  schema.prisma                96 tables, 83 enums — the source of truth
   migrations/
     20261115090000_init/       generated DDL for the whole schema
     20261115090100_invariants/ CHECK constraints, partial indexes, triggers
@@ -683,6 +701,7 @@ prisma/
     20261119220000_dropship_shipments/ one live direct shipment per supplier
     20261120090000_customer_accounts/ storefront password, lockout and claim columns
     20261122090000_ai_assistant/ assistant message/token counters and user timeline index
+    20261129100000_supplier_cod_remittance/ COD dropship payout, items and destination enum
   seed.ts                      idempotent reference data
 prisma.config.ts               Prisma 7 CLI config (loads .env.local)
 src/
@@ -701,7 +720,7 @@ src/
     (admin)/accounting/        trial balance, accounts, ledger, journals, expenses
     (admin)/accounting/reports/ profit and loss, balance sheet, cash flow
     (admin)/loyalty/           loyalty overview and per-customer points ledger
-    (admin)/shipping/          shipments, booking, couriers and COD remittance
+    (admin)/shipping/          shipments, booking, couriers, COD remittance and dropship COD
     (storefront)/              public home, shop, product, cart, checkout, order, track
     (storefront)/account/      login, register, dashboard, orders, addresses, points, profile
     api/storefront/            cart-count and coupon preview endpoints
@@ -745,7 +764,7 @@ src/
   lib/loyalty/                 points rules, ledger movements, expiry and journals
   lib/storefront/              public catalogue, cart, coupons, guest checkout and order access
   lib/customer-auth/           customer session, registration/claim, addresses and own orders
-  lib/shipping/                couriers, consignments, tracking, order sync and COD remittance
+  lib/shipping/                couriers, consignments, tracking, order sync, COD and supplier COD remittance
   lib/media/                   validation, dimensions, zero-transform service
   lib/db.ts                    Prisma client + pg driver adapter
   lib/env.ts                   validated server environment
@@ -760,6 +779,7 @@ scripts/
   verify-purchasing-settlement.mts HTTP payment, return, refund and statement verification
   verify-production.mts        HTTP production job, design, issue, completion and cancel verification
   verify-dropship.mts          HTTP dropship order, shipment, COGS, prepaid and permission verification
+  verify-dropship-cod.mts      HTTP COD dropship gate, net-margin remittance, journal and permission verification
   verify-account.mts           HTTP account redirects, pages, isolation, tokens and checkout verification
   verify-orders.mts            HTTP till, order, payment, refund and shift verification
   verify-accounting.mts        HTTP trial-balance, journal, ledger and expense verification
@@ -783,6 +803,7 @@ tests/
   purchasing-settlement.test.ts payment cap, return AVCO/journal, refund and statement balance
   production.test.ts           job guard, design flow, issue WIP, completion COGS and cancellation return
   dropship.test.ts             auto supplier orders, grouping, ship COGS, prepaid guard, delivery and cancel
+  dropship-cod.test.ts         COD ship gate, pending payment, net-margin remittance, clearing and double payout
   customer-account.test.ts     registration/claim, lockout, addresses, online redemption and order isolation
   ai-assistant.test.ts         tool allow-list, live lookups, inert draft, conversion, limits and audit masking
 docs/

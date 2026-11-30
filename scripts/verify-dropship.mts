@@ -413,7 +413,7 @@ try {
     await confirmDropshipOrder(unpaidPo.id, owner.id);
     await assert.rejects(
       () => shipDropshipOrder(unpaidPo.id, owner.id),
-      /still due before the supplier ships/i,
+      /only a cash-on-delivery balance can ship/i,
     );
     const stored = await prisma.purchaseOrder.findUniqueOrThrow({
       where: { id: unpaidPo.id },

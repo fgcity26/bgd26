@@ -65,6 +65,18 @@ export default async function RemittancesPage() {
         <ShippingNav />
       </header>
 
+      <p className="rounded-xl bg-slate-100 px-4 py-3 text-sm text-ink-700">
+        Selling a dropship item on cash on delivery? The supplier collects the cash and
+        remits your margin on{" "}
+        <Link
+          href="/shipping/supplier-remittances"
+          className="font-semibold text-brand-700 hover:underline"
+        >
+          Dropship COD
+        </Link>
+        .
+      </p>
+
       <section className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-2xl bg-white p-4 ring-1 ring-slate-200">
           <p className="text-xs font-medium uppercase tracking-wide text-ink-500">

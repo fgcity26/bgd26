@@ -2,7 +2,7 @@
 """Structural validator for the bgd26 Prisma schema (no Prisma CLI needed).
 
 Usage: python3 scripts/check-schema.py [path/to/schema.prisma]
-Checks: 84 required tables, field/type validity, every relation has a matching
+Checks: 96 required tables, field/type validity, every relation has a matching
 back-relation, FK targets are unique, relation optionality, indexes reference
 real columns. Run before every commit that touches the schema.
 """
@@ -20,11 +20,11 @@ REQUIRED = {
     "orders","order_items","order_item_customizations","order_status_history","carts","cart_items","coupons","coupon_redemptions","delivery_zones",
     "payment_requests","payments","payment_transactions","payment_verifications","payment_settlements","payment_audit_logs","refunds","refund_items","refund_transactions",
     "production_jobs","production_job_items","customization_files","design_revisions","design_approvals","production_status_history",
-    "couriers","shipments","shipment_tracking_events",
+    "couriers","shipments","shipment_tracking_events","supplier_cod_remittances","supplier_cod_remittance_items",
     "fiscal_periods","accounts","journal_entries","journal_entry_lines","customer_ledgers","supplier_ledgers","cash_accounts","bank_accounts","expenses",
     "pos_devices","pos_shifts","pos_cash_movements","pos_sync_queue","pos_sync_logs",
-    "whatsapp_conversations","whatsapp_messages","whatsapp_templates","whatsapp_consents","ai_conversation_logs","ai_action_logs",
-    "product_reviews","review_media","wishlists","wishlist_items","newsletter_subscribers","site_pages",
+    "whatsapp_conversations","whatsapp_messages","whatsapp_templates","whatsapp_consents","whatsapp_settings","ai_conversation_logs","ai_action_logs",
+    "product_reviews","review_media","wishlists","wishlist_items","newsletter_subscribers","site_pages","storefront_home","storefront_banners","customer_password_resets",
 }
 
 text = open(PATH, encoding="utf-8").read()

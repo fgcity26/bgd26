@@ -80,6 +80,9 @@ export default async function DropshipOrderDetailPage({
           recipientMobile: true,
           shippingAddress: true,
           dueAmount: true,
+          payments: {
+            select: { method: true, status: true, amount: true },
+          },
           customerNote: true,
         },
       },
@@ -153,8 +156,24 @@ export default async function DropshipOrderDetailPage({
       : Promise.resolve(null),
   ]);
 
-  const due = formatMoney(po.order?.dueAmount ?? 0);
-  const prepaid = Number(po.order?.dueAmount ?? 0) <= 0;
+  const dueAmount = Number(po.order?.dueAmount ?? 0);
+  const due = formatMoney(dueAmount);
+  const prepaid = dueAmount <= 0;
+  const pendingCod = (po.order?.payments ?? [])
+    .filter(
+      (payment) =>
+        payment.method === "COD" && payment.status === "PENDING_VERIFICATION",
+    )
+    .reduce((sum, payment) => sum + Number(payment.amount), 0);
+  const pendingOther = (po.order?.payments ?? [])
+    .filter(
+      (payment) =>
+        payment.method !== "COD" && payment.status === "PENDING_VERIFICATION",
+    )
+    .reduce((sum, payment) => sum + Number(payment.amount), 0);
+  const codBalance = !prepaid && pendingOther <= 0.005 && pendingCod >= dueAmount - 0.005;
+  const codCoversCost = dueAmount >= Number(po.grandTotal) - 0.005;
+  const canShip = prepaid || (codBalance && codCoversCost);
   const address =
     po.order?.shippingAddress && typeof po.order.shippingAddress === "object"
       ? (po.order.shippingAddress as Record<string, unknown>)
@@ -243,10 +262,30 @@ export default async function DropshipOrderDetailPage({
       </p>
 
       {!prepaid && ["DRAFT", "SENT", "CONFIRMED"].includes(po.status) ? (
-        <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
-          ৳{due} is still due on this sale. Dropship is prepaid only — collect the balance before
-          the supplier ships.
-        </p>
+        codBalance && codCoversCost ? (
+          <p className="rounded-2xl bg-brand-50 px-4 py-3 text-sm text-brand-800 ring-1 ring-brand-200">
+            ৳{due} will be collected on delivery (COD). The supplier ships on confirmation;
+            record the net-margin payout under{" "}
+            <Link
+              href="/shipping/supplier-remittances"
+              className="font-semibold underline"
+            >
+              Dropship COD
+            </Link>{" "}
+            after delivery.
+          </p>
+        ) : codBalance ? (
+          <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
+            The COD balance ৳{due} is less than the supplier cost ৳
+            {formatMoney(po.grandTotal)}. The supplier cannot remit a negative margin; take
+            full payment before shipping.
+          </p>
+        ) : (
+          <p className="rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-900 ring-1 ring-amber-200">
+            ৳{due} is still due on this sale. Only a cash-on-delivery balance can ship before
+            payment; collect or verify the other amount first.
+          </p>
+        )
       ) : null}
 
       {po.status === "CANCELLED" ? (
@@ -327,14 +366,14 @@ export default async function DropshipOrderDetailPage({
                 <div className="sm:col-span-2">
                   <button
                     type="submit"
-                    disabled={!prepaid}
+                    disabled={!canShip}
                     className="min-h-11 rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Mark shipped by supplier
                   </button>
                   <p className="mt-1 text-xs text-ink-500">
                     Posts DR 5010 cost of goods sold / CR 1300 supplier payable and moves the sale
-                    to shipped.
+                    to shipped. A COD balance is collected by the courier on delivery.
                   </p>
                 </div>
               </form>

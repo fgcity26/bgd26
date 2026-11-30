@@ -470,7 +470,7 @@ test("shipping is refused while the customer still owes money", async () => {
 
     await assert.rejects(
       () => shipDropshipOrder(po.id, data.actor, {}, tx),
-      /still due before the supplier ships/i,
+      /only a cash-on-delivery balance can ship/i,
     );
     assert.equal(
       (await tx.purchaseOrder.findUniqueOrThrow({ where: { id: po.id } })).status,

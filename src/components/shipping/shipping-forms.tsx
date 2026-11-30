@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
 import {
   addTrackingEventAction,
@@ -8,6 +8,7 @@ import {
   createCourierAction,
   createShipmentAction,
   postCodRemittanceAction,
+  postSupplierCodRemittanceAction,
   updateCourierAction,
   type ShippingFormState,
 } from "@/app/actions/shipping";
@@ -22,17 +23,19 @@ function Submit({
   busy,
   tone = "brand",
   full = false,
+  disabled = false,
 }: {
   idle: string;
   busy: string;
   tone?: "brand" | "danger";
   full?: boolean;
+  disabled?: boolean;
 }) {
   const { pending } = useFormStatus();
   return (
     <button
       type="submit"
-      disabled={pending}
+      disabled={pending || disabled}
       className={`min-h-10 rounded-xl px-4 text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
         tone === "danger" ? "bg-red-600 hover:bg-red-700" : "bg-brand-600 hover:bg-brand-700"
       } ${full ? "w-full" : ""}`}
@@ -408,6 +411,198 @@ export function RemittanceForm({
       </p>
       <Message state={state} />
       <Submit idle="Post remittance" busy="Posting…" />
+    </form>
+  );
+}
+
+export type SupplierRemittanceParcel = {
+  shipmentId: string;
+  shipmentNumber: string;
+  orderNumber: string;
+  grossCod: string;
+  supplierCost: string;
+  expectedNet: string;
+  paymentPending: boolean;
+};
+
+/**
+ * Net-margin COD payout for one dropship supplier.
+ *
+ * The gross cash and the supplier's cost come from the parcels, so the only
+ * figures typed in are the courier fee and where the money landed. The amount
+ * received is calculated, which stops a mistyped total from balancing by luck.
+ */
+export function SupplierRemittanceForm({
+  supplierId,
+  parcels,
+}: {
+  supplierId: string;
+  parcels: SupplierRemittanceParcel[];
+}) {
+  const [state, action] = useActionState<ShippingFormState, FormData>(
+    postSupplierCodRemittanceAction,
+    {},
+  );
+  const [selected, setSelected] = useState<string[]>(() =>
+    parcels.map((parcel) => parcel.shipmentId),
+  );
+  const [fee, setFee] = useState("0");
+
+  const chosen = parcels.filter((parcel) => selected.includes(parcel.shipmentId));
+  const gross = chosen.reduce((sum, parcel) => sum + Number(parcel.grossCod), 0);
+  const cost = chosen.reduce((sum, parcel) => sum + Number(parcel.supplierCost), 0);
+  const feeValue = Number(fee);
+  const feeAmount = Number.isFinite(feeValue) && feeValue > 0 ? feeValue : 0;
+  const margin = gross - cost;
+  const feeTooLarge = feeAmount > margin;
+  const expectedNet = Math.max(0, margin - feeAmount);
+
+  function toggle(shipmentId: string, on: boolean) {
+    setSelected((current) =>
+      on
+        ? [...current, shipmentId]
+        : current.filter((value) => value !== shipmentId),
+    );
+  }
+
+  return (
+    <form action={action} className="space-y-3">
+      <input type="hidden" name="supplierId" value={supplierId} />
+      <input type="hidden" name="netReceived" value={expectedNet.toFixed(2)} />
+
+      <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl ring-1 ring-slate-200">
+        {parcels.map((parcel) => {
+          const checked = selected.includes(parcel.shipmentId);
+          return (
+            <li key={parcel.shipmentId}>
+              <label className="flex cursor-pointer items-start gap-3 bg-white px-3 py-3 hover:bg-brand-50/40">
+                <input
+                  type="checkbox"
+                  name="shipmentIds"
+                  value={parcel.shipmentId}
+                  checked={checked}
+                  onChange={(event) => toggle(parcel.shipmentId, event.target.checked)}
+                  className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                />
+                <span className="min-w-0 flex-1">
+                  <span className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-medium text-ink-900">
+                      {parcel.shipmentNumber}
+                    </span>
+                    <span className="text-xs text-ink-500">{parcel.orderNumber}</span>
+                    {parcel.paymentPending ? (
+                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800 ring-1 ring-amber-200">
+                        COD pending
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-medium text-brand-700 ring-1 ring-brand-200">
+                        COD verified
+                      </span>
+                    )}
+                  </span>
+                  <span className="mt-1 grid grid-cols-3 gap-2 text-xs text-ink-500">
+                    <span>
+                      COD{" "}
+                      <strong className="font-semibold text-ink-900">
+                        ৳{formatMoney(parcel.grossCod)}
+                      </strong>
+                    </span>
+                    <span>
+                      Cost{" "}
+                      <strong className="font-semibold text-ink-900">
+                        ৳{formatMoney(parcel.supplierCost)}
+                      </strong>
+                    </span>
+                    <span>
+                      Net{" "}
+                      <strong className="font-semibold text-ink-900">
+                        ৳{formatMoney(parcel.expectedNet)}
+                      </strong>
+                    </span>
+                  </span>
+                </span>
+              </label>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className={label}>
+          Courier fee (deducted)
+          <input
+            name="courierFee"
+            required
+            inputMode="decimal"
+            value={fee}
+            onChange={(event) => setFee(event.target.value)}
+            placeholder="0.00"
+            className={input}
+          />
+        </label>
+        <label className={label}>
+          Paid into
+          <select name="destination" defaultValue="BANK" className={input}>
+            <option value="BANK">Bank account</option>
+            <option value="CASH">Cash drawer</option>
+          </select>
+        </label>
+        <label className={label}>
+          Received date
+          <input name="receivedAt" type="date" className={input} />
+        </label>
+        <label className={label}>
+          Reference
+          <input
+            name="reference"
+            maxLength={120}
+            placeholder="Bank txn / payout advice"
+            className={input}
+          />
+        </label>
+        <label className={`${label} sm:col-span-2`}>
+          Note
+          <input name="note" maxLength={200} placeholder="Optional" className={input} />
+        </label>
+      </div>
+
+      <dl className="grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-sm sm:grid-cols-4">
+        <div>
+          <dt className="text-xs text-ink-500">Gross COD</dt>
+          <dd className="font-semibold">৳{formatMoney(gross)}</dd>
+        </div>
+        <div>
+          <dt className="text-xs text-ink-500">Supplier cost</dt>
+          <dd className="font-semibold">৳{formatMoney(cost)}</dd>
+        </div>
+        <div>
+          <dt className="text-xs text-ink-500">Courier fee</dt>
+          <dd className="font-semibold">৳{formatMoney(feeAmount)}</dd>
+        </div>
+        <div>
+          <dt className="text-xs text-ink-500">Amount received</dt>
+          <dd className="font-semibold text-brand-700">৳{formatMoney(expectedNet)}</dd>
+        </div>
+      </dl>
+
+      {feeTooLarge ? (
+        <p className="text-xs font-medium text-red-700">
+          The courier fee is larger than the ৳{formatMoney(Math.max(0, margin))} margin.
+        </p>
+      ) : (
+        <p className="text-xs text-ink-500">
+          Posting debits cash or bank and 1300 Accounts Payable, debits 5300 Courier
+          &amp; Delivery Expense for the fee, and clears 1060 Courier COD Clearing. Any
+          pending COD payment on these parcels is verified in the same entry.
+        </p>
+      )}
+
+      <Message state={state} />
+      <Submit
+        idle="Post supplier remittance"
+        busy="Posting…"
+        disabled={chosen.length === 0 || feeTooLarge}
+      />
     </form>
   );
 }

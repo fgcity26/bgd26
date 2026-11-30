@@ -16,6 +16,10 @@ import {
   ShippingError,
   updateCourier,
 } from "@/lib/shipping/service";
+import {
+  postSupplierCodRemittance,
+  SupplierCodRemittanceError,
+} from "@/lib/shipping/supplier-remittance";
 
 /**
  * Shipping actions: validate, authorise, call one service, audit, revalidate.
@@ -41,6 +45,7 @@ function checked(formData: FormData, key: string): boolean {
 
 function explain(error: unknown): string {
   if (error instanceof ShippingError) return error.message;
+  if (error instanceof SupplierCodRemittanceError) return error.message;
   if (error instanceof z.ZodError) {
     return error.issues[0]?.message ?? "Check the form and try again.";
   }
@@ -318,6 +323,91 @@ export async function postCodRemittanceAction(
     revalidatePath("/shipping/remittances");
     revalidatePath("/accounting");
     return { success: `COD remittance posted for ৳${result.amount.toFixed(2)}.` };
+  } catch (error) {
+    return { error: explain(error) };
+  }
+}
+
+const supplierRemittanceSchema = z.object({
+  supplierId: z.string().trim().min(1, "Choose a supplier."),
+  shipmentIds: z.array(z.string().trim().min(1)).min(1, "Choose at least one delivered parcel."),
+  courierFee: z
+    .string()
+    .trim()
+    .regex(/^\d{1,11}(\.\d{1,2})?$/, "Enter the courier fee with up to two decimals."),
+  netReceived: z
+    .string()
+    .trim()
+    .regex(/^\d{1,11}(\.\d{1,2})?$/, "Enter the amount received with up to two decimals."),
+  destination: z.enum(["CASH", "BANK"]),
+  reference: z.string().trim().max(120).optional(),
+  receivedAt: z.string().trim().optional(),
+  note: z.string().trim().max(200).optional(),
+});
+
+/**
+ * Record a supplier's net COD payout for delivered dropship parcels. The gross
+ * COD and supplier cost are read from the database; only the courier fee and the
+ * amount actually received are typed in.
+ */
+export async function postSupplierCodRemittanceAction(
+  _previous: ShippingFormState,
+  formData: FormData,
+): Promise<ShippingFormState> {
+  const session = await requirePermission("shipment.approve");
+
+  try {
+    const input = supplierRemittanceSchema.parse({
+      supplierId: text(formData, "supplierId"),
+      shipmentIds: formData.getAll("shipmentIds").map((value) => String(value)),
+      courierFee: text(formData, "courierFee"),
+      netReceived: text(formData, "netReceived"),
+      destination: text(formData, "destination") || "BANK",
+      reference: text(formData, "reference"),
+      receivedAt: text(formData, "receivedAt"),
+      note: text(formData, "note"),
+    });
+    const receivedAt = input.receivedAt ? new Date(input.receivedAt) : null;
+    if (receivedAt && Number.isNaN(receivedAt.getTime())) {
+      return { error: "Enter a valid received date." };
+    }
+
+    const result = await postSupplierCodRemittance({
+      supplierId: input.supplierId,
+      shipmentIds: input.shipmentIds,
+      courierFee: input.courierFee,
+      netReceived: input.netReceived,
+      destination: input.destination,
+      reference: input.reference || null,
+      receivedAt,
+      note: input.note || null,
+      actorUserId: session.user.id,
+    });
+
+    await audit({
+      actorUserId: session.user.id,
+      action: "shipment.supplier_cod.remitted",
+      entityType: "supplier_cod_remittance",
+      entityId: result.id,
+      metadata: {
+        remittanceNumber: result.remittanceNumber,
+        supplierId: input.supplierId,
+        grossCod: result.grossCod.toFixed(2),
+        supplierCost: result.supplierCost.toFixed(2),
+        courierFee: result.courierFee.toFixed(2),
+        netReceived: result.netReceived.toFixed(2),
+        parcels: result.parcelCount,
+      },
+      ...(await requestMeta()),
+    });
+
+    revalidatePath("/shipping/supplier-remittances");
+    revalidatePath("/shipping/remittances");
+    revalidatePath("/shipping");
+    revalidatePath("/accounting");
+    return {
+      success: `${result.remittanceNumber} · ৳${result.netReceived.toFixed(2)} received for ${result.parcelCount} parcel${result.parcelCount === 1 ? "" : "s"}.`,
+    };
   } catch (error) {
     return { error: explain(error) };
   }

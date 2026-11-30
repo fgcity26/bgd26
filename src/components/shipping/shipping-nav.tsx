@@ -7,7 +7,31 @@ const ITEMS = [
   { href: "/shipping", label: "Shipments", labelBn: "চালান" },
   { href: "/shipping/couriers", label: "Couriers", labelBn: "কুরিয়ার" },
   { href: "/shipping/remittances", label: "COD remittance", labelBn: "সিওডি জমা" },
+  {
+    href: "/shipping/supplier-remittances",
+    label: "Dropship COD",
+    labelBn: "ড্রপশিপ সিওডি",
+  },
 ] as const;
+
+const SECTION_PATHS = ITEMS.filter((item) => item.href !== "/shipping").map(
+  (item) => item.href,
+);
+
+function isActive(href: string, pathname: string): boolean {
+  if (href === "/shipping") {
+    if (pathname === "/shipping") return true;
+    // A shipment detail is `/shipping/<id>`, but a section root must light up
+    // its own tab instead of also lighting up Shipments.
+    return (
+      pathname.startsWith("/shipping/") &&
+      !SECTION_PATHS.some(
+        (path) => pathname === path || pathname.startsWith(`${path}/`),
+      )
+    );
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function ShippingNav() {
   const pathname = usePathname();
@@ -15,10 +39,7 @@ export function ShippingNav() {
     <nav aria-label="Shipping sections" className="overflow-x-auto">
       <ul className="flex gap-1">
         {ITEMS.map((item) => {
-          const active =
-            item.href === "/shipping"
-              ? pathname === "/shipping" || /^\/shipping\/[^/]+$/.test(pathname)
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
+          const active = isActive(item.href, pathname);
           return (
             <li key={item.href} className="shrink-0">
               <Link

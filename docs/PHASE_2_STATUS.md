@@ -108,6 +108,18 @@ customer and ten an hour per IP, an unknown number gets the same screen as a
 real one, and a successful reset ends older customer sessions. A stopped
 marketing consent does not block a code the customer asked for.
 
+**Phase 3 module 8b built (30 November 2026), awaiting owner approval.** COD
+dropshipping now uses a net-margin remittance. A COD dropship may ship once the
+supplier confirms, as long as every unpaid taka is a COD payment and the balance
+covers the supplier cost; a pending bKash or bank claim still blocks it. Delivery leaves the COD payment pending.
+When the supplier sends the margin, one entry verifies the payment, clears
+`1060 Courier COD Clearing` and `1300 Accounts Payable`, debits cash or bank for
+the net received, and debits `5300 Courier & Delivery Expense` for the courier
+fee. The expected net is `gross COD − supplier cost − fee`; a mismatch, a
+negative margin or a second remittance for the same parcel is refused. One order
+with two parcels is refused at shipping, because a single COD collection cannot
+be split.
+
 ## Module 1 — scaffold, database, seed
 
 | Area | Detail |
@@ -1202,15 +1214,15 @@ npm run typecheck / lint / build      → clean (88 routes)
 
 | Area | Detail |
 | --- | --- |
-| Scope | A dropship variant is sold but never stocked: the supplier ships straight to the customer. The sale raises the supplier order, the console drives it, and the supplier is paid through the existing settlement statement. No supplier portal, no automatic courier API call and no COD dropship yet. |
+| Scope | A dropship variant is sold but never stocked: the supplier ships straight to the customer. The sale raises the supplier order, the console drives it, and the supplier is paid through the existing settlement statement. No supplier portal and no automatic courier API call. COD dropship was added in module 8b (30 November 2026). |
 | Creation | `createDropshipOrdersForOrder` runs inside the sale transaction. It reads the order's `DROPSHIP` lines, groups them by `dropshipSupplierId` and creates one `DROPSHIP` purchase order per supplier with `warehouseId: null`. A line without a supplier stops the whole sale. |
 | Grouping | One supplier order per supplier per sale, enforced by the partial unique index `uq_dropship_order_supplier` on `(orderId, supplierId) WHERE poType = 'DROPSHIP'`. Calling creation twice creates nothing new. Each supplier line keeps `orderItemId`, so the sale line and the supplier line stay linked. |
 | Shipments per sale | One live `DROPSHIP_DIRECT` shipment per supplier, enforced by `uq_shipment_active_dropship` on `(orderId, supplierId)`. Normal outbound shipments keep the stricter one-per-order index. |
 | Cost | The line cost is `variant.dropshipCost`, falling back to the recorded cost price. It is snapshotted into `PurchaseItem.unitCost` and `lineTotal` at sale time, so a later catalogue price change does not rewrite a committed supplier order. The purchase order total is the payable. |
 | Status flow | `DRAFT → SENT → CONFIRMED → SHIPPED → DELIVERED`. `CANCELLED` is reachable from draft, sent or confirmed. Standard purchase statuses (`PARTIALLY_RECEIVED`, `RECEIVED`, `CLOSED`) never apply. The flow is one table (`DROPSHIP_TRANSITIONS`), so the screen and the service cannot disagree. |
-| Prepaid guard | Shipping is refused while the sale still has `dueAmount > 0`. A cash-on-delivery dropship would ask the supplier to extend credit and there is no COD remittance path for a direct supplier shipment yet, so dropship is prepaid only. |
+| Prepaid guard | Prepaid dropship shipping is refused while the sale still has `dueAmount > 0`. A COD dropship has its own gate in module 8b: it may ship when every unpaid taka is a COD payment. |
 | Cost of goods sold | Shipping posts DR `5010 Dropship Cost of Goods Sold` / CR `1300 Accounts Payable` with the supplier id and `source: DROPSHIP_COGS`, `referenceType: "purchase_order"`. It checks for an existing posted entry first, so the cost is recognised once. |
-| Shipment | Shipping creates a `DROPSHIP_DIRECT` shipment with `warehouseId: null`, the supplier id, the supplier's tracking number and a `PICKED_UP` event. The sale is walked to `READY_TO_SHIP` on the first supplier dispatch and only moves to `SHIPPED` once every live supplier order has shipped. Cash collected on delivery is zero because the sale is prepaid. |
+| Shipment | Shipping creates a `DROPSHIP_DIRECT` shipment with `warehouseId: null`, the supplier id, the supplier's tracking number and a `PICKED_UP` event. The sale is walked to `READY_TO_SHIP` on the first supplier dispatch and only moves to `SHIPPED` once every live supplier order has shipped. Cash collected is zero on a prepaid sale; module 8b sets it to the amount due on a COD sale. |
 | Delivery | Marking delivered appends a `DELIVERED` tracking event and closes that parcel directly; it does not reuse `addTrackingEvent`, which would move the whole sale. The supplier order becomes `DELIVERED`. The sale moves to `DELIVERED` and fulfilment to `FULFILLED` only once every live supplier order has arrived. A sale split across suppliers therefore waits for the last parcel. |
 | Cancellation | A supplier order can be cancelled before it ships. Cancelling the sale cancels every draft, sent or confirmed dropship order in the same transaction; once any supplier order is shipped or delivered, the sale refuses cancellation and a return is the path. No journal is reversed because none was posted. |
 | Payable | The supplier order is never received into stock, so no GRN, no `receivedQty` and no inventory movement. The shipping journal credits `1300` with the supplier id, which is exactly what `supplierPayable` and the supplier statement already read. |
@@ -1275,9 +1287,10 @@ npm run typecheck / lint / build      → clean (90 routes)
 5. **No GRN and no received quantity.** Receiving a dropship line into a
    warehouse would create stock that was never on the shelf. The purchase order
    is the payable, and the shipping journal is the only cost movement.
-6. **Prepaid only for now.** The supplier must not carry the customer's credit
-   risk, and there is no COD remittance path for a direct shipment. Cash on
-   delivery remains available for stocked orders through the normal courier.
+6. **Prepaid first, COD later.** The original build refused shipping while any
+   money was due, because there was no COD remittance path for a direct
+   shipment. Module 8b adds that path for a single-parcel COD order; the
+   prepaid rule still applies to every other dropship sale.
 7. **Cancellation stops at shipment.** Before shipping, the supplier order is
    still a promise and can be pulled back with no journal. After shipping, the
    parcel exists and the return flow must decide what happens to goods and money.
@@ -1286,6 +1299,74 @@ npm run typecheck / lint / build      → clean (90 routes)
    shipped or delivered only when all live supplier orders reach that state.
    Closing the sale on the first parcel would tell the customer that everything
    had arrived while another supplier was still preparing the rest.
+
+## Phase 3, module 8b — COD dropship remittance (built 30 November 2026, awaiting approval)
+
+| Area | Detail |
+| --- | --- |
+| Scope | Cash-on-delivery dropshipping on the net-margin model. The supplier's courier collects the cash; the supplier keeps its product cost and the courier fee and sends the shop the remaining margin. The console records that one payout against one or more delivered parcels for the same supplier. |
+| Shipping gate | A COD dropship may ship after the supplier confirms when every unpaid taka is a COD payment and the COD balance covers the supplier cost. A pending bKash, Nagad, card or bank claim blocks shipping, because it is not proof that the supplier will be paid. A fully prepaid dropship still follows the module 8 rule. |
+| COD balance vs cost | Shipping is refused when the amount still due is below the dropship purchase order total. A partial cash payment is allowed only while the remaining COD still covers the supplier's cost, so the supplier never has to remit a negative margin. |
+| One collection | Shipping is refused when the same order has another live shipment or more than one live dropship supplier order. One order carries one COD payment; two parcels would copy the full amount and clear `1060` twice. A mixed COD cart must be paid before shipping. |
+| Shipment amount | `codAmount` is set to the amount still due, so the shipment shows what the courier must collect. Delivery closes the parcel and leaves the COD payment `PENDING_VERIFICATION`; delivery proves arrival, not that the supplier has sent the money. |
+| Eligibility | `eligibleSupplierCodRemittances` lists delivered `DROPSHIP_DIRECT` parcels with `codAmount > 0`, no remittance item, an active supplier, a supplier cost from the live dropship purchase orders, COD payments matching the gross, and no competing live COD shipment on the order. Parcels are grouped by supplier with gross, cost and expected net. |
+| Remittance entry | `postSupplierCodRemittance` verifies each pending COD payment in the same transaction (`DR 1060 / CR 1050`), then posts `DR cash or bank (net) + DR 1300 Accounts Payable (supplier cost) + DR 5300 Courier & Delivery Expense (fee) / CR 1060 (gross collected)`. An already `PAID` COD payment is not verified twice. |
+| Net calculation | Gross COD and supplier cost come from the database. The user types the courier fee and the amount received; the service refuses a net that is not `gross − cost − fee`, a negative margin, or a fee larger than the margin. |
+| Double remittance | `SupplierCodRemittanceItem.shipmentId` is unique. A second remittance for the same parcel is refused by the service and by the database. One remittance may group several delivered parcels for one supplier, matching a bank transfer that covers a batch. |
+| Courier fee | The owner left the fee question unanswered, so the assistant chose to deduct the fee and post it to `5300 Courier & Delivery Expense`. Netting it silently would overstate profit. |
+| Routes | `/shipping/supplier-remittances` lists waiting suppliers and recent payouts. The shipping nav gained **Dropship COD** after **COD remittance**, and `/shipping/remittances` links across. |
+| Permissions | `shipment.read` opens the page; `shipment.approve` posts a remittance. `OWNER`, `MANAGER` and `STOCK` can post; `CASHIER` can read but sees the permission notice; `ACCOUNTANT` is refused the shipping pages. |
+| Schema | `SupplierCodRemittance` (number, supplier, gross, cost, fee, net, destination, reference, note, received date, journal id, actor) and `SupplierCodRemittanceItem` (unique shipment, order, gross, cost); enum `CodRemittanceDestination`. Migration `20261129100000_supplier_cod_remittance`. |
+| Code | `src/lib/shipping/supplier-remittance.ts`, `postSupplierCodRemittanceAction`, `SupplierRemittanceForm`, `eligibleSupplierCodRemittances` and `listSupplierCodRemittances`. The dropship service gained the COD gate and the one-collection guard. |
+
+```text
+npm test                        → 195/195 (188 existing + 7 COD dropship tests)
+npm run verify:dropship-cod     → 11/11 (against `next start`, real HTTP + database)
+  anonymous visitors are sent to login from the dropship COD page
+  shipping and delivery leave the COD payment pending
+  the owner sees the parcel, margin and remittance form
+  the courier remittance page points to dropship COD
+  a stock keeper can record the remittance
+  a cashier can read but not post a remittance
+  an accountant is refused the shipping pages
+  the remittance clears COD clearing, payable and posts the fee
+  the page no longer offers the parcel and lists the payout
+  the remittance cannot be posted twice
+  the journal opens from the remittance history
+
+npx prisma migrate deploy       → 20261129100000_supplier_cod_remittance applied
+npm run typecheck / lint / build → clean
+npm run schema:check             → OK (96 tables / 83 enums)
+```
+
+### Design decisions locked in this module
+
+1. **The supplier remits the margin, not the gross.** One transfer clears the
+   supplier payable and the COD clearing account together. Asking the courier to
+   remit gross and paying the supplier separately would double the bank traffic
+   and leave the payable open in between.
+2. **Delivery does not verify the cash.** The shop has not received anything
+   when the parcel arrives; the remittance action verifies the COD payment and
+   posts the clearing entry. A manually verified payment is left alone so it is
+   never counted twice.
+3. **The net is calculated, then checked.** Gross COD and supplier cost are read
+   from the database, and the typed amount received must equal
+   `gross − cost − fee`. A mistyped total cannot create or destroy money.
+4. **One COD collection, one parcel.** Two parcels on one order would each carry
+   the full COD amount. The ship guard refuses that case, and the remittance
+   service repeats the check for older data.
+5. **The fee is an expense, not a smaller sale.** Posting the courier fee to
+   `5300` keeps the delivery cost visible in the profit and loss instead of
+   hiding it inside the margin.
+6. **A parcel is remitted once.** The unique `shipmentId` on the item makes a
+   double click, a retry or a second operator harmless at the database level.
+7. **Grouping follows the bank transfer.** A supplier usually pays for a batch,
+   so one remittance can cover several delivered parcels from that supplier.
+8. **Reading is wider than posting.** A cashier may see what is waiting, but
+   only `shipment.approve` moves money and clears a payable.
+9. **The COD balance must cover the supplier cost.** A large cash advance can
+   leave too little to collect on delivery; the ship guard refuses that case
+   instead of letting the supplier remit a negative margin.
 
 ## Phase 3, module 9 — customer accounts and online loyalty redemption (approved 22 November 2026)
 
@@ -1635,14 +1716,15 @@ check and is not supported by Next 16 or Prisma 7.
 Modules 4a (accounting), 4b (loyalty), 5a (storefront), 5b (shipping), 5c
 (financial statements), 6 (supplier settlement), 7 (engraving production), 8
 (dropshipping), 9 (customer accounts), 10 (assistant), 4c (WhatsApp) and 4d
-(customer password reset) are built and approved.
+(customer password reset) are built and approved. Module 8b (COD dropship
+remittance) is built and waiting for owner approval.
 
 The remaining backlog, each with its own gate: live courier API adapters for
 Pathao, Steadfast and RedX (the manual courier books exist today); and a live AI
 provider key if the owner wants a language model instead of the deterministic
-rules engine. Dropshipping is complete for prepaid orders, so an online sale can
-now send the supplier order, ship direct and settle the supplier without a
-spreadsheet. COD dropship needs a remittance design before it can be offered.
+rules engine. Dropshipping now covers prepaid and single-parcel COD orders, so
+an online sale can send the supplier order, ship direct, settle the supplier and
+record the net-margin payout without a spreadsheet.
 
 ## সংক্ষেপে
 

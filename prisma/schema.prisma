@@ -749,6 +749,7 @@ model User {
   sitePagesAuthored     SitePage[]                    @relation("SitePageAuthor")
   storefrontHomeEdits   StorefrontHome[]              @relation("StorefrontHomeEditor")
   storefrontBannerEdits StorefrontBanner[]            @relation("StorefrontBannerEditor")
+  supplierCodRemittances SupplierCodRemittance[]     @relation("SupplierCodRemittanceActor")
 
   @@index([status])
   @@index([deletedAt])
@@ -1566,6 +1567,7 @@ model Supplier {
   supplierLedgers  SupplierLedger[]
   journalLines     JournalEntryLine[]
   orderItems       OrderItem[]
+  codRemittances   SupplierCodRemittance[]
 
   @@index([status])
   @@index([isDropshipVendor])
@@ -1854,6 +1856,7 @@ model Order {
   aiActions         AiActionLog[]
   supplierLedgers   SupplierLedger[]
   whatsappMessages  WhatsappMessage[]
+  supplierCodRemittanceItems SupplierCodRemittanceItem[]
 
   @@index([customerId, placedAt])
   @@index([status, placedAt])
@@ -2519,6 +2522,7 @@ model Shipment {
   createdBy User?      @relation("ShipmentCreator", fields: [createdByUserId], references: [id], onDelete: SetNull)
 
   trackingEvents ShipmentTrackingEvent[]
+  codRemittanceItem SupplierCodRemittanceItem?
 
   @@index([orderId])
   @@index([trackingNumber])
@@ -2542,6 +2546,55 @@ model ShipmentTrackingEvent {
 
   @@index([shipmentId, eventAt])
   @@map("shipment_tracking_events")
+}
+
+/// A supplier's net-margin payout for one or more delivered COD dropship
+/// parcels. The supplier collected the cash, kept its product cost and the
+/// courier fee, and sent the remainder. One item per shipment makes a second
+/// remittance impossible at the database level.
+model SupplierCodRemittance {
+  id               String   @id @default(cuid())
+  remittanceNumber String   @unique
+  supplierId       String
+  grossCod         Decimal  @db.Decimal(14, 2)
+  supplierCost     Decimal  @db.Decimal(14, 2)
+  courierFee       Decimal  @db.Decimal(14, 2)
+  netReceived      Decimal  @db.Decimal(14, 2)
+  destination      CodRemittanceDestination
+  reference        String?  @db.VarChar(120)
+  note             String?
+  receivedAt       DateTime
+  journalEntryId   String?
+  actorUserId      String?
+  createdAt        DateTime @default(now())
+
+  supplier Supplier                    @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  actor    User?                       @relation("SupplierCodRemittanceActor", fields: [actorUserId], references: [id], onDelete: SetNull)
+  items    SupplierCodRemittanceItem[]
+
+  @@index([supplierId, receivedAt])
+  @@map("supplier_cod_remittances")
+}
+
+model SupplierCodRemittanceItem {
+  id           String  @id @default(cuid())
+  remittanceId String
+  shipmentId   String  @unique
+  orderId      String
+  grossCod     Decimal @db.Decimal(14, 2)
+  supplierCost Decimal @db.Decimal(14, 2)
+
+  remittance SupplierCodRemittance @relation(fields: [remittanceId], references: [id], onDelete: Cascade)
+  shipment   Shipment              @relation(fields: [shipmentId], references: [id], onDelete: Restrict)
+  order      Order                 @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@map("supplier_cod_remittance_items")
+}
+
+enum CodRemittanceDestination {
+  CASH
+  BANK
 }
 
 // =============================================================================

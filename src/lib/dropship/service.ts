@@ -103,11 +103,16 @@ async function requireDropshipOrder(tx: Tx, id: string) {
           orderNumber: true,
           status: true,
           paymentStatus: true,
+          grandTotal: true,
+          deliveryCharge: true,
           dueAmount: true,
           recipientName: true,
           recipientMobile: true,
           shippingAddress: true,
           warehouseId: true,
+          payments: {
+            select: { method: true, status: true, amount: true },
+          },
         },
       },
       items: {
@@ -201,9 +206,36 @@ export async function shipDropshipOrder(
     if (order.status !== "CONFIRMED") {
       throw new DropshipServiceError("Confirm the supplier order before shipping it.");
     }
-    if (money(order.order.dueAmount).greaterThan(0)) {
+
+    // Prepaid dropship needs no balance. A COD dropship may ship with the cash
+    // still to be collected, but only when every unpaid taka is a COD payment:
+    // a pending bKash/bank claim is not proof that the supplier will be paid.
+    const due = money(order.order.dueAmount);
+    const pendingCod = order.order.payments
+      .filter(
+        (payment) =>
+          payment.status === "PENDING_VERIFICATION" && payment.method === "COD",
+      )
+      .reduce((sum, payment) => sum.add(money(payment.amount)), money(0));
+    const pendingOther = order.order.payments
+      .filter(
+        (payment) =>
+          payment.status === "PENDING_VERIFICATION" && payment.method !== "COD",
+      )
+      .reduce((sum, payment) => sum.add(money(payment.amount)), money(0));
+    if (due.greaterThan(0) && (pendingOther.greaterThan(0) || pendingCod.lessThan(due))) {
       throw new DropshipServiceError(
-        `Collect the ৳${money(order.order.dueAmount).toFixed(2)} still due before the supplier ships. Dropship is prepaid only.`,
+        `৳${due.toFixed(2)} is still due. Only a cash-on-delivery balance can ship before payment; collect or verify the other amount first.`,
+      );
+    }
+    const codAmount = due.greaterThan(0) ? due : money(0);
+
+    // The supplier keeps its product cost out of the cash it collected. A COD
+    // balance below that cost would ask the supplier to remit a negative
+    // margin, which this net-margin model cannot represent.
+    if (codAmount.greaterThan(0) && codAmount.lessThan(money(order.grandTotal))) {
+      throw new DropshipServiceError(
+        `The COD balance ৳${codAmount.toFixed(2)} is less than the supplier cost ৳${money(order.grandTotal).toFixed(2)}. The supplier cannot remit a negative margin; take full payment before shipping.`,
       );
     }
 
@@ -231,6 +263,37 @@ export async function shipDropshipOrder(
       throw new DropshipServiceError(
         `Shipment ${existingShipment.shipmentNumber} already exists for this supplier.`,
       );
+    }
+
+    // One COD collection covers one parcel. If the same order also ships from
+    // another supplier or from stock, a second shipment would carry the same
+    // cash and the shop would clear 1060 twice.
+    if (codAmount.greaterThan(0)) {
+      const otherShipment = await tx.shipment.findFirst({
+        where: {
+          orderId: order.order.id,
+          status: { notIn: ["CANCELLED", "FAILED"] },
+        },
+        select: { shipmentNumber: true },
+      });
+      if (otherShipment) {
+        throw new DropshipServiceError(
+          `Order ${order.order.orderNumber} already has shipment ${otherShipment.shipmentNumber}. One COD collection cannot cover two parcels; take payment before shipping.`,
+        );
+      }
+
+      const liveSupplierOrders = await tx.purchaseOrder.count({
+        where: {
+          orderId: order.order.id,
+          poType: "DROPSHIP",
+          status: { not: "CANCELLED" },
+        },
+      });
+      if (liveSupplierOrders > 1) {
+        throw new DropshipServiceError(
+          `Order ${order.order.orderNumber} ships from more than one supplier. A single COD collection cannot be split between them; take payment before shipping.`,
+        );
+      }
     }
 
     // The sale keeps moving while any supplier order is still open. The first
@@ -301,8 +364,8 @@ export async function shipDropshipOrder(
         recipientName: order.order.recipientName,
         recipientMobile: order.order.recipientMobile,
         deliveryAddress: order.order.shippingAddress ?? undefined,
-        codAmount: money(0),
-        deliveryCharge: money(0),
+        codAmount,
+        deliveryCharge: money(order.order.deliveryCharge),
         shippedAt: new Date(),
         createdByUserId: actorUserId,
       },

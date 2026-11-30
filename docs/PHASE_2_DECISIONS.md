@@ -350,7 +350,7 @@ irreversible except posted journals and stock history.
 | 233 | Sessions | A reset sets `passwordUpdatedAt`; any customer token issued before it (two-second tolerance) is rejected on the next request, and a fresh sign-in works immediately. | A stolen cookie must not survive the password it was protected by. The small tolerance keeps a sign-in right after a password change from being logged out. |
 | 234 | Delivery failure | A failed send is recorded as a `FAILED` WhatsApp message with its error code. There is no retry queue for a one-time code. | A code that may already be stale is not worth retrying. The customer sees the neutral screen and requests another after the cooldown. |
 
-## 2t. COD dropship remittance (Phase 3, module 8b, built 30 November 2026)
+## 2t. COD dropship remittance (Phase 3, module 8b, built and approved 30 November 2026)
 
 | # | Question | Default now | Why / how to change it |
 | --- | --- | --- | --- |

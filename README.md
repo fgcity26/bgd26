@@ -35,8 +35,7 @@ consent, delivery receipts and a durable retry queue — is complete and approve
 while the local simulator works today. Phase 3 module 4d — self-service customer
 password reset over a WhatsApp code — is complete and approved (27 Nov 2026);
 the local simulator works today. Phase 3 module 8b — COD dropshipping with a
-supplier net-margin remittance — is built and awaiting owner approval
-(30 Nov 2026). See `docs/PHASE_2_STATUS.md`.
+supplier net-margin remittance — is complete and approved (30 Nov 2026). See `docs/PHASE_2_STATUS.md`.
 
 ## Requirements
 

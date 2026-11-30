@@ -108,7 +108,7 @@ customer and ten an hour per IP, an unknown number gets the same screen as a
 real one, and a successful reset ends older customer sessions. A stopped
 marketing consent does not block a code the customer asked for.
 
-**Phase 3 module 8b built (30 November 2026), awaiting owner approval.** COD
+**Phase 3 module 8b complete and approved (30 November 2026).** COD
 dropshipping now uses a net-margin remittance. A COD dropship may ship once the
 supplier confirms, as long as every unpaid taka is a COD payment and the balance
 covers the supplier cost; a pending bKash or bank claim still blocks it. Delivery leaves the COD payment pending.
@@ -1300,7 +1300,7 @@ npm run typecheck / lint / build      → clean (90 routes)
    Closing the sale on the first parcel would tell the customer that everything
    had arrived while another supplier was still preparing the rest.
 
-## Phase 3, module 8b — COD dropship remittance (built 30 November 2026, awaiting approval)
+## Phase 3, module 8b — COD dropship remittance (built and approved 30 November 2026)
 
 | Area | Detail |
 | --- | --- |
@@ -1717,7 +1717,7 @@ Modules 4a (accounting), 4b (loyalty), 5a (storefront), 5b (shipping), 5c
 (financial statements), 6 (supplier settlement), 7 (engraving production), 8
 (dropshipping), 9 (customer accounts), 10 (assistant), 4c (WhatsApp) and 4d
 (customer password reset) are built and approved. Module 8b (COD dropship
-remittance) is built and waiting for owner approval.
+remittance) is built and approved.
 
 The remaining backlog, each with its own gate: live courier API adapters for
 Pathao, Steadfast and RedX (the manual courier books exist today); and a live AI

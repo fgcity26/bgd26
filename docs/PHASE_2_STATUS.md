@@ -128,7 +128,7 @@ be split.
 | Styling | Tailwind CSS 4.3 (CSS-first `@theme`), 360 px-first layout, Bangla + English |
 | ORM | Prisma 7.10.1 with the `pg` driver adapter; client generated to `src/generated/prisma` |
 | Database | 3 migrations: full 90-table DDL, invariants, and the auth flag |
-| Seed | 126 permissions, 6 roles, 37 accounts, 5 categories, 1 warehouse, 1 store, 1 owner user |
+| Seed | 126 permissions, 8 roles, 37 accounts, 5 categories, 1 warehouse, 1 store, 1 owner user |
 | Health | `GET /api/health` returns DB status, latency and PostgreSQL version without leaking secrets |
 | Security | scrypt password + manager-PIN hashing in `src/lib/password.ts` |
 
@@ -144,7 +144,7 @@ npx prisma migrate deploy
   20261116100000_auth_fields     applied
 
 npx prisma db seed                (twice — second run changes nothing)
-  permissions 126 | roles 6 | accounts 37 | categories 5
+  permissions 126 | roles 8 | accounts 37 | categories 5
   warehouses 1 | stores 1 | users 1
   second run: identical counts, no duplicate owner, no dev-password banner
 
@@ -1724,6 +1724,38 @@ then added in one deploy:
 | Crawling | `/robots.txt` allows the storefront and blocks the console, account, checkout, order links and APIs. `/sitemap.xml` lists the shop, tracking page, every published product and every published CMS page, rebuilt hourly. |
 | Structured data | Product pages emit schema.org `Product` JSON-LD with price, availability, SKU, brand and rating when present. |
 | Order privacy | An unknown or expired guest order link now returns a real 404 instead of a 200 “expired” page. |
+
+## Team & roles (1 December 2026)
+
+The console now has a Team screen at `/team`, gated on `role.write` so only a
+Superadmin or Admin sees it. It lists every account that holds a role, shows the
+last sign-in, and supports creating a person, changing their roles, suspending
+or reactivating them, and issuing a temporary password.
+
+| Level | Code | Access |
+| --- | --- | --- |
+| Superadmin | `OWNER` | 126 permissions: every screen, role changes, settings and period unlocks. |
+| Admin | `ADMIN` | 124 permissions: administrative control, including people, but not `role.delete` or `user.delete`. |
+| Manager | `MANAGER` | 122 permissions: runs the shop; no role or settings changes. |
+| Staff | `STAFF` | 13 permissions: the counter set shared with `CASHIER`. |
+| Guest | — | Anonymous storefront visitor: browse, cart, checkout and track. No console login and no staff row. |
+
+- `OWNER` keeps its code (sessions, guards and tests depend on it) and is shown
+  as **Superadmin**; the rename is display-only.
+- The migration `20261201090000_team_roles` inserts `ADMIN` and `STAFF` and
+  relabels `OWNER` idempotently. `prisma/seed.ts` carries the same matrix, so a
+  fresh install and an existing database agree.
+- Service guards in `src/lib/auth/team.ts`: only a Superadmin grants or edits
+  the Superadmin level, nobody changes their own roles or suspends themselves,
+  the last active Superadmin cannot be demoted or suspended, every member keeps
+  at least one role, and an Admin cannot touch a Superadmin account.
+- A new account always starts with `mustChangePassword = true`, so a temporary
+  password cannot become permanent. Passwords are hashed with scrypt and are
+  never written to the audit log; actions record `team.user.created`,
+  `team.user.updated`, `team.user.suspended`, `team.user.reactivated` and
+  `team.user.password_reset`.
+- No demo or live accounts were seeded. The owner creates real people from the
+  screen when they are ready.
 
 ## Next: the remaining backlog
 

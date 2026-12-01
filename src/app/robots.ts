@@ -49,6 +49,7 @@ export default function robots(): MetadataRoute.Robots {
           "/pages",
           "/newsletter",
           "/profile",
+          "/team",
           "/storefront",
           "/whatsapp",
           "/assistant",

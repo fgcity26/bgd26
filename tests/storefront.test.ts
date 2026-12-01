@@ -207,7 +207,11 @@ test("guest order links round-trip, reject tampering and expire", () => {
   assert.equal(payload?.orderId, "order-1");
   assert.equal(payload?.orderNumber, "SO-TEST-1");
 
-  const tampered = `${token.slice(0, -1)}${token.endsWith("A") ? "B" : "A"}`;
+  // Change a full base64url group in the signature. Flipping only the final
+  // character can leave the decoded bytes unchanged because it carries padding
+  // bits, which would test nothing.
+  const [tokenBody, signature] = token.split(".");
+  const tampered = `${tokenBody}.${signature.slice(0, 10)}${signature[10] === "A" ? "B" : "A"}${signature.slice(11)}`;
   assert.equal(verifyOrderAccessToken(tampered, now + 10), null);
   assert.equal(verifyOrderAccessToken(token, now + 61), null);
 

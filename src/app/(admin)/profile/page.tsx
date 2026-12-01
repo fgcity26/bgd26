@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { logoutAction } from "@/app/actions/account";
+import { roleLabels } from "@/lib/auth/role-labels";
 import { requireStaff } from "@/lib/auth/session";
 import { PasswordForm } from "@/components/account/password-form";
 import { PinForm } from "@/components/account/pin-form";
@@ -30,7 +31,7 @@ export default async function ProfilePage() {
     {
       label: "Roles",
       labelBn: "ভূমিকা",
-      value: session.roles.join(", ") || "No role assigned",
+      value: roleLabels(session.roles) || "No role assigned",
     },
     {
       label: "Last sign-in",

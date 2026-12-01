@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { logoutAction } from "@/app/actions/account";
 import { hasAnyPermission } from "@/lib/auth/permissions";
+import { roleLabels } from "@/lib/auth/role-labels";
 import { getStaffSession } from "@/lib/auth/session";
 import { AdminNav, type NavItem } from "./admin-nav";
 
@@ -125,6 +126,12 @@ const NAV: Array<NavItem & { anyOf?: string[] }> = [
     labelBn: "নিউজলেটার",
     anyOf: ["newsletter.read"],
   },
+  {
+    href: "/team",
+    label: "Team",
+    labelBn: "দল",
+    anyOf: ["role.write"],
+  },
   { href: "/profile", label: "My profile", labelBn: "প্রোফাইল" },
   // New entries appear here as each module lands, each with the permission that
   // reveals it. Dead links are never shipped.
@@ -157,7 +164,7 @@ export default async function AdminLayout({
           <div className="flex items-center gap-3">
             <div className="hidden text-right sm:block">
               <p className="text-sm font-medium leading-tight">{session.user.fullName}</p>
-              <p className="text-xs text-ink-500">{session.roles.join(" · ")}</p>
+              <p className="text-xs text-ink-500">{roleLabels(session.roles)}</p>
             </div>
             <form action={logoutAction}>
               <button

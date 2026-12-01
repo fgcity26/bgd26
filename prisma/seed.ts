@@ -74,14 +74,37 @@ const RESOURCES = [
 
 const ACTIONS = ["read", "write", "delete", "approve", "publish", "export"] as const;
 
+// Staff and Cashier share the counter grants. Keeping one list means the two
+// roles cannot drift apart when a new counter permission is added.
+const COUNTER_GRANTS: string[] = [
+  "order.read",
+  "order.write",
+  "product.read",
+  "inventory.read",
+  "customer.read",
+  "customer.write",
+  "pos.read",
+  "pos.write",
+  "ai.read",
+  "payment.read",
+  "payment.write",
+  "refund.write",
+  "shipment.read",
+];
+
 const ROLE_MATRIX: Record<
   string,
   { name: string; description: string; grants: string[] }
 > = {
   OWNER: {
-    name: "Owner",
-    description: "Full access, including roles, settings and period unlocks.",
+    name: "Superadmin",
+    description: "Full control over the business, its people and its settings.",
     grants: ["*"],
+  },
+  ADMIN: {
+    name: "Admin",
+    description: "Administrative control; cannot delete roles or users.",
+    grants: ["*", "-role.delete", "-user.delete"],
   },
   MANAGER: {
     name: "Manager",
@@ -94,24 +117,15 @@ const ROLE_MATRIX: Record<
       "-settings.write",
     ],
   },
+  STAFF: {
+    name: "Staff",
+    description: "Counter sales, customers and payment capture.",
+    grants: [...COUNTER_GRANTS],
+  },
   CASHIER: {
     name: "Cashier",
     description: "Counter sales, customers and payment capture.",
-    grants: [
-      "order.read",
-      "order.write",
-      "product.read",
-      "inventory.read",
-      "customer.read",
-      "customer.write",
-      "pos.read",
-      "pos.write",
-      "ai.read",
-      "payment.read",
-      "payment.write",
-      "refund.write",
-      "shipment.read",
-    ],
+    grants: [...COUNTER_GRANTS],
   },
   ACCOUNTANT: {
     name: "Accountant",

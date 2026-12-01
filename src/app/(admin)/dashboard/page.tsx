@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { roleLabels } from "@/lib/auth/role-labels";
 import { requireStaff } from "@/lib/auth/session";
 
 export const metadata: Metadata = {
@@ -21,8 +22,8 @@ export default async function DashboardPage() {
     {
       label: "Roles",
       labelBn: "ভূমিকা",
-      value: session.roles.join(", ") || "—",
-      note: "Assigned by the owner",
+      value: roleLabels(session.roles) || "—",
+      note: "Assigned through Team & roles",
     },
     {
       label: "Permissions",

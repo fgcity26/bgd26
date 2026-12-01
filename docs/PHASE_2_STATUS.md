@@ -1711,6 +1711,20 @@ check and is not supported by Next 16 or Prisma 7.
 > serverless request cap never applies. `bgd26.com` is added to the project and
 > waits only on its DNS records; see `docs/DEPLOY_VERCEL.md`.
 
+## Production hardening (1 December 2026)
+
+A read-only production audit confirmed the books and stock are consistent and
+that anonymous callers cannot reach the console. The following hardening was
+then added in one deploy:
+
+| Area | Change |
+| --- | --- |
+| Security headers | Every response now carries `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS, and — in production — a CSP that allows only this origin (plus Supabase Storage for direct uploads). |
+| Canonical URLs | `metadataBase` is set from `NEXT_PUBLIC_APP_URL`, so canonical links and social images are absolute instead of relative. |
+| Crawling | `/robots.txt` allows the storefront and blocks the console, account, checkout, order links and APIs. `/sitemap.xml` lists the shop, tracking page, every published product and every published CMS page, rebuilt hourly. |
+| Structured data | Product pages emit schema.org `Product` JSON-LD with price, availability, SKU, brand and rating when present. |
+| Order privacy | An unknown or expired guest order link now returns a real 404 instead of a 200 “expired” page. |
+
 ## Next: the remaining backlog
 
 Modules 4a (accounting), 4b (loyalty), 5a (storefront), 5b (shipping), 5c

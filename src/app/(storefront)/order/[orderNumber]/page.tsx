@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { formatMoney } from "@/lib/inventory/format";
 import { getOrderForGuest } from "@/lib/storefront/checkout";
 
@@ -51,23 +52,7 @@ export default async function OrderPage({ params, searchParams }: Params) {
   const { t } = await searchParams;
   const order = await getOrderForGuest(orderNumber, t ?? null);
 
-  if (!order) {
-    return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 px-6 py-12 text-center">
-        <h1 className="text-xl font-semibold">This order link has expired</h1>
-        <p className="mt-2 text-sm text-ink-500">
-          For your privacy, order links last seven days. Enter your order number and mobile to get a
-          fresh one.
-        </p>
-        <Link
-          href="/track"
-          className="mt-5 inline-flex min-h-11 items-center rounded-xl bg-brand-600 px-5 text-sm font-semibold text-white hover:bg-brand-700"
-        >
-          Track your order
-        </Link>
-      </div>
-    );
-  }
+  if (!order) notFound();
 
   const address = order.shippingAddress;
   const isPending = order.paymentStatus === "PENDING_VERIFICATION";

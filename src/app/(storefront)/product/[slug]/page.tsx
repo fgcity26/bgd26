@@ -39,8 +39,53 @@ export default async function ProductPage({ params }: Params) {
   const onSale =
     product.compareAtPrice !== null && Number(product.compareAtPrice) > Number(product.price);
 
+  let base: URL;
+  try {
+    base = new URL(process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000");
+  } catch {
+    base = new URL("http://localhost:3000");
+  }
+  const productUrl = new URL(`/product/${product.slug}`, base).toString();
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    description: product.shortDescription ?? product.description ?? undefined,
+    sku: product.variants.find((variant) => variant.isDefault)?.sku ?? product.variants[0]?.sku,
+    image: product.media.slice(0, 6).map((asset) => new URL(asset.url, base).toString()),
+    url: productUrl,
+    brand: product.brand ? { "@type": "Brand", name: product.brand.name } : undefined,
+    category: product.category.name,
+    offers: {
+      "@type": "Offer",
+      url: productUrl,
+      priceCurrency: "BDT",
+      price: product.price,
+      availability: product.available
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
+    },
+    aggregateRating:
+      product.ratingCount > 0 && Number(product.ratingAverage) > 0
+        ? {
+            "@type": "AggregateRating",
+            ratingValue: product.ratingAverage,
+            reviewCount: product.ratingCount,
+          }
+        : undefined,
+  };
+
   return (
     <div className="space-y-10">
+      <script
+        type="application/ld+json"
+        // Serialised server-side; `<` is escaped so a product name cannot close
+        // the script tag.
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <nav className="text-sm text-ink-500">
         <Link href="/" className="hover:text-brand-700">
           Home

@@ -1,5 +1,12 @@
 import Link from "next/link";
 import { CartBadge } from "@/components/storefront/cart-badge";
+import {
+  SHOP_ADDRESS,
+  SHOP_FACEBOOK_LINK,
+  SHOP_TELEGRAM_LINK,
+  SHOP_WHATSAPP_DISPLAY,
+  SHOP_WHATSAPP_LINK,
+} from "@/lib/storefront/contact";
 import { getCachedStorefrontBranding } from "@/lib/storefront/home-content";
 
 /**
@@ -79,6 +86,36 @@ export default async function StorefrontLayout({
             </p>
             <p className="mt-1 text-xs">
               Cash on delivery across Bangladesh. bKash and Nagad are verified before dispatch.
+            </p>
+            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+              <a
+                href={SHOP_WHATSAPP_LINK}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-brand-700 hover:underline"
+              >
+                WhatsApp: {SHOP_WHATSAPP_DISPLAY}
+              </a>
+              <span aria-hidden>·</span>
+              <a
+                href={SHOP_TELEGRAM_LINK}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-brand-700 hover:underline"
+              >
+                Telegram
+              </a>
+              <span aria-hidden>·</span>
+              <a
+                href={SHOP_FACEBOOK_LINK}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-brand-700 hover:underline"
+              >
+                Facebook
+              </a>
+              <span aria-hidden>·</span>
+              <span>{SHOP_ADDRESS}</span>
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-4 text-xs">

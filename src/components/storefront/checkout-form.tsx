@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useMemo, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { placeOrderAction } from "@/app/actions/storefront";
@@ -439,7 +440,15 @@ export function CheckoutForm({
           <SubmitButton />
         </div>
         <p className="mt-2 text-xs text-ink-500">
-          By placing the order you agree to our delivery and return policy.
+          By placing the order you agree to our{" "}
+          <Link href="/delivery" className="font-medium text-brand-700 hover:underline">
+            delivery
+          </Link>{" "}
+          and{" "}
+          <Link href="/returns" className="font-medium text-brand-700 hover:underline">
+            return
+          </Link>{" "}
+          policy.
         </p>
       </aside>
     </form>

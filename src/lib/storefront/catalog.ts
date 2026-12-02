@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db";
+import { MAX_HOT_SELL } from "@/lib/storefront/hot-sell";
 
 /**
  * Public catalogue queries.
@@ -338,15 +339,41 @@ export async function getPublicProduct(slug: string): Promise<StorefrontProduct 
   return row ? toProduct(row) : null;
 }
 
+/**
+ * The owner-curated "Hot sell" strip. It only ever reads published products, so
+ * an unpublished pick disappears from the shop while keeping its flag.
+ */
+export async function listHotSellProducts(
+  pageSize: number = MAX_HOT_SELL,
+): Promise<StorefrontProduct[]> {
+  const warehouse = await defaultWarehouse();
+  if (!warehouse) return [];
+
+  const rows = await prisma.product.findMany({
+    where: { ...PUBLIC_PRODUCT_WHERE, isHotSell: true },
+    orderBy: [{ createdAt: "desc" }],
+    take: Math.min(Math.max(pageSize, 1), MAX_HOT_SELL),
+    select: productSelect(warehouse.id),
+  });
+  return rows.map(toProduct);
+}
+
 export async function getStorefrontHome(): Promise<{
   categories: StorefrontCategory[];
+  hotSell: StorefrontProduct[];
   featured: StorefrontProduct[];
   latest: StorefrontProduct[];
 }> {
-  const [categories, featured, latest] = await Promise.all([
+  const [categories, hotSell, featured, latest] = await Promise.all([
     listPublicCategories(),
+    listHotSellProducts(),
     listPublicProducts({ sort: "featured", pageSize: 8 }),
     listPublicProducts({ sort: "newest", pageSize: 8 }),
   ]);
-  return { categories, featured: featured.products, latest: latest.products };
+  return {
+    categories,
+    hotSell,
+    featured: featured.products,
+    latest: latest.products,
+  };
 }

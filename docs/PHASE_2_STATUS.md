@@ -1757,6 +1757,32 @@ or reactivating them, and issuing a temporary password.
 - No demo or live accounts were seeded. The owner creates real people from the
   screen when they are ready.
 
+## Hot sell strip (2 December 2026)
+
+The shop front page now has a **Hot sell** strip directly above Featured. The
+owner picks the products on the same `/storefront` editor that already carries
+the logo and banners, so nothing new has to be learned.
+
+| Rule | Behaviour |
+| --- | --- |
+| Where it appears | Between the category grid and Featured on `/`. If nothing is picked, the strip is hidden and Featured moves up. |
+| How many | At most eight (`MAX_HOT_SELL`), enforced in the form and again on the server. |
+| What can be picked | Only `ACTIVE`, published, non-archived products. A pick that is later unpublished disappears from the shop but keeps its flag for the day it returns. |
+| Storage | `products.isHotSell` (boolean) plus a `(status, isHotSell)` index, migration `20261202120000_hot_sell`. There is no separate list table, so a deleted product cannot leave a dangling entry. |
+| Clearing | Saving an empty selection hides the strip without deleting or editing any product. |
+| Audit | `storefront.hot_sell.updated` records the actor and the number selected. |
+
+The editor offers a search box (name, Bangla name, SKU or category), a live
+`n / 8 selected` counter, and disables unchecked boxes at the cap. The public
+query reuses the same `ACTIVE + published + archivedAt: null` rule as the rest
+of the catalogue, so the strip can never advertise something that is not for
+sale.
+
+Verification: `tests/hot-sell.test.ts` covers the cap, the published-only rule,
+a save/clear round-trip and the public list. The migration was applied locally
+before `prisma generate`, `tsc --noEmit`, `eslint` and `next build`; the full
+suite result is recorded with the deploy.
+
 ## Next: the remaining backlog
 
 Modules 4a (accounting), 4b (loyalty), 5a (storefront), 5b (shipping), 5c

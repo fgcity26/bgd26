@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function StorefrontHome() {
-  const [{ categories, featured, latest }, content, banners] = await Promise.all([
+  const [{ categories, hotSell, featured, latest }, content, banners] = await Promise.all([
     getStorefrontHome(),
     getHomeContent(),
     getActiveBanners(),
@@ -52,6 +52,27 @@ export default async function StorefrontHome() {
                 </p>
                 <p className="mt-2 text-xs text-ink-500">{category.productCount} items</p>
               </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {hotSell.length > 0 ? (
+        <section>
+          <div className="flex items-end justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <h2 className="text-xl font-semibold tracking-tight">Hot sell</h2>
+              <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-red-200">
+                Popular now
+              </span>
+            </div>
+            <Link href="/shop" className="text-sm font-medium text-brand-700 hover:underline">
+              View all
+            </Link>
+          </div>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {hotSell.map((product) => (
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
         </section>

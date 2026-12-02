@@ -12,6 +12,7 @@ import {
 import { MediaValidationError } from "@/lib/media/validate";
 import { StorageError } from "@/lib/adapters/storage";
 import { BANNER_SLOTS, saveBanners } from "@/lib/storefront/banners";
+import { HotSellError, saveHotSell } from "@/lib/storefront/hot-sell";
 import {
   HomeContentError,
   normaliseBullets,
@@ -150,6 +151,39 @@ export async function saveBannersAction(
 
   revalidatePath("/");
   return { success: "Banners updated. Up to six slides now rotate every 10 seconds." };
+}
+
+export async function saveHotSellAction(
+  _previous: HomeContentState,
+  formData: FormData,
+): Promise<HomeContentState> {
+  const session = await requirePermission("content.write");
+  const productIds = formData.getAll("productIds").map((value) => String(value));
+
+  let count;
+  try {
+    count = await saveHotSell(productIds);
+  } catch (error) {
+    if (error instanceof HotSellError) return { error: error.message };
+    console.error("[storefront] hot sell save failed", error);
+    return { error: "Could not save the Hot sell selection. Please try again." };
+  }
+
+  await audit({
+    actorUserId: session.user.id,
+    action: "storefront.hot_sell.updated",
+    entityType: "products",
+    metadata: { selected: count },
+    ...(await requestMeta()),
+  });
+
+  revalidatePath("/");
+  return {
+    success:
+      count === 0
+        ? "Hot sell is now empty, so the strip is hidden on the shop."
+        : `${count} product${count === 1 ? "" : "s"} now show in Hot sell.`,
+  };
 }
 
 // -----------------------------------------------------------------------------

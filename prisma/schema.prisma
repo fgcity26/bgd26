@@ -1066,6 +1066,8 @@ model Product {
   warrantyMonths        Int?
   minOrderQty           Int           @default(1)
   isFeatured            Boolean       @default(false)
+  // Curated on the front-page editor: the "Hot sell" strip above Featured.
+  isHotSell             Boolean       @default(false)
   isPublished           Boolean       @default(false)
   isCustomizable        Boolean       @default(false)
   requiresDesignApproval Boolean      @default(false)
@@ -1092,6 +1094,7 @@ model Product {
   @@index([categoryId, status])
   @@index([brandId])
   @@index([status, isFeatured])
+  @@index([status, isHotSell])
   @@index([productType, status])
   @@index([isPublished, status])
   @@index([isDropshipEnabled])

@@ -4,9 +4,11 @@ import { storageProvider } from "@/lib/adapters/storage";
 import { BannerSlotsForm } from "@/components/cms/banner-slots-form";
 import { BrandForm } from "@/components/cms/brand-form";
 import { HomeContentForm } from "@/components/cms/home-content-form";
+import { HotSellForm } from "@/components/cms/hot-sell-form";
 import { hasPermission } from "@/lib/auth/permissions";
 import { requirePagePermission } from "@/lib/auth/session";
 import { getBannerSlots } from "@/lib/storefront/banners";
+import { getHotSellCandidates, MAX_HOT_SELL } from "@/lib/storefront/hot-sell";
 import { getHomeContent } from "@/lib/storefront/home-content";
 
 export const metadata: Metadata = {
@@ -28,7 +30,11 @@ export const dynamic = "force-dynamic";
 export default async function FrontPageEditor() {
   const session = await requirePagePermission("content.read");
   const canWrite = hasPermission(session, "content.write");
-  const [content, banners] = await Promise.all([getHomeContent(), getBannerSlots()]);
+  const [content, banners, hotSellCandidates] = await Promise.all([
+    getHomeContent(),
+    getBannerSlots(),
+    getHotSellCandidates(),
+  ]);
 
   // Production uploads straight to Supabase Storage; local development posts to
   // a server action instead, so the editor works without cloud credentials.
@@ -97,12 +103,27 @@ export default async function FrontPageEditor() {
         </div>
       </section>
 
+      <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+        <h2 className="text-lg font-semibold tracking-tight">Hot sell</h2>
+        <p className="mt-1 text-sm text-ink-500">
+          ফিচার্ড পণ্যের ঠিক উপরে দেখানো হবে। সর্বোচ্চ {MAX_HOT_SELL}টি প্রকাশিত পণ্য
+          বাছুন; কিছু না বাছলে স্ট্রিপটি লুকানো থাকবে।
+        </p>
+        <div className="mt-4">
+          <HotSellForm products={hotSellCandidates} canWrite={canWrite} max={MAX_HOT_SELL} />
+        </div>
+      </section>
+
       <section className="rounded-2xl border border-dashed border-slate-300 p-4 text-sm text-ink-600">
         <p className="font-medium text-ink-900">What stays automatic</p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
           <li>
             <span className="font-medium">Categories</span> — shown when at least one
             published product uses them.
+          </li>
+          <li>
+            <span className="font-medium">Hot sell</span> — the products picked above, up
+            to {MAX_HOT_SELL}, newest first.
           </li>
           <li>
             <span className="font-medium">Featured</span> — products with “Featured”

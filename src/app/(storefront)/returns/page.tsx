@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SHOP_WHATSAPP_DISPLAY, SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
+import { SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
 
 export const metadata: Metadata = {
   title: "Returns & Refund Policy",
@@ -38,7 +38,7 @@ export default function ReturnsPolicyPage() {
             rel="noreferrer"
             className="font-medium text-brand-700 hover:underline"
           >
-            WhatsApp ({SHOP_WHATSAPP_DISPLAY})
+            WhatsApp
           </a>{" "}
           with your order number, mobile number, and a photo or video of the problem.
         </p>

@@ -96,36 +96,7 @@ export default function StorefrontLayout({
             <p className="mt-1 text-xs">
               Cash on delivery across Bangladesh. bKash and Nagad are verified before dispatch.
             </p>
-            <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-              <a
-                href={SHOP_WHATSAPP_LINK}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Chat with us on WhatsApp"
-                className="grid size-8 place-items-center rounded-full border border-slate-300 text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50"
-              >
-                <WhatsAppIcon className="size-4" />
-              </a>
-              <a
-                href={SHOP_TELEGRAM_LINK}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Chat with us on Telegram"
-                className="grid size-8 place-items-center rounded-full border border-slate-300 text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50"
-              >
-                <TelegramIcon className="size-4" />
-              </a>
-              <a
-                href={SHOP_FACEBOOK_LINK}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Visit our Facebook Page"
-                className="grid size-8 place-items-center rounded-full border border-slate-300 text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50"
-              >
-                <FacebookIcon className="size-4" />
-              </a>
-              <span>{SHOP_ADDRESS}</span>
-            </p>
+            <p className="mt-2 text-xs">{SHOP_ADDRESS}</p>
           </div>
           <div className="flex flex-wrap items-center gap-4 text-xs">
             <Link href="/shop" className="hover:text-brand-700">

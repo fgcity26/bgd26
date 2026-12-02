@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ForgotPasswordForm } from "@/components/storefront/password-reset-forms";
 import { getCustomerSession } from "@/lib/customer-auth/session";
+import { SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
 
 export const dynamic = "force-dynamic";
 
@@ -37,7 +38,16 @@ export default async function ForgotPasswordPage() {
       </p>
       <p className="rounded-xl bg-slate-50 px-3 py-2 text-xs text-ink-500">
         For your safety the screen never says whether a number has an account. If no code arrives,
-        check the number, wait a minute and try again — or message the shop on WhatsApp.
+        check the number, wait a minute and try again — or{" "}
+        <a
+          href={SHOP_WHATSAPP_LINK}
+          target="_blank"
+          rel="noreferrer"
+          className="font-medium text-brand-700 hover:underline"
+        >
+          message the shop on WhatsApp
+        </a>
+        .
       </p>
     </div>
   );

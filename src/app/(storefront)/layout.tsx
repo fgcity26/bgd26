@@ -23,6 +23,20 @@ export default async function StorefrontLayout({
 
   return (
     <div className="min-h-dvh bg-white">
+      <div className="bg-brand-700 text-white">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-4 py-1.5 text-center text-xs sm:px-6">
+          <span>Cash on delivery available across Bangladesh</span>
+          <span aria-hidden>·</span>
+          <a
+            href={SHOP_WHATSAPP_LINK}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium underline-offset-2 hover:underline"
+          >
+            Order help on WhatsApp: {SHOP_WHATSAPP_DISPLAY}
+          </a>
+        </div>
+      </div>
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-2">

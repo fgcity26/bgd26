@@ -4,6 +4,11 @@ import { HomeBanners } from "@/components/storefront/home-banners";
 import { ProductCard } from "@/components/storefront/product-card";
 import { getStorefrontHome } from "@/lib/storefront/catalog";
 import { buildCarouselSlides, getActiveBanners } from "@/lib/storefront/banners";
+import {
+  SHOP_TELEGRAM_LINK,
+  SHOP_WHATSAPP_DISPLAY,
+  SHOP_WHATSAPP_LINK,
+} from "@/lib/storefront/contact";
 import { getHomeContent } from "@/lib/storefront/home-content";
 
 export const revalidate = 120;
@@ -31,6 +36,30 @@ export default async function StorefrontHome() {
           extra banners are edited at /storefront. */}
       <HomeBanners slides={slides} bullets={content.bullets} />
 
+      <section aria-label="Why shop with us" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="rounded-2xl border border-slate-200 p-3">
+          <p className="text-sm font-medium text-ink-900">Cash on Delivery</p>
+          <p className="mt-0.5 text-xs text-ink-500">Pay when your order arrives at your door.</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 p-3">
+          <p className="text-sm font-medium text-ink-900">Delivery across Bangladesh</p>
+          <p className="mt-0.5 text-xs text-ink-500">Dhaka City ৳60 · Dhaka Suburb ৳90 · nationwide by area.</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 p-3">
+          <p className="text-sm font-medium text-ink-900">bKash &amp; Nagad</p>
+          <p className="mt-0.5 text-xs text-ink-500">Mobile payments are verified before dispatch.</p>
+        </div>
+        <a
+          href={SHOP_WHATSAPP_LINK}
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-2xl border border-slate-200 p-3 transition-colors hover:border-brand-300 hover:bg-brand-50"
+        >
+          <p className="text-sm font-medium text-ink-900">WhatsApp support</p>
+          <p className="mt-0.5 text-xs text-ink-500">{SHOP_WHATSAPP_DISPLAY} — tap to chat with us.</p>
+        </a>
+      </section>
+
       {categories.length > 0 ? (
         <section>
           <div className="flex items-end justify-between gap-3">
@@ -44,7 +73,7 @@ export default async function StorefrontHome() {
               <Link
                 key={category.slug}
                 href={`/shop?category=${encodeURIComponent(category.slug)}`}
-                className="rounded-2xl border border-slate-200 p-3 transition-colors hover:border-brand-300 hover:bg-brand-50"
+                className="rounded-2xl border border-slate-200 p-3 shadow-sm transition hover:border-brand-300 hover:bg-brand-50 hover:shadow-md"
               >
                 <p className="text-sm font-medium text-ink-900">{category.name}</p>
                 <p lang="bn" className="mt-0.5 text-xs text-ink-500">
@@ -115,6 +144,32 @@ export default async function StorefrontHome() {
           </div>
         </section>
       ) : null}
+
+      <section className="rounded-2xl bg-brand-50 px-5 py-6 text-center ring-1 ring-brand-100">
+        <h2 className="text-lg font-semibold tracking-tight">Need help ordering?</h2>
+        <p className="mx-auto mt-1 max-w-md text-sm text-ink-500">
+          Message us on WhatsApp or Telegram — we will confirm your order, show you the final look
+          for custom items, and help with delivery.
+        </p>
+        <div className="mt-4 flex flex-wrap justify-center gap-3">
+          <a
+            href={SHOP_WHATSAPP_LINK}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700"
+          >
+            Chat on WhatsApp
+          </a>
+          <a
+            href={SHOP_TELEGRAM_LINK}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-xl border border-brand-300 bg-white px-4 py-2 text-sm font-medium text-brand-700 transition-colors hover:bg-brand-50"
+          >
+            Telegram
+          </a>
+        </div>
+      </section>
     </div>
   );
 }

@@ -20,6 +20,15 @@ export default function ReturnsPolicyPage() {
       </div>
 
       <section className="space-y-3">
+        <h2 className="text-base font-semibold text-ink-900">Check your goods on delivery</h2>
+        <p className="text-sm text-ink-500">
+          When your order arrives, please check the product in front of the delivery person. If
+          anything is damaged or wrong, inform the delivery person and message us on WhatsApp right
+          away — this makes your return or replacement fastest.
+        </p>
+      </section>
+
+      <section className="space-y-3">
         <h2 className="text-base font-semibold text-ink-900">How to request a return</h2>
         <p className="text-sm text-ink-500">
           Message us on{" "}

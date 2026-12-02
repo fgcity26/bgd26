@@ -75,7 +75,10 @@ export function CheckoutForm({
       );
       if (match) return match.id;
     }
-    return zones[0]?.id ?? "";
+    // Default to Dhaka City rather than the alphabetically first zone
+    // (Barishal), which overcharged most customers who skipped the picker.
+    const dhakaCity = zones.find((entry) => entry.name === "Dhaka City");
+    return dhakaCity?.id ?? zones[0]?.id ?? "";
   });
   const [paymentMethod, setPaymentMethod] = useState<string>("COD");
   const [pointsInput, setPointsInput] = useState("0");

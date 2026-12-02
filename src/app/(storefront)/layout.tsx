@@ -7,20 +7,17 @@ import {
   SHOP_WHATSAPP_DISPLAY,
   SHOP_WHATSAPP_LINK,
 } from "@/lib/storefront/contact";
-import { getCachedStorefrontBranding } from "@/lib/storefront/home-content";
 
 /**
  * Public storefront shell. No session is read here, so the catalogue can be
  * cached; the only personalised element (the cart badge) asks an API route.
  *
- * The brand row is cached and tagged, so editing the logo in the console
- * refreshes every storefront page without a database read per request.
+ * The brand name shown in the header and footer is simply "bgd26" (owner's
+ * decision, 2026-12-03); the logo is the static round BGD26 asset in /public.
  */
-export default async function StorefrontLayout({
+export default function StorefrontLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const brand = await getCachedStorefrontBranding();
-
   return (
     <div className="min-h-dvh bg-white">
       <div className="bg-brand-700 text-white">
@@ -45,14 +42,12 @@ export default async function StorefrontLayout({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand-logo-round.webp"
-              alt={brand.logoText || "bgd26 logo"}
+              alt="bgd26 logo"
               width={44}
               height={44}
               className="size-11 shrink-0 rounded-full object-cover ring-1 ring-slate-200"
             />
-            {brand.logoText ? (
-              <span className="text-lg font-semibold tracking-tight">{brand.logoText}</span>
-            ) : null}
+            <span className="text-lg font-semibold tracking-tight">bgd26</span>
           </Link>
 
           <nav className="order-3 flex w-full items-center gap-1 text-sm font-medium text-ink-700 sm:order-2 sm:w-auto">
@@ -88,7 +83,7 @@ export default async function StorefrontLayout({
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-ink-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
             <p className="font-medium text-ink-700">
-              {brand.logoText ? `${brand.logoText} · ` : ""}Shop. Travel. Enjoy.
+              bgd26 · Shop. Travel. Enjoy.
             </p>
             <p className="mt-1 text-xs">
               Cash on delivery across Bangladesh. bKash and Nagad are verified before dispatch.

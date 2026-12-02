@@ -64,7 +64,7 @@ export function CouponForm({
           name="code"
           required
           autoComplete="off"
-          placeholder="e.g. EID500"
+          placeholder="Enter coupon code"
           className="min-h-10 min-w-0 flex-1 rounded-xl border border-slate-300 px-3 text-sm uppercase"
         />
         <button

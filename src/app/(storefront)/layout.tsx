@@ -55,7 +55,10 @@ export default function StorefrontLayout({
               height={44}
               className="size-11 shrink-0 rounded-full object-cover ring-1 ring-slate-200"
             />
-            <span className="whitespace-nowrap text-lg font-semibold tracking-tight">shop.bgd26.com</span>
+            <span className="leading-tight">
+              <span className="block whitespace-nowrap text-lg font-semibold tracking-tight">shop.bgd26.com</span>
+              <span className="block text-[9px] font-semibold uppercase tracking-[0.22em] text-slate-500">Feni · Bangladesh</span>
+            </span>
           </Link>
 
           <nav className="order-3 flex w-full items-center gap-1 text-sm font-medium text-ink-700 sm:order-2 sm:w-auto">

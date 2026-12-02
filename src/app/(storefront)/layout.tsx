@@ -142,6 +142,18 @@ export default async function StorefrontLayout({
             <Link href="/account" className="hover:text-brand-700">
               Account
             </Link>
+            <Link href="/delivery" className="hover:text-brand-700">
+              Delivery Policy
+            </Link>
+            <Link href="/returns" className="hover:text-brand-700">
+              Returns &amp; Refund
+            </Link>
+            <Link href="/privacy" className="hover:text-brand-700">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-brand-700">
+              Terms
+            </Link>
             {/*
              * Staff console entry point. The storefront is a separate shell from
              * the admin app, so without this link there is no way to reach

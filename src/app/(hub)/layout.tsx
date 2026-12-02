@@ -23,22 +23,6 @@ export default function HubLayout({
   return (
     <div className="min-h-dvh bg-white">
       <DateStrip />
-      <div className="bg-brand-700 text-white">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-4 py-1.5 text-center text-xs sm:px-6">
-          <span>Cash on delivery available across Bangladesh</span>
-          <span className="flex items-center gap-2.5">
-            <a href={SHOP_WHATSAPP_LINK} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp" className="transition-opacity hover:opacity-80">
-              <WhatsAppIcon className="size-4" />
-            </a>
-            <a href={SHOP_TELEGRAM_LINK} target="_blank" rel="noreferrer" aria-label="Chat with us on Telegram" className="transition-opacity hover:opacity-80">
-              <TelegramIcon className="size-4" />
-            </a>
-            <a href={SHOP_FACEBOOK_LINK} target="_blank" rel="noreferrer" aria-label="Visit our Facebook Page" className="transition-opacity hover:opacity-80">
-              <FacebookIcon className="size-4" />
-            </a>
-          </span>
-        </div>
-      </div>
 
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl items-center px-4 py-3 sm:px-6">

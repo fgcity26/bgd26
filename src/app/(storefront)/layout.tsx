@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { CartBadge } from "@/components/storefront/cart-badge";
 import {
+  FacebookIcon,
+  TelegramIcon,
+  WhatsAppIcon,
+} from "@/components/storefront/social-icons";
+import {
   SHOP_ADDRESS,
   SHOP_FACEBOOK_LINK,
   SHOP_TELEGRAM_LINK,
-  SHOP_WHATSAPP_DISPLAY,
   SHOP_WHATSAPP_LINK,
 } from "@/lib/storefront/contact";
 
@@ -23,15 +27,17 @@ export default function StorefrontLayout({
       <div className="bg-brand-700 text-white">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-4 py-1.5 text-center text-xs sm:px-6">
           <span>Cash on delivery available across Bangladesh</span>
-          <span aria-hidden>·</span>
-          <a
-            href={SHOP_WHATSAPP_LINK}
-            target="_blank"
-            rel="noreferrer"
-            className="font-medium underline-offset-2 hover:underline"
-          >
-            Order help on WhatsApp: {SHOP_WHATSAPP_DISPLAY}
-          </a>
+          <span className="flex items-center gap-2.5">
+            <a href={SHOP_WHATSAPP_LINK} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp" className="transition-opacity hover:opacity-80">
+              <WhatsAppIcon className="size-4" />
+            </a>
+            <a href={SHOP_TELEGRAM_LINK} target="_blank" rel="noreferrer" aria-label="Chat with us on Telegram" className="transition-opacity hover:opacity-80">
+              <TelegramIcon className="size-4" />
+            </a>
+            <a href={SHOP_FACEBOOK_LINK} target="_blank" rel="noreferrer" aria-label="Visit our Facebook Page" className="transition-opacity hover:opacity-80">
+              <FacebookIcon className="size-4" />
+            </a>
+          </span>
         </div>
       </div>
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
@@ -88,34 +94,34 @@ export default function StorefrontLayout({
             <p className="mt-1 text-xs">
               Cash on delivery across Bangladesh. bKash and Nagad are verified before dispatch.
             </p>
-            <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+            <p className="mt-2 flex flex-wrap items-center gap-2 text-xs">
               <a
                 href={SHOP_WHATSAPP_LINK}
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium text-brand-700 hover:underline"
+                aria-label="Chat with us on WhatsApp"
+                className="grid size-8 place-items-center rounded-full border border-slate-300 text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50"
               >
-                WhatsApp: {SHOP_WHATSAPP_DISPLAY}
+                <WhatsAppIcon className="size-4" />
               </a>
-              <span aria-hidden>·</span>
               <a
                 href={SHOP_TELEGRAM_LINK}
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium text-brand-700 hover:underline"
+                aria-label="Chat with us on Telegram"
+                className="grid size-8 place-items-center rounded-full border border-slate-300 text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50"
               >
-                Telegram
+                <TelegramIcon className="size-4" />
               </a>
-              <span aria-hidden>·</span>
               <a
                 href={SHOP_FACEBOOK_LINK}
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium text-brand-700 hover:underline"
+                aria-label="Visit our Facebook Page"
+                className="grid size-8 place-items-center rounded-full border border-slate-300 text-brand-700 transition-colors hover:border-brand-300 hover:bg-brand-50"
               >
-                Facebook
+                <FacebookIcon className="size-4" />
               </a>
-              <span aria-hidden>·</span>
               <span>{SHOP_ADDRESS}</span>
             </p>
           </div>

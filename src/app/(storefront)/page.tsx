@@ -5,8 +5,13 @@ import { ProductCard } from "@/components/storefront/product-card";
 import { getStorefrontHome } from "@/lib/storefront/catalog";
 import { buildCarouselSlides, getActiveBanners } from "@/lib/storefront/banners";
 import {
+  FacebookIcon,
+  TelegramIcon,
+  WhatsAppIcon,
+} from "@/components/storefront/social-icons";
+import {
+  SHOP_FACEBOOK_LINK,
   SHOP_TELEGRAM_LINK,
-  SHOP_WHATSAPP_DISPLAY,
   SHOP_WHATSAPP_LINK,
 } from "@/lib/storefront/contact";
 import { getHomeContent } from "@/lib/storefront/home-content";
@@ -56,7 +61,7 @@ export default async function StorefrontHome() {
           className="rounded-2xl border border-slate-200 p-3 transition-colors hover:border-brand-300 hover:bg-brand-50"
         >
           <p className="text-sm font-medium text-ink-900">WhatsApp support</p>
-          <p className="mt-0.5 text-xs text-ink-500">{SHOP_WHATSAPP_DISPLAY} — tap to chat with us.</p>
+          <p className="mt-0.5 text-xs text-ink-500">Tap to chat with us.</p>
         </a>
       </section>
 
@@ -156,17 +161,28 @@ export default async function StorefrontHome() {
             href={SHOP_WHATSAPP_LINK}
             target="_blank"
             rel="noreferrer"
-            className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700"
+            aria-label="Chat with us on WhatsApp"
+            className="grid size-11 place-items-center rounded-full bg-brand-600 text-white transition-colors hover:bg-brand-700"
           >
-            Chat on WhatsApp
+            <WhatsAppIcon className="size-5" />
           </a>
           <a
             href={SHOP_TELEGRAM_LINK}
             target="_blank"
             rel="noreferrer"
-            className="rounded-xl border border-brand-300 bg-white px-4 py-2 text-sm font-medium text-brand-700 transition-colors hover:bg-brand-50"
+            aria-label="Chat with us on Telegram"
+            className="grid size-11 place-items-center rounded-full border border-brand-300 bg-white text-brand-700 transition-colors hover:bg-brand-50"
           >
-            Telegram
+            <TelegramIcon className="size-5" />
+          </a>
+          <a
+            href={SHOP_FACEBOOK_LINK}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Visit our Facebook Page"
+            className="grid size-11 place-items-center rounded-full border border-brand-300 bg-white text-brand-700 transition-colors hover:bg-brand-50"
+          >
+            <FacebookIcon className="size-5" />
           </a>
         </div>
       </section>

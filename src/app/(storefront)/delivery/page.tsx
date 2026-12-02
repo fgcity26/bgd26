@@ -63,9 +63,11 @@ export default function DeliveryPolicyPage() {
 
       <section className="space-y-3">
         <h2 className="text-base font-semibold text-ink-900">Cash on Delivery</h2>
-        <p className="text-sm text-ink-500">
-          Pay in cash when your order arrives. Please check the parcel in front of the delivery
-          person.
+        <p className="text-sm text-ink-500">Pay in cash when your order arrives.</p>
+        <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 ring-1 ring-amber-200">
+          <strong className="font-medium">Please check your goods when you receive them:</strong>{" "}
+          open the parcel and check the product in front of the delivery person. If anything is
+          damaged or wrong, inform the delivery person and message us on WhatsApp right away.
         </p>
       </section>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { TrackForm } from "@/components/storefront/track-form";
+import { SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
 
 export const metadata: Metadata = {
   title: "Track your order",
@@ -23,7 +24,16 @@ export default function TrackPage() {
       </div>
 
       <p className="text-sm text-ink-500">
-        Lost your order number? Message us on WhatsApp with the mobile number you used at checkout.
+        Lost your order number?{" "}
+        <a
+          href={SHOP_WHATSAPP_LINK}
+          target="_blank"
+          rel="noreferrer"
+          className="font-medium text-brand-700 hover:underline"
+        >
+          Message us on WhatsApp
+        </a>{" "}
+        with the mobile number you used at checkout.
       </p>
     </div>
   );

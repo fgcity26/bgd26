@@ -40,24 +40,16 @@ export default async function StorefrontLayout({
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link href="/" className="flex items-center gap-2">
-            {brand.logo ? (
-              // Originals are served untouched; next/image would re-encode them.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={brand.logo.url}
-                alt={brand.logo.alt || brand.logoText || "Shop logo"}
-                width={brand.logo.width ?? 144}
-                height={brand.logo.height ?? 36}
-                className="h-9 w-auto max-w-36 object-contain"
-              />
-            ) : (
-              <span
-                aria-hidden
-                className="grid size-9 place-items-center rounded-xl bg-brand-600 text-sm font-bold text-white"
-              >
-                {(brand.logoText.trim().slice(0, 1) || "b").toLowerCase()}
-              </span>
-            )}
+            {/* Round version of the BGD26 logo used on travel.bgd26.com,
+                prepared as a circular-cropped asset in /public. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand-logo-round.webp"
+              alt={brand.logoText || "bgd26 logo"}
+              width={44}
+              height={44}
+              className="size-11 shrink-0 rounded-full object-cover ring-1 ring-slate-200"
+            />
             {brand.logoText ? (
               <span className="text-lg font-semibold tracking-tight">{brand.logoText}</span>
             ) : null}

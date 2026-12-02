@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import {
+  FacebookIcon,
+  TelegramIcon,
+  WhatsAppIcon,
+} from "@/components/storefront/social-icons";
+import {
+  SHOP_FACEBOOK_LINK,
   SHOP_TELEGRAM_LINK,
-  SHOP_WHATSAPP_DISPLAY,
   SHOP_WHATSAPP_LINK,
 } from "@/lib/storefront/contact";
 
@@ -232,25 +237,35 @@ export default function HubPage() {
       <section className="rounded-2xl bg-brand-50 px-5 py-6 text-center ring-1 ring-brand-100">
         <h2 className="text-lg font-semibold tracking-tight">Talk to us</h2>
         <p className="mx-auto mt-1 max-w-md text-sm text-ink-500">
-          Questions about an order or a journey? Message us on WhatsApp ({SHOP_WHATSAPP_DISPLAY})
-          or Telegram — Feni, Bangladesh.
+          Questions about an order or a journey? Message us anytime — Feni, Bangladesh.
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-3">
           <a
             href={SHOP_WHATSAPP_LINK}
             target="_blank"
             rel="noreferrer"
-            className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-700"
+            aria-label="Chat with us on WhatsApp"
+            className="grid size-11 place-items-center rounded-full bg-brand-600 text-white transition-colors hover:bg-brand-700"
           >
-            Chat on WhatsApp
+            <WhatsAppIcon className="size-5" />
           </a>
           <a
             href={SHOP_TELEGRAM_LINK}
             target="_blank"
             rel="noreferrer"
-            className="rounded-xl border border-brand-300 bg-white px-4 py-2 text-sm font-medium text-brand-700 transition-colors hover:bg-brand-50"
+            aria-label="Chat with us on Telegram"
+            className="grid size-11 place-items-center rounded-full border border-brand-300 bg-white text-brand-700 transition-colors hover:bg-brand-50"
           >
-            Telegram
+            <TelegramIcon className="size-5" />
+          </a>
+          <a
+            href={SHOP_FACEBOOK_LINK}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Visit our Facebook Page"
+            className="grid size-11 place-items-center rounded-full border border-brand-300 bg-white text-brand-700 transition-colors hover:bg-brand-50"
+          >
+            <FacebookIcon className="size-5" />
           </a>
         </div>
       </section>

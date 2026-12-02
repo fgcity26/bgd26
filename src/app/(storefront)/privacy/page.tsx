@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SHOP_WHATSAPP_DISPLAY, SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
+import { SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -48,7 +48,7 @@ export default function PrivacyPolicyPage() {
             rel="noreferrer"
             className="font-medium text-brand-700 hover:underline"
           >
-            WhatsApp ({SHOP_WHATSAPP_DISPLAY})
+            WhatsApp
           </a>
           .
         </p>

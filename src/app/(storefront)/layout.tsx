@@ -44,7 +44,7 @@ export default function StorefrontLayout({
       </div>
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="https://bgd26.com" aria-label="bgd26 — back to the main page" className="flex items-center gap-2">
             {/* Round version of the BGD26 logo used on travel.bgd26.com,
                 prepared as a circular-cropped asset in /public. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}

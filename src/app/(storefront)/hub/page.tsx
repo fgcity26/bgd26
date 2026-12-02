@@ -102,13 +102,19 @@ export default function HubPage() {
             href={SHOP_URL}
             className="w-full max-w-xs rounded-xl bg-white px-5 py-2.5 text-center text-sm font-semibold text-[#07331f] transition-colors hover:bg-emerald-50 sm:w-72 sm:max-w-none"
           >
-            Visit the Shop
+            <span className="block leading-tight">Shopping</span>
+            <span lang="bn" className="block text-xs font-medium leading-tight opacity-80">
+              কেনাকাটা
+            </span>
           </a>
           <a
             href={TRAVEL_URL}
             className="w-full max-w-xs rounded-xl bg-red-600 px-5 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-red-700 sm:w-72 sm:max-w-none"
           >
-            Visit BGD26 Tours &amp; Travels
+            <span className="block leading-tight">Traveling</span>
+            <span lang="bn" className="block text-xs font-medium leading-tight opacity-80">
+              ভ্রমণ
+            </span>
           </a>
         </div>
       </section>

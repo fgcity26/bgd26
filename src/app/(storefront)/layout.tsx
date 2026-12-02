@@ -88,7 +88,7 @@ export default async function StorefrontLayout({
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-ink-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <div>
             <p className="font-medium text-ink-700">
-              {brand.logoText ? `${brand.logoText} · ` : ""}বাংলাদেশের ব্যবসার এক ছাদের নিচে
+              {brand.logoText ? `${brand.logoText} · ` : ""}Shop. Travel. Enjoy.
             </p>
             <p className="mt-1 text-xs">
               Cash on delivery across Bangladesh. bKash and Nagad are verified before dispatch.

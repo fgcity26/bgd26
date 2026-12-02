@@ -80,7 +80,7 @@ export function HomeBanners({
             setPaused(false);
           }
         }}
-        className="relative h-[20vh] min-h-[120px] overflow-hidden rounded-3xl bg-brand-700 text-white"
+        className="relative h-[20vh] overflow-hidden rounded-3xl bg-brand-700 text-white"
       >
         {slides.map((slide, slideIndex) => {
           const active = slideIndex === current;

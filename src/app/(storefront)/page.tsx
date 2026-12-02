@@ -26,6 +26,11 @@ export default async function StorefrontHome() {
 
   return (
     <div className="space-y-10">
+      {/* The hero sits first: one fifth of the viewport, then the catalogue.
+          Up to six banner slides rotate here; the copy of slide one and the
+          extra banners are edited at /storefront. */}
+      <HomeBanners slides={slides} bullets={content.bullets} />
+
       {categories.length > 0 ? (
         <section>
           <div className="flex items-end justify-between gap-3">
@@ -89,11 +94,6 @@ export default async function StorefrontHome() {
           </div>
         </section>
       ) : null}
-
-      {/* Products first, story last: on a phone the catalogue is one thumb away.
-          Up to six banner slides rotate here; the copy of slide one and the
-          extra banners are edited at /storefront. */}
-      <HomeBanners slides={slides} bullets={content.bullets} />
     </div>
   );
 }

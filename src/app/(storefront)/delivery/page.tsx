@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SHOP_WHATSAPP_DISPLAY, SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
+import { SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
 
 export const metadata: Metadata = {
   title: "Delivery Policy",
@@ -81,7 +81,7 @@ export default function DeliveryPolicyPage() {
             rel="noreferrer"
             className="font-medium text-brand-700 hover:underline"
           >
-            message us on WhatsApp ({SHOP_WHATSAPP_DISPLAY})
+            message us on WhatsApp
           </a>{" "}
           and we will share the payment number. Send the full amount (product price + delivery
           charge) and keep your Transaction ID — your order is confirmed after we verify the

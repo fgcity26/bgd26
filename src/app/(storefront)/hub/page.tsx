@@ -100,13 +100,13 @@ export default function HubPage() {
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <a
             href={SHOP_URL}
-            className="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-[#07331f] transition-colors hover:bg-emerald-50"
+            className="w-full max-w-xs rounded-xl bg-white px-5 py-2.5 text-center text-sm font-semibold text-[#07331f] transition-colors hover:bg-emerald-50 sm:w-72 sm:max-w-none"
           >
             Visit the Shop
           </a>
           <a
             href={TRAVEL_URL}
-            className="rounded-xl bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+            className="w-full max-w-xs rounded-xl bg-red-600 px-5 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-red-700 sm:w-72 sm:max-w-none"
           >
             Visit BGD26 Tours &amp; Travels
           </a>

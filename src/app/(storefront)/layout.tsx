@@ -55,7 +55,7 @@ export default function StorefrontLayout({
               height={44}
               className="size-11 shrink-0 rounded-full object-cover ring-1 ring-slate-200"
             />
-            <span className="text-lg font-semibold tracking-tight">bgd26</span>
+            <span className="whitespace-nowrap text-lg font-semibold tracking-tight">shop.bgd26.com</span>
           </Link>
 
           <nav className="order-3 flex w-full items-center gap-1 text-sm font-medium text-ink-700 sm:order-2 sm:w-auto">

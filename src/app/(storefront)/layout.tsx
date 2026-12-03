@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { CartBadge } from "@/components/storefront/cart-badge";
 import { CategoryDrawer } from "@/components/storefront/category-drawer";
-import { DateStrip } from "@/components/storefront/date-strip";
 import {
   FacebookIcon,
   TelegramIcon,
@@ -26,7 +25,6 @@ export default function StorefrontLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div className="min-h-dvh bg-white">
-      <DateStrip />
       <div className="bg-brand-700 text-white">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-4 py-1.5 text-center text-xs sm:px-6">
           <span>Cash on delivery available across Bangladesh</span>

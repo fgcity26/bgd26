@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default async function StorefrontHome() {
-  const [{ categories, hotSell, featured, latest }, content, banners] = await Promise.all([
+  const [{ hotSell, featured, latest }, content, banners] = await Promise.all([
     getStorefrontHome(),
     getHomeContent(),
     getActiveBanners(),
@@ -43,34 +43,8 @@ export default async function StorefrontHome() {
           extra banners are edited at /storefront. */}
       {/* The trust chips that used to sit under the hero now render at the
           bottom of the page (owner's request, 2026-12-03), so the hero is
-          followed straight by the categories. */}
+          followed straight by the products. */}
       <HomeBanners slides={slides} bullets={[]} />
-
-      {categories.length > 0 ? (
-        <section>
-          <div className="flex items-end justify-between gap-3">
-            <h2 className="text-xl font-semibold tracking-tight">Shop by category</h2>
-            <Link href="/shop" className="text-sm font-medium text-brand-700 hover:underline">
-              View all
-            </Link>
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {categories.map((category) => (
-              <Link
-                key={category.slug}
-                href={`/shop?category=${encodeURIComponent(category.slug)}`}
-                className="rounded-2xl border border-slate-200 p-3 shadow-sm transition hover:border-brand-300 hover:bg-brand-50 hover:shadow-md"
-              >
-                <p className="text-sm font-medium text-ink-900">{category.name}</p>
-                <p lang="bn" className="mt-0.5 text-xs text-ink-500">
-                  {category.nameBn}
-                </p>
-                <p className="mt-2 text-xs text-ink-500">{category.productCount} items</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
 
       {hotSell.length > 0 ? (
         <section>

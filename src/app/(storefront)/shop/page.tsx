@@ -75,15 +75,11 @@ export default async function ShopPage({
         </div>
 
         <form className="flex flex-wrap items-end gap-2" method="get">
-          <label className="block text-sm max-sm:w-full">
-            <span className="mb-1 block text-xs font-medium text-ink-500">Search</span>
-            <input
-              name="q"
-              defaultValue={search}
-              placeholder="Product name"
-              className="min-h-10 w-44 rounded-xl border border-slate-300 px-3 text-sm max-sm:w-full"
-            />
-          </label>
+          {/* No on-page search box (owner, 2026-12-03): product search lives
+              in its own right-edge Search drawer. A search term already in
+              the URL is carried through this form as a hidden field so
+              sorting/filtering keeps the results narrowed. */}
+          {search ? <input type="hidden" name="q" value={search} /> : null}
           <label className="hidden text-sm sm:block">
             <span className="mb-1 block text-xs font-medium text-ink-500">Category</span>
             <select

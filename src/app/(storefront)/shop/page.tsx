@@ -75,16 +75,16 @@ export default async function ShopPage({
         </div>
 
         <form className="flex flex-wrap items-end gap-2" method="get">
-          <label className="block text-sm">
+          <label className="block text-sm max-sm:w-full">
             <span className="mb-1 block text-xs font-medium text-ink-500">Search</span>
             <input
               name="q"
               defaultValue={search}
               placeholder="Product name"
-              className="min-h-10 w-44 rounded-xl border border-slate-300 px-3 text-sm"
+              className="min-h-10 w-44 rounded-xl border border-slate-300 px-3 text-sm max-sm:w-full"
             />
           </label>
-          <label className="block text-sm">
+          <label className="hidden text-sm sm:block">
             <span className="mb-1 block text-xs font-medium text-ink-500">Category</span>
             <select
               name="category"

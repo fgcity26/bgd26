@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCartForm } from "@/components/storefront/add-to-cart-form";
+import { StickyBuyBar } from "@/components/storefront/sticky-buy-bar";
 import { ProductCard } from "@/components/storefront/product-card";
 import { formatMoney } from "@/lib/inventory/format";
 import { getPublicProduct, listPublicProducts } from "@/lib/storefront/catalog";
@@ -77,7 +78,7 @@ export default async function ProductPage({ params }: Params) {
   };
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-10 pb-16 sm:pb-0">
       <script
         type="application/ld+json"
         // Serialised server-side; `<` is escaped so a product name cannot close
@@ -238,6 +239,18 @@ export default async function ProductPage({ params }: Params) {
           ) : null}
         </section>
       ) : null}
+
+      <StickyBuyBar
+        price={product.price}
+        compareAtPrice={onSale ? product.compareAtPrice : null}
+        variants={product.variants.map((variant) => ({
+          id: variant.id,
+          name: variant.name,
+          price: variant.price,
+          available: variant.available,
+          maxQuantity: variant.fulfillmentType === "STOCKED" ? variant.availableQty : null,
+        }))}
+      />
 
       {relatedProducts.length > 0 ? (
         <section className="border-t border-slate-200 pt-6">

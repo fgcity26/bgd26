@@ -14,7 +14,8 @@ type Panel = "categories" | "search";
 
 /**
  * Side tabs + push drawers (owner's design, 2026-12-03): two completely
- * separate vertical tabs fixed to the right edge of the screen —
+ * separate vertical tabs fixed to the right edge of the screen, up near
+ * the cart (owner moved them up from mid-screen, 2026-12-03) —
  * "Categories" on top and "Search" directly below it. Each tab opens its
  * OWN drawer sliding in from the right: the Categories drawer holds only
  * the category list, and the Search drawer holds only the product search
@@ -92,7 +93,7 @@ export function CategoryDrawer() {
   return (
     <>
       {/* The two side tabs: Categories on top, Search below it. */}
-      <div className="fixed top-1/2 right-0 z-40 flex -translate-y-1/2 flex-col items-end gap-2">
+      <div className="fixed top-[150px] right-0 z-40 flex flex-col items-end gap-2 sm:top-[128px]">
         <button
           type="button"
           onClick={() => openPanel("categories")}

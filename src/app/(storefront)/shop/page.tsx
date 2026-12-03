@@ -63,7 +63,7 @@ export default async function ShopPage({
         <span className="text-ink-700">{activeCategory ? activeCategory.name : "Shop"}</span>
       </nav>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
         <div>
           <h1 className="text-2xl font-bold tracking-tight">
             {activeCategory ? activeCategory.name : "All products"}
@@ -74,48 +74,6 @@ export default async function ShopPage({
           </p>
         </div>
 
-        <form className="flex flex-wrap items-end gap-2" method="get">
-          {/* No on-page search box (owner, 2026-12-03): product search lives
-              in its own right-edge Search drawer. A search term already in
-              the URL is carried through this form as a hidden field so
-              sorting/filtering keeps the results narrowed. */}
-          {search ? <input type="hidden" name="q" value={search} /> : null}
-          <label className="hidden text-sm sm:block">
-            <span className="mb-1 block text-xs font-medium text-ink-500">Category</span>
-            <select
-              name="category"
-              defaultValue={category}
-              className="min-h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm"
-            >
-              <option value="">All</option>
-              {categories.map((entry) => (
-                <option key={entry.slug} value={entry.slug}>
-                  {entry.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="block text-sm">
-            <span className="mb-1 block text-xs font-medium text-ink-500">Sort</span>
-            <select
-              name="sort"
-              defaultValue={sort}
-              className="min-h-10 rounded-xl border border-slate-300 bg-white px-3 text-sm"
-            >
-              {SORTS.map((entry) => (
-                <option key={entry.value} value={entry.value}>
-                  {entry.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button
-            type="submit"
-            className="min-h-10 rounded-xl bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700"
-          >
-            Filter
-          </button>
-        </form>
       </div>
 
       <div className="flex flex-wrap gap-2">

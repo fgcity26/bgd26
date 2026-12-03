@@ -163,32 +163,35 @@ export function CategoryDrawer() {
                 ))
               )}
 
-              <div className="mt-2 border-t border-slate-200 px-1 pt-3 pb-1">
-                <p className="px-2 text-xs font-semibold tracking-wide text-ink-500 uppercase">
-                  Search products
-                </p>
-                <form
-                  action="/shop"
-                  method="get"
-                  className="mt-2 flex gap-2"
-                  onSubmit={() => setOpen(false)}
-                >
-                  <input
-                    name="q"
-                    type="search"
-                    placeholder="Product name"
-                    aria-label="Search products"
-                    className="min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm"
-                  />
-                  <button
-                    type="submit"
-                    className="min-h-11 shrink-0 rounded-xl bg-brand-600 px-4 text-sm font-medium text-white transition-colors hover:bg-brand-700"
-                  >
-                    Search
-                  </button>
-                </form>
-              </div>
             </nav>
+
+            {/* Separate search section pinned to the bottom of the drawer,
+                below the categories (owner's layout, 2026-12-03). */}
+            <div className="border-t border-slate-200 bg-slate-50 p-3">
+              <p className="text-xs font-semibold tracking-wide text-ink-500 uppercase">
+                Search products
+              </p>
+              <form
+                action="/shop"
+                method="get"
+                className="mt-2 flex gap-2"
+                onSubmit={() => setOpen(false)}
+              >
+                <input
+                  name="q"
+                  type="search"
+                  placeholder="Product name"
+                  aria-label="Search products"
+                  className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"
+                />
+                <button
+                  type="submit"
+                  className="min-h-11 shrink-0 rounded-xl bg-brand-600 px-4 text-sm font-medium text-white transition-colors hover:bg-brand-700"
+                >
+                  Search
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       ) : null}

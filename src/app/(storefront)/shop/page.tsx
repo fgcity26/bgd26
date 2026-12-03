@@ -76,27 +76,6 @@ export default async function ShopPage({
 
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        <Link
-          href={`/shop${queryString({ q: search, sort })}`}
-          className={`rounded-full px-3 py-1.5 text-sm font-medium ${
-            category ? "bg-slate-100 text-ink-700" : "bg-brand-600 text-white"
-          }`}
-        >
-          All
-        </Link>
-        {categories.map((entry) => (
-          <Link
-            key={entry.slug}
-            href={`/shop${queryString({ category: entry.slug, q: search, sort })}`}
-            className={`rounded-full px-3 py-1.5 text-sm font-medium ${
-              entry.slug === category ? "bg-brand-600 text-white" : "bg-slate-100 text-ink-700"
-            }`}
-          >
-            {entry.name}
-          </Link>
-        ))}
-      </div>
 
       {result.products.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 px-4 py-14 text-center">

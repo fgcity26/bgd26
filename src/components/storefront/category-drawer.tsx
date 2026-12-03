@@ -11,9 +11,9 @@ type DrawerCategory = {
 };
 
 /**
- * Category push menu (owner's request, 2026-12-03): the header's
- * "Categories" button opens a drawer that slides in from the left with
- * every category. The list is fetched from /api/storefront/categories on
+ * Category push menu (owner's request, 2026-12-03): a slim tab on the
+ * left edge of the screen opens a drawer that slides in from the left
+ * with every category. The list is fetched from /api/storefront/categories on
  * first open, so the layout itself stays cacheable — the same pattern as
  * the cart badge.
  */
@@ -58,25 +58,32 @@ export function CategoryDrawer() {
 
   return (
     <>
+      {/* Side tab trigger (owner: no sandwich/hamburger button, 2026-12-03).
+          A slim vertical tab fixed to the left edge of the screen; tapping it
+          slides the drawer in from the left. */}
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 transition-colors hover:bg-brand-50 hover:text-brand-700"
+        aria-label="Open categories menu"
+        className="fixed top-1/2 left-0 z-40 flex -translate-y-1/2 flex-col items-center gap-1.5 rounded-r-xl bg-brand-700 py-3 pr-2 pl-1.5 text-white shadow-lg transition-colors hover:bg-brand-800"
       >
+        <span className="rotate-180 text-xs font-semibold tracking-widest uppercase [writing-mode:vertical-rl]">
+          Categories
+        </span>
         <svg
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           strokeWidth="2"
           strokeLinecap="round"
-          className="size-5"
+          strokeLinejoin="round"
+          className="size-4"
           aria-hidden="true"
         >
-          <path d="M4 7h16M4 12h16M4 17h16" />
+          <path d="m9 6 6 6-6 6" />
         </svg>
-        Categories
       </button>
 
       {mounted ? (

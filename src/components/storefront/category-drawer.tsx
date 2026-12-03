@@ -93,7 +93,7 @@ export function CategoryDrawer() {
   return (
     <>
       {/* The two side tabs: Categories on top, Search below it. */}
-      <div className="fixed top-[150px] right-0 z-40 flex flex-col items-end gap-2 sm:top-[128px]">
+      <div className="fixed top-[104px] right-0 z-40 flex flex-col items-end gap-2">
         <button
           type="button"
           onClick={() => openPanel("categories")}

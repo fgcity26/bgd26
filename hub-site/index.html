@@ -50,19 +50,16 @@
   main{padding:1.5rem 0 4rem}
   .stack>*+*{margin-top:3rem}
 
-  /* Hero */
-  .hero{background:var(--hero);color:#fff;text-align:center;border-radius:1.5rem;padding:2.5rem 1.25rem}
-  @media(min-width:640px){.hero{padding:2.5rem 2.5rem}}
-  .hero img{width:96px;height:96px;border-radius:9999px;object-fit:cover;margin:0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.3)}
-  .hero h1{margin:1.25rem 0 0;font-size:1.875rem;font-weight:700;letter-spacing:-.01em}
-  @media(min-width:640px){.hero h1{font-size:2.25rem}}
-  .hero .tag{margin:.5rem 0 0;font-size:1rem;color:#d1fae5}
-  .hero .sub{margin:.75rem auto 0;max-width:36rem;font-size:.875rem;color:rgba(236,253,245,.9)}
-  .hero-btns{margin-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
-  .hero-btns a{width:100%;max-width:20rem;border-radius:.75rem;padding:.625rem 1.25rem;text-align:center;font-size:.875rem;font-weight:600;line-height:1.25}
-  @media(min-width:640px){.hero-btns a{width:18rem;max-width:none}}
+  /* Hero — slim banner, about 1/5 of the screen height (owner's request) */
+  .hero{background:var(--hero);color:#fff;border-radius:1.5rem;min-height:20vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem 1.25rem;padding:.9rem 1.25rem}
+  .hero img{width:56px;height:56px;border-radius:9999px;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.3)}
+  .hero-text h1{margin:0;font-size:1.35rem;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+  @media(min-width:640px){.hero-text h1{font-size:1.6rem}}
+  .hero-text .tag{margin:.15rem 0 0;font-size:.85rem;color:#d1fae5}
+  .hero-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+  .hero-btns a{border-radius:.625rem;padding:.4rem .95rem;text-align:center;font-size:.8rem;font-weight:600;line-height:1.2}
   .hero-btns .en{display:block}
-  .hero-btns .bn{display:block;font-size:.75rem;font-weight:500;opacity:.8}
+  .hero-btns .bn{display:block;font-size:.65rem;font-weight:500;opacity:.8}
   .btn-shop{background:#fff;color:var(--hero)}
   .btn-shop:hover{background:var(--brand-50)}
   .btn-travel{background:#dc2626;color:#fff}
@@ -144,10 +141,11 @@
   <div class="stack">
 
     <section class="hero">
-      <img src="/brand-logo-round.webp" alt="bgd26 logo" width="96" height="96" />
-      <h1>Shop. Travel. Enjoy.</h1>
-      <p class="tag" lang="bn">কিনুন, ঘুরুন, উপভোগ করুন</p>
-      <p class="sub">One brand for your shopping and your journeys — gadgets, gifts and home essentials with cash on delivery, and a Feni travel desk for holidays, Hajj &amp; Umrah, visas and hotels.</p>
+      <img src="/brand-logo-round.webp" alt="bgd26 logo" width="56" height="56" />
+      <div class="hero-text">
+        <h1>Shop. Travel. Enjoy.</h1>
+        <p class="tag" lang="bn">কিনুন, ঘুরুন, উপভোগ করুন</p>
+      </div>
       <div class="hero-btns">
         <a class="btn-shop" href="https://shop.bgd26.com">
           <span class="en">Shopping</span>

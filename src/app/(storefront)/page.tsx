@@ -32,6 +32,8 @@ export default async function StorefrontHome() {
     getActiveBanners(),
   ]);
   const highlighted = featured.length > 0 ? featured : latest;
+  const highlightedIds = new Set(highlighted.map((product) => product.id));
+  const newArrivals = latest.filter((product) => !highlightedIds.has(product.id));
   const slides = buildCarouselSlides(content, banners, content.heroImage);
 
   return (
@@ -134,7 +136,7 @@ export default async function StorefrontHome() {
         )}
       </section>
 
-      {latest.length > 0 && featured.length > 0 ? (
+      {newArrivals.length > 0 && featured.length > 0 ? (
         <section>
           <div className="flex items-end justify-between gap-3">
             <h2 className="text-xl font-semibold tracking-tight">New arrivals</h2>
@@ -143,7 +145,7 @@ export default async function StorefrontHome() {
             </Link>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {latest.slice(0, 4).map((product) => (
+            {newArrivals.slice(0, 4).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>

@@ -42,7 +42,7 @@ export default function StorefrontLayout({
           </span>
         </div>
       </div>
-      <header className="top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur sm:sticky">
+      <header className="relative top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur sm:sticky">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3 sm:px-6">
           <Link href="https://bgd26.com" aria-label="bgd26 — back to the main page" className="flex items-center gap-2">
             {/* Round version of the BGD26 logo used on travel.bgd26.com,

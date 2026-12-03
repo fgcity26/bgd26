@@ -63,7 +63,6 @@ export default function StorefrontLayout({
           </Link>
 
           <nav className="order-3 flex w-full items-center gap-1 text-sm font-medium text-ink-700 sm:order-2 sm:w-auto">
-            <CategoryDrawer />
             <Link
               href="/shop"
               className="rounded-lg px-3 py-2 transition-colors hover:bg-brand-50 hover:text-brand-700"
@@ -139,6 +138,7 @@ export default function StorefrontLayout({
           </div>
         </div>
       </footer>
+      <CategoryDrawer />
     </div>
   );
 }

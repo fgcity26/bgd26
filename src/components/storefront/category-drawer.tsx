@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
 
 type DrawerCategory = {
   slug: string;
@@ -18,14 +20,17 @@ type Panel = "categories" | "search";
  * the cart (owner moved them up from mid-screen, 2026-12-03) —
  * "Categories" on top and "Search" directly below it. Each tab opens its
  * OWN drawer sliding in from the right: the Categories drawer holds only
- * the category list, and the Search drawer holds only the product search
- * bar. No hamburger/sandwich button anywhere.
+ * the category list, and the Search drawer holds the search form — a
+ * Category dropdown above the product search box (owner, 2026-12-03), the
+ * search box itself, and the Sort dropdown the owner moved in from the
+ * listing page. Picking a category there filters the products to it.
  *
  * The category list is fetched from /api/storefront/categories on first
  * open, so the layout itself stays cacheable — the same pattern as the
  * cart badge.
  */
 export function CategoryDrawer() {
+  const router = useRouter();
   const [panel, setPanel] = useState<Panel | null>(null);
   const [mounted, setMounted] = useState<{ categories: boolean; search: boolean }>({
     categories: false,
@@ -34,6 +39,7 @@ export function CategoryDrawer() {
   const [categories, setCategories] = useState<DrawerCategory[] | null>(null);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("newest");
+  const [searchCategory, setSearchCategory] = useState("");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const openPanel = (next: Panel) => {
@@ -43,7 +49,7 @@ export function CategoryDrawer() {
   const close = () => setPanel(null);
 
   useEffect(() => {
-    if (panel !== "categories" || categories !== null) return;
+    if (!panel || categories !== null) return;
     let active = true;
     void (async () => {
       try {
@@ -80,11 +86,23 @@ export function CategoryDrawer() {
     // search and sort the customer is already looking at.
     const params = new URLSearchParams(window.location.search);
     setQuery(params.get("q") ?? "");
+    setSearchCategory(params.get("category") ?? "");
     const urlSort = params.get("sort") ?? "newest";
     setSort(["newest", "featured", "price-asc", "price-desc"].includes(urlSort) ? urlSort : "newest");
     const timer = window.setTimeout(() => searchInputRef.current?.focus(), 250);
     return () => window.clearTimeout(timer);
   }, [panel]);
+
+  const onSearchSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const params = new URLSearchParams();
+    const q = query.trim();
+    if (q) params.set("q", q);
+    if (searchCategory) params.set("category", searchCategory);
+    if (sort !== "newest") params.set("sort", sort);
+    close();
+    router.push(params.toString() ? `/shop?${params}` : "/shop");
+  };
 
   const tabClass =
     "flex flex-col items-center gap-1.5 rounded-l-xl bg-brand-700 py-3 pr-1.5 pl-2 text-white shadow-lg transition-colors hover:bg-brand-800";
@@ -264,10 +282,25 @@ export function CategoryDrawer() {
                 </svg>
               </button>
             </div>
-            <form action="/shop" method="get" className="space-y-3 p-4" onSubmit={close}>
+            <form className="space-y-3 p-4" onSubmit={onSearchSubmit}>
+              <label className="block">
+                <span className="mb-1 block text-xs font-medium text-ink-500">Category</span>
+                <select
+                  value={searchCategory}
+                  onChange={(event) => setSearchCategory(event.target.value)}
+                  aria-label="Category"
+                  className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"
+                >
+                  <option value="">All categories</option>
+                  {(categories ?? []).map((category) => (
+                    <option key={category.slug} value={category.slug}>
+                      {category.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <input
                 ref={searchInputRef}
-                name="q"
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
@@ -278,7 +311,6 @@ export function CategoryDrawer() {
               <label className="block">
                 <span className="mb-1 block text-xs font-medium text-ink-500">Sort</span>
                 <select
-                  name="sort"
                   value={sort}
                   onChange={(event) => setSort(event.target.value)}
                   className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"

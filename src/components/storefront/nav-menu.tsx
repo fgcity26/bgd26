@@ -30,7 +30,7 @@ export function NavMenu() {
   }, [open ]);
 
   const linkClass =
-    "flex min-h-11 items-center rounded-xl px-3 py-2 text-sm font-medium text-ink-700 transition-colors hover:bg-brand-50 hover:text-brand-700";
+    "flex min-h-12 items-center rounded-xl px-4 py-3 text-base font-semibold text-ink-800 transition-colors hover:bg-brand-50 hover:text-brand-700";
 
   return (
     <div className="relative" ref={ref}>
@@ -40,7 +40,11 @@ export function NavMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Open menu"
-        className="grid size-11 place-items-center rounded-xl border border-slate-300 text-ink-700 transition-colors hover:border-brand-400 hover:text-brand-700"
+        className={`grid size-11 place-items-center rounded-xl border transition-colors ${
+          open
+            ? "border-brand-700 bg-brand-700 text-white"
+            : "border-slate-300 text-ink-700 hover:border-brand-400 hover:text-brand-700"
+        }`}
       >
         <svg
           viewBox="0 0 24 24"
@@ -57,7 +61,7 @@ export function NavMenu() {
       {open ? (
         <nav
           aria-label="Main menu"
-          className="absolute right-0 z-30 mt-2 w-56 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"
+          className="absolute right-12 top-full z-30 mt-2 flex w-72 max-w-[calc(100vw-5rem)] flex-col gap-1 rounded-2xl border-2 border-brand-700 bg-white p-2 shadow-2xl"
         >
           <Link href="/shop" className={linkClass} onClick={() => setOpen(false)}>
             Shop

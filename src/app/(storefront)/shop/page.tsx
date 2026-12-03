@@ -55,25 +55,22 @@ export default async function ShopPage({
 
   return (
     <div className="space-y-6">
-      <nav className="text-sm text-ink-500">
-        <Link href="/" className="hover:text-brand-700">
-          Home
-        </Link>
-        <span className="mx-1.5">/</span>
-        <span className="text-ink-700">{activeCategory ? activeCategory.name : "Shop"}</span>
-      </nav>
-
-      <div>
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            {activeCategory ? activeCategory.name : "All products"}
-          </h1>
-          <p className="mt-1 text-sm text-ink-500">
-            {result.total} item{result.total === 1 ? "" : "s"}
-            {search ? ` matching “${search}”` : ""}
-          </p>
-        </div>
-
+      {/* Breadcrumb, title and count all on one line (owner, 2026-12-03). */}
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <nav className="text-sm text-ink-500">
+          <Link href="/" className="hover:text-brand-700">
+            Home
+          </Link>
+          <span className="mx-1.5">/</span>
+          <span className="text-ink-700">{activeCategory ? activeCategory.name : "Shop"}</span>
+        </nav>
+        <h1 className="text-xl font-bold tracking-tight">
+          {activeCategory ? activeCategory.name : "All products"}
+        </h1>
+        <p className="text-sm text-ink-500">
+          — {result.total} item{result.total === 1 ? "" : "s"}
+          {search ? ` matching “${search}”` : ""}
+        </p>
       </div>
 
 

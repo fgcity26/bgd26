@@ -12,7 +12,7 @@ type DrawerCategory = {
 
 /**
  * Category push menu (owner's request, 2026-12-03): a slim tab on the
- * left edge of the screen opens a drawer that slides in from the left
+ * right edge of the screen opens a drawer that slides in from the right
  * with every category. The list is fetched from /api/storefront/categories on
  * first open, so the layout itself stays cacheable — the same pattern as
  * the cart badge.
@@ -60,16 +60,16 @@ export function CategoryDrawer() {
     <>
       {/* Side tab trigger (owner: no sandwich/hamburger button, 2026-12-03).
           A slim vertical tab fixed to the left edge of the screen; tapping it
-          slides the drawer in from the left. */}
+          slides the drawer in from the right. */}
       <button
         type="button"
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label="Open categories menu"
-        className="fixed top-1/2 left-0 z-40 flex -translate-y-1/2 flex-col items-center gap-1.5 rounded-r-xl bg-brand-700 py-3 pr-2 pl-1.5 text-white shadow-lg transition-colors hover:bg-brand-800"
+        className="fixed top-1/2 right-0 z-40 flex -translate-y-1/2 flex-col items-center gap-1.5 rounded-l-xl bg-brand-700 py-3 pr-1.5 pl-2 text-white shadow-lg transition-colors hover:bg-brand-800"
       >
-        <span className="rotate-180 text-xs font-semibold tracking-widest uppercase [writing-mode:vertical-rl]">
+        <span className="text-xs font-semibold tracking-widest uppercase [writing-mode:vertical-rl]">
           Categories
         </span>
         <svg
@@ -82,7 +82,7 @@ export function CategoryDrawer() {
           className="size-4"
           aria-hidden="true"
         >
-          <path d="m9 6 6 6-6 6" />
+          <path d="m15 6-6 6 6 6" />
         </svg>
       </button>
 
@@ -104,8 +104,8 @@ export function CategoryDrawer() {
             }`}
           />
           <div
-            className={`absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col bg-white shadow-2xl transition-transform duration-300 ${
-              open ? "translate-x-0" : "-translate-x-full"
+            className={`absolute inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col bg-white shadow-2xl transition-transform duration-300 ${
+              open ? "translate-x-0" : "translate-x-full"
             }`}
           >
             <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">

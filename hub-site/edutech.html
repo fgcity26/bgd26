@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EduTech · bgd26 — Coming Soon</title>
+<meta name="description" content="bgd26 education technology is coming soon. Shop and travel are open as usual." />
+<link rel="canonical" href="https://bgd26.com/edutech.html" />
+<link rel="icon" href="/brand-logo-round.webp" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --brand-50:#ecfdf5; --brand-100:#d1fae5; --brand-300:#6ee7b7;
+    --brand-600:#006a4e; --brand-700:#00553f;
+    --ink-900:#0f172a; --ink-500:#64748b; --ink-400:#94a3b8;
+    --line:#e2e8f0; --hero:#07331f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink-900);background:#fff;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .wrap{max-width:72rem;margin:0 auto;padding:0 1rem}
+  @media(min-width:640px){.wrap{padding:0 1.5rem}}
+
+  /* Date strip (same as the home page) */
+  .ds{background:#052e1b;color:#fff;overflow:hidden}
+  .ds-wrap{display:flex;font-size:11px;font-weight:500}
+  @media(min-width:640px){.ds-wrap{font-size:11.5px}}
+  .ds-track{display:flex;min-width:100%;flex-shrink:0;align-items:center;justify-content:space-around;padding:.375rem 0;animation:ds-scroll 45s linear infinite}
+  .ds-track span{white-space:nowrap;padding:0 .5rem}
+  @keyframes ds-scroll{to{transform:translateX(-100%)}}
+  .ds-wrap:hover .ds-track,.ds-wrap:active .ds-track{animation-play-state:paused}
+  @media (prefers-reduced-motion: reduce){.ds-track{animation:none}}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;padding:.75rem 0}
+  .brand{display:flex;align-items:center;gap:.5rem;font-size:1.125rem;font-weight:600;letter-spacing:-.01em}
+  .brand .lines{display:flex;flex-direction:column;line-height:1.15}
+  .brand .sub{font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#64748b}
+  .brand img{width:44px;height:44px;border-radius:9999px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+
+  main{padding:1.5rem 0 4rem}
+
+  /* Coming soon block */
+  .soon{background:var(--hero);color:#fff;border-radius:1.5rem;text-align:center;padding:3rem 1.25rem}
+  .soon .kicker{margin:0;font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fbbf24}
+  .soon h1{margin:.5rem 0 0;font-size:2rem;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+  @media(min-width:640px){.soon h1{font-size:2.5rem}}
+  .soon .bn-big{margin:.35rem 0 0;font-size:1.25rem;font-weight:600;color:#d1fae5}
+  .soon p{margin:1rem auto 0;max-width:30rem;font-size:.95rem;color:#e2e8f0}
+  .soon .back{display:inline-block;margin-top:1.5rem;background:#fff;color:var(--hero);border-radius:.625rem;padding:.55rem 1.1rem;font-size:.9rem;font-weight:600}
+  .soon .back:hover{background:var(--brand-50)}
+
+  /* Footer */
+  footer{border-top:1px solid var(--line);background:#f8fafc}
+  .footer-in{display:flex;flex-direction:column;gap:.75rem;padding:2rem 0;font-size:.875rem;color:var(--ink-500)}
+  @media(min-width:640px){.footer-in{flex-direction:row;align-items:center;justify-content:space-between}}
+  .footer-in .brand-line{font-weight:500;color:#334155}
+  .footer-in .small{margin:.25rem 0 0;font-size:.75rem}
+  .footer-links{display:flex;flex-wrap:wrap;gap:1rem;font-size:.75rem}
+  .footer-links a:hover{color:var(--brand-700)}
+</style>
+</head>
+<body>
+
+<div class="ds" aria-label="Today's date">
+  <div class="ds-wrap" id="dsWrap"></div>
+</div>
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="/">
+      <img src="/brand-logo-round.webp" alt="bgd26 logo" width="44" height="44" />
+      <span class="lines">
+        <span>bgd26.com</span>
+        <span class="sub">Feni · Bangladesh</span>
+      </span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="soon">
+    <p class="kicker">EduTech · <span lang="bn">শিক্ষা-প্রযুক্তি</span></p>
+    <h1>Coming Soon</h1>
+    <p class="bn-big" lang="bn">শীঘ্রই আসছে</p>
+    <p>Our education technology service is starting soon. Until then, shopping and travel are open as usual — and for anything urgent, message us on WhatsApp from the home page.</p>
+    <a class="back" href="/">← Back to home</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div>
+      <p class="brand-line" style="margin:0">bgd26 · Shop. Travel. Enjoy.</p>
+      <p class="small">Cash on delivery across Bangladesh. bKash and Nagad are verified before dispatch.</p>
+      <p class="small">Feni, Bangladesh</p>
+    </div>
+    <div class="footer-links">
+      <a href="https://shop.bgd26.com">Shop</a>
+      <a href="https://travel.bgd26.com">Travel</a>
+      <a href="https://shop.bgd26.com/delivery">Delivery Policy</a>
+      <a href="https://shop.bgd26.com/returns">Returns &amp; Refund</a>
+      <a href="https://shop.bgd26.com/privacy">Privacy Policy</a>
+      <a href="https://shop.bgd26.com/terms">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var BN_MONTHS = ["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"];
+  var BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+  function toBn(n){ return String(n).replace(/\d/g, function(c){ return BN_DIGITS[Number(c)]; }); }
+  function bengaliDate(y, m, d){
+    var startYear = (m > 4 || (m === 4 && d >= 14)) ? y : y - 1;
+    var febYear = startYear + 1;
+    var leap = (febYear % 4 === 0 && (febYear % 100 !== 0 || febYear % 400 === 0));
+    var lengths = [31,31,31,31,31,30,30,30,30,30, leap ? 30 : 29, 30];
+    var diff = Math.round((Date.UTC(y, m-1, d) - Date.UTC(startYear, 3, 14)) / 86400000);
+    var month = 0;
+    while (diff >= lengths[month]) { diff -= lengths[month]; month += 1; }
+    return { year: startYear - 593, month: month, day: diff + 1 };
+  }
+  try {
+    var now = new Date();
+    var gregorian = new Intl.DateTimeFormat("bn-BD", { timeZone: "Asia/Dhaka", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dhaka", year: "numeric", month: "numeric", day: "numeric" }).formatToParts(now);
+    var get = function(t){ for (var i=0;i<parts.length;i++) if (parts[i].type===t) return Number(parts[i].value); return 0; };
+    var b = bengaliDate(get("year"), get("month"), get("day"));
+    var bengali = toBn(b.day) + " " + BN_MONTHS[b.month] + " " + toBn(b.year) + " বঙ্গাব্দ";
+    var hijri = "";
+    try {
+      var hp = new Intl.DateTimeFormat("bn-u-ca-islamic", { timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric" }).formatToParts(now);
+      var hget = function(t){ for (var i=0;i<hp.length;i++) if (hp[i].type===t) return hp[i].value; return ""; };
+      hijri = hget("day") + " " + hget("month") + " " + hget("year") + " হিজরি";
+    } catch (e) { hijri = ""; }
+    var line = gregorian + "  |  " + bengali + (hijri ? "  |  " + hijri : "") + "  |";
+    var spans = "";
+    for (var i=0;i<3;i++) spans += "<span>" + line + "</span>";
+    var track = '<div class="ds-track">' + spans + "</div>";
+    document.getElementById("dsWrap").innerHTML = track + track.replace('class="ds-track"', 'class="ds-track" aria-hidden="true"');
+  } catch (e) { /* date strip is decorative; leave empty on failure */ }
+})();
+</script>
+
+</body>
+</html>

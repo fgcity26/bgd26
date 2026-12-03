@@ -31,6 +31,8 @@ export function CategoryDrawer() {
     search: false,
   });
   const [categories, setCategories] = useState<DrawerCategory[] | null>(null);
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState("newest");
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const openPanel = (next: Panel) => {
@@ -73,6 +75,12 @@ export function CategoryDrawer() {
 
   useEffect(() => {
     if (panel !== "search") return;
+    // Prefill from the current page's URL so the drawer reflects the
+    // search and sort the customer is already looking at.
+    const params = new URLSearchParams(window.location.search);
+    setQuery(params.get("q") ?? "");
+    const urlSort = params.get("sort") ?? "newest";
+    setSort(["newest", "featured", "price-asc", "price-desc"].includes(urlSort) ? urlSort : "newest");
     const timer = window.setTimeout(() => searchInputRef.current?.focus(), 250);
     return () => window.clearTimeout(timer);
   }, [panel]);
@@ -255,18 +263,34 @@ export function CategoryDrawer() {
                 </svg>
               </button>
             </div>
-            <form action="/shop" method="get" className="p-4" onSubmit={close}>
+            <form action="/shop" method="get" className="space-y-3 p-4" onSubmit={close}>
               <input
                 ref={searchInputRef}
                 name="q"
                 type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
                 placeholder="Product name"
                 aria-label="Search products"
                 className="min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm"
               />
+              <label className="block">
+                <span className="mb-1 block text-xs font-medium text-ink-500">Sort</span>
+                <select
+                  name="sort"
+                  value={sort}
+                  onChange={(event) => setSort(event.target.value)}
+                  className="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"
+                >
+                  <option value="newest">Newest</option>
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: low to high</option>
+                  <option value="price-desc">Price: high to low</option>
+                </select>
+              </label>
               <button
                 type="submit"
-                className="mt-3 min-h-11 w-full rounded-xl bg-brand-600 px-4 text-sm font-medium text-white transition-colors hover:bg-brand-700"
+                className="min-h-11 w-full rounded-xl bg-brand-600 px-4 text-sm font-medium text-white transition-colors hover:bg-brand-700"
               >
                 Search
               </button>

@@ -41,31 +41,10 @@ export default async function StorefrontHome() {
       {/* The hero sits first: one fifth of the viewport, then the catalogue.
           Up to six banner slides rotate here; the copy of slide one and the
           extra banners are edited at /storefront. */}
-      <HomeBanners slides={slides} bullets={content.bullets} />
-
-      <section aria-label="Why shop with us" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 p-3">
-          <p className="text-sm font-medium text-ink-900">Cash on Delivery</p>
-          <p className="mt-0.5 text-xs text-ink-500">Pay when your order arrives at your door.</p>
-        </div>
-        <div className="rounded-2xl border border-slate-200 p-3">
-          <p className="text-sm font-medium text-ink-900">Delivery across Bangladesh</p>
-          <p className="mt-0.5 text-xs text-ink-500">Dhaka City ৳60 · Dhaka Suburb ৳90 · nationwide by area.</p>
-        </div>
-        <div className="rounded-2xl border border-slate-200 p-3">
-          <p className="text-sm font-medium text-ink-900">bKash &amp; Nagad</p>
-          <p className="mt-0.5 text-xs text-ink-500">Mobile payments are verified before dispatch.</p>
-        </div>
-        <a
-          href={SHOP_WHATSAPP_LINK}
-          target="_blank"
-          rel="noreferrer"
-          className="rounded-2xl border border-slate-200 p-3 transition-colors hover:border-brand-300 hover:bg-brand-50"
-        >
-          <p className="text-sm font-medium text-ink-900">WhatsApp support</p>
-          <p className="mt-0.5 text-xs text-ink-500">Tap to chat with us.</p>
-        </a>
-      </section>
+      {/* The trust chips that used to sit under the hero now render at the
+          bottom of the page (owner's request, 2026-12-03), so the hero is
+          followed straight by the categories. */}
+      <HomeBanners slides={slides} bullets={[]} />
 
       {categories.length > 0 ? (
         <section>
@@ -187,6 +166,39 @@ export default async function StorefrontHome() {
             <FacebookIcon className="size-5" />
           </a>
         </div>
+      </section>
+
+      {content.bullets.length > 0 ? (
+        <ul className="flex flex-wrap gap-2 text-xs text-ink-600">
+          {content.bullets.map((bullet) => (
+            <li key={bullet} className="rounded-full bg-slate-100 px-3 py-1.5">
+              {bullet}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <section aria-label="Why shop with us" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="rounded-2xl border border-slate-200 p-3">
+          <p className="text-sm font-medium text-ink-900">Cash on Delivery</p>
+          <p className="mt-0.5 text-xs text-ink-500">Pay when your order arrives at your door.</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 p-3">
+          <p className="text-sm font-medium text-ink-900">Delivery across Bangladesh</p>
+          <p className="mt-0.5 text-xs text-ink-500">Dhaka City ৳60 · Dhaka Suburb ৳90 · nationwide by area.</p>
+        </div>
+        <div className="rounded-2xl border border-slate-200 p-3">
+          <p className="text-sm font-medium text-ink-900">bKash &amp; Nagad</p>
+          <p className="mt-0.5 text-xs text-ink-500">Mobile payments are verified before dispatch.</p>
+        </div>
+        <a
+          href={SHOP_WHATSAPP_LINK}
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-2xl border border-slate-200 p-3 transition-colors hover:border-brand-300 hover:bg-brand-50"
+        >
+          <p className="text-sm font-medium text-ink-900">WhatsApp support</p>
+          <p className="mt-0.5 text-xs text-ink-500">Tap to chat with us.</p>
+        </a>
       </section>
     </div>
   );

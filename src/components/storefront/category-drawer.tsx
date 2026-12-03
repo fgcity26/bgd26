@@ -13,9 +13,10 @@ type DrawerCategory = {
 /**
  * Category push menu (owner's request, 2026-12-03): a slim tab on the
  * right edge of the screen opens a drawer that slides in from the right
- * with every category. The list is fetched from /api/storefront/categories on
- * first open, so the layout itself stays cacheable — the same pattern as
- * the cart badge.
+ * with every category, and a product search bar below the categories
+ * (owner's layout, 2026-12-03). The list is fetched from
+ * /api/storefront/categories on first open, so the layout itself stays
+ * cacheable — the same pattern as the cart badge.
  */
 export function CategoryDrawer() {
   const [open, setOpen] = useState(false);
@@ -161,6 +162,32 @@ export function CategoryDrawer() {
                   </Link>
                 ))
               )}
+
+              <div className="mt-2 border-t border-slate-200 px-1 pt-3 pb-1">
+                <p className="px-2 text-xs font-semibold tracking-wide text-ink-500 uppercase">
+                  Search products
+                </p>
+                <form
+                  action="/shop"
+                  method="get"
+                  className="mt-2 flex gap-2"
+                  onSubmit={() => setOpen(false)}
+                >
+                  <input
+                    name="q"
+                    type="search"
+                    placeholder="Product name"
+                    aria-label="Search products"
+                    className="min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm"
+                  />
+                  <button
+                    type="submit"
+                    className="min-h-11 shrink-0 rounded-xl bg-brand-600 px-4 text-sm font-medium text-white transition-colors hover:bg-brand-700"
+                  >
+                    Search
+                  </button>
+                </form>
+              </div>
             </nav>
           </div>
         </div>

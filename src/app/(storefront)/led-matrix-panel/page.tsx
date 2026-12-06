@@ -50,6 +50,15 @@ const FOR_WHOM = [
   "সুপারশপ",
 ];
 
+
+const SIZES = [
+  { size: "14 Inch", width: "4 Inch", price: "৳2,500" },
+  { size: "24 Inch", width: "5 Inch", price: "৳3,600" },
+  { size: "36 Inch", width: "8 Inch", price: "৳5,900" },
+  { size: "54 Inch", width: "8 Inch", price: "৳9,500" },
+  { size: "70 Inch", width: "8 Inch", price: "৳14,900" },
+];
+
 export default function LedMatrixPanelPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-10">
@@ -103,7 +112,7 @@ export default function LedMatrixPanelPage() {
           </a>
         </div>
         <p className="mt-3 text-xs text-amber-800">
-          দাম ও সাইজের বিস্তারিত জানতে কল করুন — বুকিং সম্পূর্ণ ফ্রি, অগ্রিম টাকা লাগবে না।
+          বুকিং সম্পূর্ণ ফ্রি — অগ্রিম টাকা লাগবে না, পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন।
         </p>
       </section>
 
@@ -117,6 +126,35 @@ export default function LedMatrixPanelPage() {
               <p className="mt-1 text-sm text-ink-500">{f.body}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+
+      {/* Sizes */}
+      <section>
+        <h2 className="text-center text-xl font-bold text-ink-900">সব সাইজ ও দাম</h2>
+        <p className="mt-2 text-center text-sm text-ink-500">
+          মোট ৫টি সাইজ আসছে পরের ব্যাচে — দোকানের জায়গা অনুযায়ী পছন্দের সাইজ বুক করুন।
+        </p>
+        <div className="mx-auto mt-5 max-w-2xl overflow-hidden rounded-2xl border border-slate-200">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="bg-slate-50 text-left text-ink-700">
+                <th className="px-4 py-2 font-medium">সাইজ (দৈর্ঘ্য)</th>
+                <th className="px-4 py-2 font-medium">প্রস্থ</th>
+                <th className="px-4 py-2 font-medium">মূল্য</th>
+              </tr>
+            </thead>
+            <tbody className="text-ink-600">
+              {SIZES.map((s) => (
+                <tr key={s.size} className="border-t border-slate-200">
+                  <td className="px-4 py-2 font-medium text-ink-900">{s.size}</td>
+                  <td className="px-4 py-2">{s.width}</td>
+                  <td className="px-4 py-2">{s.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 

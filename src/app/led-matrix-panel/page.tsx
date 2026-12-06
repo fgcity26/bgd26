@@ -1,0 +1,216 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import BookingForm, { StickyBookBar } from "./booking-form";
+import { PANEL_SIZES, taka } from "./sizes";
+import { SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
+
+export const metadata: Metadata = {
+  title: "LED Matrix Panel — বুকিং চলছে",
+  description:
+    "Programmable LED Matrix Panel for shop advertising — change offers and messages anytime from a mobile app. 5 sizes from ৳2,500. Current stock finished; book now for the next batch, cash on delivery.",
+  alternates: { canonical: "/led-matrix-panel" },
+};
+
+const FEATURES = [
+  { title: "মোবাইল অ্যাপে লেখা বদলান", body: "দোকানে বসেই ফোন থেকে যেকোনো সময় নতুন অফার, দাম বা বার্তা ডিসপ্লেতে তুলুন।" },
+  { title: "Animation ও Lighting Effect", body: "চলমান লেখা আর আকর্ষণীয় অ্যানিমেশনে পথচারীর চোখ আটকাবে আপনার দোকানেই।" },
+  { title: "নিজের পছন্দমতো Text", body: "SALE, DISCOUNT, NEW ARRIVAL, SPECIAL OFFER — প্রতিদিন নতুন মেসেজ সাজান নিজের মতো করে।" },
+  { title: "৫টি ভিন্ন সাইজ", body: "ছোট কাউন্টার থেকে বড় শোরুম — দোকানের জায়গা অনুযায়ী সাইজ বেছে নিন।" },
+  { title: "Remote Control সঙ্গে", body: "অ্যাপ ছাড়াও রিমোট দিয়ে দূর থেকে ডিসপ্লে বদলানো যায়।" },
+  { title: "Flexible ও USB Power", body: "বাঁকানো যায় এমন পাতলা প্যানেল, চলে USB পাওয়ারে — লাগানো সহজ, ঝামেলা নেই।" },
+];
+
+const TRUST = ["ক্যাশ অন ডেলিভারি", "ডেলিভারির সময় পণ্য চেক করে নিন", "সারা দেশে ডেলিভারি", "ফেনী সদরে ফ্রি পিকআপ"];
+
+const FAQS = [
+  {
+    q: "স্টক কবে আসবে?",
+    a: "পরের ব্যাচ শীঘ্রই আসছে। নির্দিষ্ট তারিখ এখনই বলা যাচ্ছে না — তবে বুক করে রাখলে স্টক এলেই সবার আগে আপনাকে কল করে জানানো হবে।",
+  },
+  {
+    q: "বুক করতে কি অগ্রিম টাকা লাগবে?",
+    a: "না। বুকিং সম্পূর্ণ ফ্রি। পণ্য হাতে পেয়ে ক্যাশ অন ডেলিভারিতে মূল্য পরিশোধ করবেন।",
+  },
+  {
+    q: "ডেলিভারি চার্জ কত?",
+    a: "ঢাকা সিটিতে ৳60, ঢাকার বাইরে ৳120, আর ফেনী সদরে পিকআপ সম্পূর্ণ ফ্রি। ঢাকা সিটিতে ৳3,000+ অর্ডারে ডেলিভারি ফ্রি।",
+  },
+  {
+    q: "প্যানেলে কি বাংলা লেখা দেখানো যাবে?",
+    a: "অ্যাপ থেকে নিজের পছন্দমতো text, emoji আর animation দেওয়া যায়। কোনো কিছু নিয়ে সন্দেহ থাকলে বুকিংয়ের সময় WhatsApp-এ জিজ্ঞেস করে নিন।",
+  },
+  {
+    q: "পণ্যে সমস্যা থাকলে কী হবে?",
+    a: "ডেলিভারির সময় ডেলিভারি ম্যানের সামনেই পণ্য চেক করে নিন। সমস্যা থাকলে তখনই জানান — আমাদের রিটার্ন নীতি অনুযায়ী ব্যবস্থা নেওয়া হবে।",
+  },
+];
+
+export default function LedMatrixPanelLanding() {
+  return (
+    <div className="min-h-dvh bg-white pb-16 sm:pb-0">
+      {/* Announcement bar */}
+      <div className="bg-brand-700 px-4 py-1.5 text-center text-xs text-white">
+        সারা দেশে ক্যাশ অন ডেলিভারি · বর্তমান স্টক শেষ — পরের ব্যাচের বুকিং চলছে
+      </div>
+
+      {/* Minimal header: logo + call only */}
+      <header className="border-b border-slate-100">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+          <a href="https://bgd26.com" className="flex items-center gap-2.5">
+            <Image src="/brand-logo-round.webp" alt="bgd26" width={40} height={40} className="size-10 rounded-full" />
+            <span className="leading-tight">
+              <span className="block text-sm font-bold text-ink-900">shop.bgd26.com</span>
+              <span className="block text-[11px] font-medium tracking-wide text-ink-500">FENI · BANGLADESH</span>
+            </span>
+          </a>
+          <a href="tel:+8801859180732" className="inline-flex min-h-10 items-center rounded-full bg-brand-700 px-4 text-sm font-semibold text-white hover:bg-brand-800">
+            কল করুন
+          </a>
+        </div>
+      </header>
+
+      <main className="mx-auto w-full max-w-6xl space-y-12 px-4 py-8 sm:px-6">
+        {/* Hero */}
+        <section className="grid items-center gap-6 lg:grid-cols-2">
+          <div className="text-center lg:text-left">
+            <p className="inline-block rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-800 ring-1 ring-amber-200">
+              Stock শেষ · Next batch booking open
+            </p>
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
+              LED Matrix Panel
+            </h1>
+            <p className="mt-3 text-base text-ink-600">
+              দোকানের সামনেই জ্বলজ্বল করবে আপনার অফার আর ব্র্যান্ডের বার্তা — একটাই ডিসপ্লে,
+              প্রতিদিন নতুন প্রচারণা। মোবাইল অ্যাপ দিয়ে লেখা বদলান যেকোনো সময়।
+            </p>
+            <p className="mt-4 text-lg font-bold text-ink-900">
+              {taka(PANEL_SIZES[0].price)} <span className="text-sm font-medium text-ink-500">থেকে শুরু · ৫টি সাইজ</span>
+            </p>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <a href="#book" className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-700 px-6 text-base font-bold text-white shadow-sm hover:bg-brand-800">
+                এখনই বুক করুন
+              </a>
+              <a href={SHOP_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-base font-semibold text-brand-700 ring-1 ring-brand-600 hover:bg-brand-50">
+                WhatsApp-এ জিজ্ঞেস করুন
+              </a>
+            </div>
+            <ul className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
+              {TRUST.map((t) => (
+                <li key={t} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-ink-700">✓ {t}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="overflow-hidden rounded-3xl border border-slate-200">
+            <Image src="/led-matrix-panel.jpg" alt="Flexible LED Matrix Panel showing colourful scrolling text, with its mobile app and remote control" width={1200} height={1200} className="h-auto w-full object-cover" priority />
+          </div>
+        </section>
+
+        {/* Stock notice */}
+        <section className="rounded-3xl bg-amber-50 px-5 py-6 text-center ring-1 ring-amber-200 sm:px-8">
+          <h2 className="text-xl font-bold text-amber-900">বর্তমান স্টক শেষ</h2>
+          <p className="mx-auto mt-2 max-w-2xl text-sm text-amber-900">
+            Present stock is finished. পরের ব্যাচের স্টক সীমিত — যারা আগে বুক করবেন, তারাই আগে
+            পাবেন। নিচের ফর্মে বুক করে রাখুন, স্টক এলেই আমরা কল করব।
+          </p>
+        </section>
+
+        {/* Features */}
+        <section>
+          <h2 className="text-center text-xl font-bold text-ink-900">যা যা পাচ্ছেন এই প্যানেলে</h2>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FEATURES.map((f) => (
+              <div key={f.title} className="rounded-2xl border border-slate-200 bg-white p-4">
+                <h3 className="text-sm font-semibold text-ink-900">✓ {f.title}</h3>
+                <p className="mt-1 text-sm text-ink-500">{f.body}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-center text-sm text-ink-500">
+            মানানসই: কাপড়ের দোকান · কসমেটিকস শপ · মোবাইল শপ · রেস্টুরেন্ট · শোরুম · সুপারশপ
+          </p>
+        </section>
+
+        {/* Sizes */}
+        <section>
+          <h2 className="text-center text-xl font-bold text-ink-900">সব সাইজ ও দাম</h2>
+          <p className="mt-2 text-center text-sm text-ink-500">মোট ৫টি সাইজ আসছে পরের ব্যাচে — জায়গা অনুযায়ী পছন্দের সাইজ বুক করুন।</p>
+          <div className="mx-auto mt-5 max-w-2xl overflow-hidden rounded-2xl border border-slate-200">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="bg-slate-50 text-left text-ink-700">
+                  <th className="px-4 py-2 font-medium">সাইজ (দৈর্ঘ্য)</th>
+                  <th className="px-4 py-2 font-medium">প্রস্থ</th>
+                  <th className="px-4 py-2 font-medium">মূল্য</th>
+                </tr>
+              </thead>
+              <tbody className="text-ink-600">
+                {PANEL_SIZES.map((s) => (
+                  <tr key={s.size} className="border-t border-slate-200">
+                    <td className="px-4 py-2 font-medium text-ink-900">{s.size}</td>
+                    <td className="px-4 py-2">{s.width}</td>
+                    <td className="px-4 py-2">{taka(s.price)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Booking form */}
+        <section id="book" className="mx-auto max-w-2xl scroll-mt-6 rounded-3xl border-2 border-brand-700 bg-white px-5 py-6 sm:px-8">
+          <h2 className="text-center text-xl font-bold text-ink-900">পরের ব্যাচের জন্য বুক করুন</h2>
+          <p className="mt-1 text-center text-sm text-ink-500">ফর্মটি পূরণ করুন — বুকিং সম্পূর্ণ ফ্রি, অগ্রিম টাকা লাগবে না।</p>
+          <div className="mt-5">
+            <BookingForm />
+          </div>
+          <ol className="mt-6 space-y-2 border-t border-slate-100 pt-4 text-sm text-ink-600">
+            <li><strong className="font-semibold text-ink-900">১. বুক করুন —</strong> ফর্ম পূরণ করে WhatsApp-এ পাঠালেই বুকিং নোট হয়ে যাবে।</li>
+            <li><strong className="font-semibold text-ink-900">২. কনফার্ম কল —</strong> স্টক এলেই আমরা ফোন করে বুকিং কনফার্ম করব।</li>
+            <li><strong className="font-semibold text-ink-900">৩. ক্যাশ অন ডেলিভারি —</strong> পণ্য হাতে পেয়ে টাকা দিন, ডেলিভারির সময় চেক করে নিন।</li>
+          </ol>
+        </section>
+
+        {/* FAQ */}
+        <section className="mx-auto max-w-3xl">
+          <h2 className="text-center text-xl font-bold text-ink-900">সাধারণ জিজ্ঞাসা</h2>
+          <div className="mt-5 space-y-3">
+            {FAQS.map((f) => (
+              <div key={f.q} className="rounded-2xl border border-slate-200 bg-white p-4">
+                <h3 className="text-sm font-semibold text-ink-900">{f.q}</h3>
+                <p className="mt-1 text-sm text-ink-500">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="rounded-3xl bg-brand-700 px-5 py-8 text-center text-white sm:px-8">
+          <h2 className="text-2xl font-bold">ব্যাচের স্টক সীমিত — আগে বুক করলে আগে পাবেন</h2>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-white/85">কল করুন অথবা ফর্মে বুক করে রাখুন। স্টক এলেই সবার আগে আপনার কাছে খবর যাবে।</p>
+          <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="#book" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 text-base font-bold text-brand-800 sm:w-auto">এখনই বুক করুন</a>
+            <a href="tel:+8801859180732" className="inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-base font-semibold text-white ring-1 ring-white/70 hover:bg-white/10 sm:w-auto">কল করুন</a>
+          </div>
+        </section>
+      </main>
+
+      {/* Minimal footer */}
+      <footer className="border-t border-slate-100">
+        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-2 px-4 py-6 text-center text-xs text-ink-500 sm:px-6">
+          <p className="font-semibold text-ink-700">shop.bgd26.com · Feni, Bangladesh</p>
+          <p>
+            <Link href="/shop" className="underline">সব পণ্য দেখুন</Link>
+            {" · "}
+            <Link href="/delivery" className="underline">Delivery Policy</Link>
+            {" · "}
+            <Link href="/returns" className="underline">Returns</Link>
+          </p>
+          <p>Shop. Travel. Enjoy.</p>
+        </div>
+      </footer>
+
+      <StickyBookBar />
+    </div>
+  );
+}

@@ -13,15 +13,18 @@ export const metadata: Metadata = {
 };
 
 const FEATURES = [
-  { title: "মোবাইল অ্যাপে লেখা বদলান", body: "দোকানে বসেই ফোন থেকে যেকোনো সময় নতুন অফার, দাম বা বার্তা ডিসপ্লেতে তুলুন।" },
-  { title: "Animation ও Lighting Effect", body: "চলমান লেখা আর আকর্ষণীয় অ্যানিমেশনে পথচারীর চোখ আটকাবে আপনার দোকানেই।" },
-  { title: "নিজের পছন্দমতো Text", body: "SALE, DISCOUNT, NEW ARRIVAL, SPECIAL OFFER — প্রতিদিন নতুন মেসেজ সাজান নিজের মতো করে।" },
-  { title: "৫টি ভিন্ন সাইজ", body: "ছোট কাউন্টার থেকে বড় শোরুম — দোকানের জায়গা অনুযায়ী সাইজ বেছে নিন।" },
-  { title: "Remote Control সঙ্গে", body: "অ্যাপ ছাড়াও রিমোট দিয়ে দূর থেকে ডিসপ্লে বদলানো যায়।" },
-  { title: "Flexible ও USB Power", body: "বাঁকানো যায় এমন পাতলা প্যানেল, চলে USB পাওয়ারে — লাগানো সহজ, ঝামেলা নেই।" },
+  { title: "মোবাইল অ্যাপে লেখা বদলান", body: "দোকানে বসেই ফোন থেকে যেকোনো সময় নতুন অফার, দাম বা বার্তা ডিসপ্লেতে তুলুন।", tint: "bg-emerald-50 ring-emerald-200", dot: "bg-emerald-500" },
+  { title: "Animation ও Lighting Effect", body: "চলমান লেখা আর আকর্ষণীয় অ্যানিমেশনে পথচারীর চোখ আটকাবে আপনার দোকানেই।", tint: "bg-fuchsia-50 ring-fuchsia-200", dot: "bg-fuchsia-500" },
+  { title: "নিজের পছন্দমতো Text", body: "SALE, DISCOUNT, NEW ARRIVAL, SPECIAL OFFER — প্রতিদিন নতুন মেসেজ সাজান নিজের মতো করে।", tint: "bg-sky-50 ring-sky-200", dot: "bg-sky-500" },
+  { title: "৫টি ভিন্ন সাইজ", body: "ছোট কাউন্টার থেকে বড় শোরুম — দোকানের জায়গা অনুযায়ী সাইজ বেছে নিন।", tint: "bg-amber-50 ring-amber-200", dot: "bg-amber-500" },
+  { title: "Remote Control সঙ্গে", body: "অ্যাপ ছাড়াও রিমোট দিয়ে দূর থেকে ডিসপ্লে বদলানো যায়।", tint: "bg-violet-50 ring-violet-200", dot: "bg-violet-500" },
+  { title: "Flexible ও USB Power", body: "বাঁকানো যায় এমন পাতলা প্যানেল, চলে USB পাওয়ারে — লাগানো সহজ, ঝামেলা নেই।", tint: "bg-rose-50 ring-rose-200", dot: "bg-rose-500" },
 ];
 
 const TRUST = ["ক্যাশ অন ডেলিভারি", "ডেলিভারির সময় পণ্য চেক করে নিন", "সারা দেশে ডেলিভারি", "ফেনী সদরে ফ্রি পিকআপ"];
+
+const TICKER = ["SALE", "WELCOME", "NEW ARRIVAL", "DISCOUNT", "SPECIAL OFFER", "OPEN", "EID COLLECTION", "BEST PRICE"];
+const TICKER_COLORS = ["text-emerald-400", "text-sky-400", "text-fuchsia-400", "text-amber-300", "text-rose-400", "text-lime-300", "text-cyan-300", "text-orange-300"];
 
 const FAQS = [
   {
@@ -49,6 +52,11 @@ const FAQS = [
 export default function LedMatrixPanelLanding() {
   return (
     <div className="min-h-dvh bg-white pb-16 sm:pb-0">
+      <style>{`
+        @keyframes ledscroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        .led-marquee { animation: ledscroll 22s linear infinite; }
+      `}</style>
+
       {/* Announcement bar */}
       <div className="bg-brand-700 px-4 py-1.5 text-center text-xs text-white">
         সারা দেশে ক্যাশ অন ডেলিভারি · বর্তমান স্টক শেষ — পরের ব্যাচের বুকিং চলছে
@@ -70,44 +78,61 @@ export default function LedMatrixPanelLanding() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl space-y-12 px-4 py-8 sm:px-6">
-        {/* Hero */}
-        <section className="grid items-center gap-6 lg:grid-cols-2">
+      {/* Hero — dark, like the panel itself */}
+      <section className="relative overflow-hidden bg-slate-950">
+        <div aria-hidden className="pointer-events-none absolute -left-24 top-0 size-72 rounded-full bg-emerald-500/25 blur-3xl" />
+        <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 size-72 rounded-full bg-fuchsia-500/25 blur-3xl" />
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-14">
           <div className="text-center lg:text-left">
-            <p className="inline-block rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-800 ring-1 ring-amber-200">
+            <p className="inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-300 ring-1 ring-amber-300/40">
               Stock শেষ · Next batch booking open
             </p>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
+            <h1 className="mt-4 bg-gradient-to-r from-emerald-300 via-sky-300 to-fuchsia-300 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl">
               LED Matrix Panel
             </h1>
-            <p className="mt-3 text-base text-ink-600">
+            <p className="mt-4 text-base leading-relaxed text-slate-300">
               দোকানের সামনেই জ্বলজ্বল করবে আপনার অফার আর ব্র্যান্ডের বার্তা — একটাই ডিসপ্লে,
               প্রতিদিন নতুন প্রচারণা। মোবাইল অ্যাপ দিয়ে লেখা বদলান যেকোনো সময়।
             </p>
-            <p className="mt-4 text-lg font-bold text-ink-900">
-              {taka(PANEL_SIZES[0].price)} <span className="text-sm font-medium text-ink-500">থেকে শুরু · ৫টি সাইজ</span>
+            <p className="mt-5 text-2xl font-extrabold text-white">
+              {taka(PANEL_SIZES[0].price)} <span className="text-sm font-medium text-slate-400">থেকে শুরু · ৫টি সাইজ</span>
             </p>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
-              <a href="#book" className="inline-flex min-h-12 items-center justify-center rounded-full bg-brand-700 px-6 text-base font-bold text-white shadow-sm hover:bg-brand-800">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
+              <a href="#book" className="inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-7 text-base font-bold text-white shadow-lg shadow-emerald-500/30 hover:from-emerald-400 hover:to-teal-400">
                 এখনই বুক করুন
               </a>
-              <a href={SHOP_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-base font-semibold text-brand-700 ring-1 ring-brand-600 hover:bg-brand-50">
+              <a href={SHOP_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full px-7 text-base font-semibold text-white ring-1 ring-white/40 hover:bg-white/10">
                 WhatsApp-এ জিজ্ঞেস করুন
               </a>
             </div>
-            <ul className="mt-5 flex flex-wrap justify-center gap-2 lg:justify-start">
+            <ul className="mt-6 flex flex-wrap justify-center gap-2 lg:justify-start">
               {TRUST.map((t) => (
-                <li key={t} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-ink-700">✓ {t}</li>
+                <li key={t} className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-200 ring-1 ring-white/15">✓ {t}</li>
               ))}
             </ul>
           </div>
-          <div className="overflow-hidden rounded-3xl border border-slate-200">
-            <Image src="/led-matrix-panel.jpg" alt="Flexible LED Matrix Panel showing colourful scrolling text, with its mobile app and remote control" width={1200} height={1200} className="h-auto w-full object-cover" priority />
+          <div className="relative">
+            <div aria-hidden className="absolute inset-6 rounded-full bg-sky-500/20 blur-3xl" />
+            <div className="relative overflow-hidden rounded-3xl ring-1 ring-white/20">
+              <Image src="/led-matrix-panel.jpg" alt="Flexible LED Matrix Panel showing colourful scrolling text, with its mobile app and remote control" width={1200} height={1200} className="h-auto w-full object-cover" priority />
+            </div>
           </div>
-        </section>
+        </div>
+        {/* LED ticker — like the panel's own scrolling text */}
+        <div className="relative border-t border-white/10 bg-black/60 py-2.5">
+          <div className="flex overflow-hidden">
+            <div className="led-marquee flex shrink-0 items-center gap-8 whitespace-nowrap pr-8 font-mono text-sm font-bold tracking-widest">
+              {[...TICKER, ...TICKER].map((w, i) => (
+                <span key={i} className={TICKER_COLORS[i % TICKER_COLORS.length]}>✦ {w}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <main className="mx-auto w-full max-w-6xl space-y-12 px-4 py-10 sm:px-6">
         {/* Stock notice */}
-        <section className="rounded-3xl bg-amber-50 px-5 py-6 text-center ring-1 ring-amber-200 sm:px-8">
+        <section className="rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 px-5 py-6 text-center ring-1 ring-amber-200 sm:px-8">
           <h2 className="text-xl font-bold text-amber-900">বর্তমান স্টক শেষ</h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-amber-900">
             Present stock is finished. পরের ব্যাচের স্টক সীমিত — যারা আগে বুক করবেন, তারাই আগে
@@ -120,9 +145,12 @@ export default function LedMatrixPanelLanding() {
           <h2 className="text-center text-xl font-bold text-ink-900">যা যা পাচ্ছেন এই প্যানেলে</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => (
-              <div key={f.title} className="rounded-2xl border border-slate-200 bg-white p-4">
-                <h3 className="text-sm font-semibold text-ink-900">✓ {f.title}</h3>
-                <p className="mt-1 text-sm text-ink-500">{f.body}</p>
+              <div key={f.title} className={"rounded-2xl p-4 ring-1 " + f.tint}>
+                <h3 className="flex items-center gap-2 text-sm font-semibold text-ink-900">
+                  <span className={"flex size-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white " + f.dot}>✓</span>
+                  {f.title}
+                </h3>
+                <p className="mt-1.5 text-sm text-ink-600">{f.body}</p>
               </div>
             ))}
           </div>
@@ -131,25 +159,41 @@ export default function LedMatrixPanelLanding() {
           </p>
         </section>
 
+        {/* What's in the box */}
+        <section className="grid items-center gap-6 rounded-3xl bg-slate-50 px-5 py-6 ring-1 ring-slate-200 sm:px-8 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-2xl ring-1 ring-slate-200">
+            <Image src="/led-matrix-panel-box.webp" alt="LED Matrix Panel in its box with remote control, USB cable and mobile app" width={1200} height={1200} className="h-auto w-full object-cover" />
+          </div>
+          <div>
+            <h2 className="text-xl font-bold text-ink-900">বাক্সে যা যা থাকছে</h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-ink-700">
+              <li className="flex gap-2"><span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[11px] font-bold text-white">✓</span> Flexible LED Matrix Panel — বাঁকানো যায়, যেকোনো সমতল জায়গায় লাগানো যায়</li>
+              <li className="flex gap-2"><span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[11px] font-bold text-white">✓</span> Remote Control — দূর থেকে ডিসপ্লে বদলানোর জন্য</li>
+              <li className="flex gap-2"><span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[11px] font-bold text-white">✓</span> USB Power Cable — পাওয়ার ব্যাংক বা অ্যাডাপ্টারেই চলবে</li>
+              <li className="flex gap-2"><span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-600 text-[11px] font-bold text-white">✓</span> Mobile App Control — Text, Gallery, DIY Animation, Clock ও Date মোড</li>
+            </ul>
+          </div>
+        </section>
+
         {/* Sizes */}
         <section>
           <h2 className="text-center text-xl font-bold text-ink-900">সব সাইজ ও দাম</h2>
           <p className="mt-2 text-center text-sm text-ink-500">মোট ৫টি সাইজ আসছে পরের ব্যাচে — জায়গা অনুযায়ী পছন্দের সাইজ বুক করুন।</p>
-          <div className="mx-auto mt-5 max-w-2xl overflow-hidden rounded-2xl border border-slate-200">
+          <div className="mx-auto mt-5 max-w-2xl overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
             <table className="w-full text-sm">
               <thead>
-                <tr className="bg-slate-50 text-left text-ink-700">
-                  <th className="px-4 py-2 font-medium">সাইজ (দৈর্ঘ্য)</th>
-                  <th className="px-4 py-2 font-medium">প্রস্থ</th>
-                  <th className="px-4 py-2 font-medium">মূল্য</th>
+                <tr className="bg-brand-700 text-left text-white">
+                  <th className="px-4 py-2.5 font-semibold">সাইজ (দৈর্ঘ্য)</th>
+                  <th className="px-4 py-2.5 font-semibold">প্রস্থ</th>
+                  <th className="px-4 py-2.5 font-semibold">মূল্য</th>
                 </tr>
               </thead>
               <tbody className="text-ink-600">
-                {PANEL_SIZES.map((s) => (
-                  <tr key={s.size} className="border-t border-slate-200">
-                    <td className="px-4 py-2 font-medium text-ink-900">{s.size}</td>
-                    <td className="px-4 py-2">{s.width}</td>
-                    <td className="px-4 py-2">{taka(s.price)}</td>
+                {PANEL_SIZES.map((s, i) => (
+                  <tr key={s.size} className={"border-t border-slate-200 " + (i % 2 === 1 ? "bg-slate-50" : "bg-white")}>
+                    <td className="px-4 py-2.5 font-semibold text-ink-900">{s.size}</td>
+                    <td className="px-4 py-2.5">{s.width}</td>
+                    <td className="px-4 py-2.5 font-bold text-brand-700">{taka(s.price)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -158,7 +202,7 @@ export default function LedMatrixPanelLanding() {
         </section>
 
         {/* Booking form */}
-        <section id="book" className="mx-auto max-w-2xl scroll-mt-6 rounded-3xl border-2 border-brand-700 bg-white px-5 py-6 sm:px-8">
+        <section id="book" className="mx-auto max-w-2xl scroll-mt-6 rounded-3xl bg-white px-5 py-6 shadow-xl ring-2 ring-brand-600 sm:px-8">
           <h2 className="text-center text-xl font-bold text-ink-900">পরের ব্যাচের জন্য বুক করুন</h2>
           <p className="mt-1 text-center text-sm text-ink-500">ফর্মটি পূরণ করুন — বুকিং সম্পূর্ণ ফ্রি, অগ্রিম টাকা লাগবে না।</p>
           <div className="mt-5">
@@ -185,11 +229,11 @@ export default function LedMatrixPanelLanding() {
         </section>
 
         {/* Final CTA */}
-        <section className="rounded-3xl bg-brand-700 px-5 py-8 text-center text-white sm:px-8">
+        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-800 via-brand-700 to-teal-600 px-5 py-8 text-center text-white sm:px-8">
           <h2 className="text-2xl font-bold">ব্যাচের স্টক সীমিত — আগে বুক করলে আগে পাবেন</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-white/85">কল করুন অথবা ফর্মে বুক করে রাখুন। স্টক এলেই সবার আগে আপনার কাছে খবর যাবে।</p>
           <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="#book" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 text-base font-bold text-brand-800 sm:w-auto">এখনই বুক করুন</a>
+            <a href="#book" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 text-base font-bold text-brand-800 shadow-lg sm:w-auto">এখনই বুক করুন</a>
             <a href="tel:+8801859180732" className="inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-base font-semibold text-white ring-1 ring-white/70 hover:bg-white/10 sm:w-auto">কল করুন</a>
           </div>
         </section>

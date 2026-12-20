@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>EduTech · bgd26 — Coming Soon</title>
-<meta name="description" content="bgd26 education technology is coming soon. Shop and travel are open as usual." />
+<title>Speak English, Little Stars! · GenAlfa Academy · EduTech · bgd26</title>
+<meta name="description" content="GenAlfa Academy-র শিশুদের Spoken English কোর্স Speak English, Little Stars! বয়স ৭–১০, NCTB Class 1–5, ৫ Level, ৮০ ক্লাস। প্রথম ৪টি ডেমো ক্লাস সম্পূর্ণ ফ্রি।" />
 <link rel="canonical" href="https://bgd26.com/edutech.html" />
 <link rel="icon" href="/brand-logo-round.webp" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,15 +45,39 @@
 
   main{padding:1.5rem 0 4rem}
 
-  /* Coming soon block */
-  .soon{background:var(--hero);color:#fff;border-radius:1.5rem;text-align:center;padding:3rem 1.25rem}
-  .soon .kicker{margin:0;font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fbbf24}
-  .soon h1{margin:.5rem 0 0;font-size:2rem;font-weight:700;letter-spacing:-.01em;line-height:1.15}
-  @media(min-width:640px){.soon h1{font-size:2.5rem}}
-  .soon .bn-big{margin:.35rem 0 0;font-size:1.25rem;font-weight:600;color:#d1fae5}
-  .soon p{margin:1rem auto 0;max-width:30rem;font-size:.95rem;color:#e2e8f0}
-  .soon .back{display:inline-block;margin-top:1.5rem;background:#fff;color:var(--hero);border-radius:.625rem;padding:.55rem 1.1rem;font-size:.9rem;font-weight:600}
-  .soon .back:hover{background:var(--brand-50)}
+  /* Course page */
+  .hero{background:var(--hero);color:#fff;border-radius:1.5rem;text-align:center;padding:2.5rem 1.25rem}
+  .hero .kicker{margin:0;font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fbbf24}
+  .hero h1{margin:.5rem 0 0;font-size:2rem;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+  @media(min-width:640px){.hero h1{font-size:2.75rem}}
+  .hero .central{margin:.75rem auto 0;max-width:34rem;font-size:1.1rem;font-weight:600;color:#fde68a;line-height:1.5}
+  .hero p{margin:1rem auto 0;max-width:36rem;font-size:.95rem;color:#e2e8f0;line-height:1.7}
+  .free{display:inline-block;margin-top:1.25rem;background:#fbbf24;color:#052e1b;border-radius:9999px;padding:.5rem 1.25rem;font-weight:700;font-size:1rem}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-top:1.5rem}
+  .cta-wa{display:inline-block;background:#25d366;color:#052e1b;border-radius:.625rem;padding:.7rem 1.4rem;font-size:1rem;font-weight:700}
+  .cta-wa:hover{background:#1ebe5b}
+  .cta-back{display:inline-block;background:#fff;color:var(--hero);border-radius:.625rem;padding:.7rem 1.1rem;font-size:.95rem;font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin-top:1.5rem}
+  @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{border:1px solid var(--line);border-radius:1rem;padding:1rem .5rem;text-align:center;background:#f8fafc}
+  .stat .big{display:block;font-size:1.5rem;font-weight:700;color:var(--brand-700)}
+  .stat .small{display:block;margin-top:.25rem;font-size:.8rem;color:var(--ink-500)}
+  section.block{margin-top:2.5rem}
+  section.block h2{font-size:1.4rem;font-weight:700;margin:0 0 1rem;color:var(--ink-900)}
+  .cards{display:grid;gap:.75rem}
+  @media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+  .card{border:1px solid var(--line);border-radius:1rem;padding:1rem 1.1rem;background:#fff}
+  .card h3{margin:0 0 .4rem;font-size:1rem;font-weight:700;color:var(--brand-700)}
+  .card p{margin:0;font-size:.9rem;color:#334155;line-height:1.7}
+  table.levels{width:100%;border-collapse:collapse;font-size:.92rem}
+  table.levels th,table.levels td{border:1px solid var(--line);padding:.6rem .75rem;text-align:left}
+  table.levels th{background:var(--brand-50);color:var(--brand-700)}
+  ul.ticks{list-style:none;margin:0;padding:0}
+  ul.ticks li{padding:.45rem 0 .45rem 1.6rem;position:relative;font-size:.95rem;color:#1e293b;line-height:1.65;border-bottom:1px solid #f1f5f9}
+  ul.ticks li::before{content:"✓";position:absolute;left:.2rem;color:var(--brand-600);font-weight:700}
+  .note{background:var(--brand-50);border:1px solid var(--brand-100);border-radius:1rem;padding:1.1rem 1.25rem;font-size:.95rem;line-height:1.75;color:#1e293b}
+  .addr{margin-top:2rem;text-align:center;font-size:.95rem;color:var(--ink-500);line-height:1.8}
+  .addr strong{color:var(--ink-900)}
 
   /* Footer */
   footer{border-top:1px solid var(--line);background:#f8fafc}
@@ -84,12 +108,74 @@
 </header>
 
 <main class="wrap">
-  <section class="soon">
-    <p class="kicker">EduTech · <span lang="bn">শিক্ষা-প্রযুক্তি</span></p>
-    <h1>Coming Soon</h1>
-    <p class="bn-big" lang="bn">শীঘ্রই আসছে</p>
-    <p>Our education technology service is starting soon. Until then, shopping and travel are open as usual — and for anything urgent, message us on WhatsApp from the home page.</p>
-    <a class="back" href="/">← Back to home</a>
+  <section class="hero">
+    <p class="kicker">EduTech · GenAlfa Academy</p>
+    <h1>Speak English, Little Stars!</h1>
+    <p class="central">শুধু English শেখা নয়, English-এ নিজের কথা আত্মবিশ্বাসের সঙ্গে বলতে শেখা!</p>
+    <p>৭–১০ বছর বয়সী শিশুদের জন্য Spoken English কোর্স। অনেক শিশু English বোঝে, লেখেও — কিন্তু বলতে গেলেই থেমে যায়। দোষ শিশুর নয়; দরকার বলার সুযোগ আর যত্ন। এই কোর্সে মুখস্থ বুলি নয়, শিশু শিখবে নিজের মনের কথা নিজে বলতে।</p>
+    <span class="free">প্রথম ৪টি ডেমো ক্লাস সম্পূর্ণ ফ্রি!</span>
+    <div class="cta-row">
+      <a class="cta-wa" href="https://wa.me/8801859180732" target="_blank" rel="noreferrer">WhatsApp-এ মেসেজ করুন</a>
+      <a class="cta-back" href="/">← হোমে ফিরুন</a>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><span class="big">৫ Level</span><span class="small">ধাপে ধাপে এগিয়ে যাওয়া</span></div>
+    <div class="stat"><span class="big">৮০ ক্লাস</span><span class="small">70 teaching + 5 mock + 5 final exam</span></div>
+    <div class="stat"><span class="big">প্রায় ১ মাস</span><span class="small">প্রতি Level</span></div>
+    <div class="stat"><span class="big">৬–১০ মিনিট</span><span class="small">একটানা কথা বলা (Level 5)</span></div>
+  </div>
+
+  <section class="block">
+    <h2>কেন এই কোর্স?</h2>
+    <div class="cards">
+      <div class="card"><h3>প্রথম ধাপ থেকেই মুখ খুলবে</h3><p>Level 1-এ ১ মিনিট থেকে ধাপে ধাপে Level 5-এ ৬–১০ মিনিট একটানা English-এ কথা বলা।</p></div>
+      <div class="card"><h3>স্কুলের পড়াও এগিয়ে যাবে</h3><p>NCTB Class 1–5 <em>English for Today</em>-এর core 589 words ও 112 verbs lesson-এর ভেতরেই; আরও 339 words ও 59 verbs revision-এর জন্য।</p></div>
+      <div class="card"><h3>খেলতে খেলতে শেখা</h3><p>Story Time-এর গল্প, Let's Act! অভিনয়, chant আর AI speaking assistant Tiger-এর সঙ্গে speaking practice।</p></div>
+      <div class="card"><h3>লজ্জা নয়, যত্ন</h3><p>আগে বাংলায় বুঝিয়ে ধীরে ধীরে English-এ নেওয়া হয় — ধীরে, স্নেহে, কেউ পিছিয়ে থাকে না।</p></div>
+      <div class="card"><h3>অগ্রগতি নিজের চোখে দেখবেন</h3><p>Home practice sheet, প্রতি Level-এ exam, আর প্রতি Level শেষে (মাসে একবার) অভিভাবকের জন্য progress report।</p></div>
+      <div class="card"><h3>শিক্ষকের তত্ত্বাবধানে AI</h3><p>Tiger একজন AI speaking assistant — সবসময় GenAlfa শিক্ষকের তত্ত্বাবধানে থাকে, কখনো একা class নেয় না।</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>৫টি Level — কথা বলার লক্ষ্য</h2>
+    <table class="levels">
+      <tr><th>Level</th><th>ক্লাস</th><th>কথা বলার লক্ষ্য</th></tr>
+      <tr><td>Level 1</td><td>16</td><td>১ মিনিট</td></tr>
+      <tr><td>Level 2</td><td>16</td><td>২–৩ মিনিট</td></tr>
+      <tr><td>Level 3</td><td>16</td><td>৩–৪ মিনিট</td></tr>
+      <tr><td>Level 4</td><td>16</td><td>৫–৬ মিনিট</td></tr>
+      <tr><td>Level 5</td><td>16</td><td>৬–১০ মিনিট</td></tr>
+    </table>
+  </section>
+
+  <section class="block">
+    <h2>প্রতিটি ক্লাস যেভাবে হয় (৬০ মিনিট)</h2>
+    <ul class="ticks">
+      <li><strong>প্রথম ১০ মিনিট:</strong> chant warm-up, revision ও দিনের topic — GenAlfa শিক্ষক</li>
+      <li><strong>মূল ৪০ মিনিট:</strong> Tiger-এর সঙ্গে speaking practice, গল্প ও অভিনয় — শিক্ষকের তত্ত্বাবধানে</li>
+      <li><strong>শেষ ১০ মিনিট:</strong> feedback ও home practice sheet — GenAlfa শিক্ষক</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>মূল্যায়ন</h2>
+    <ul class="ticks">
+      <li>প্রতি Level-এ ১৬টি ক্লাস: ১৪ teaching + mock test (Class 15) + final exam (Class 16)</li>
+      <li>মোট ৮০টি ক্লাস — 70 teaching + 5 mock test + 5 final exam</li>
+      <li>প্রতি Level শেষে অভিভাবকের জন্য progress report (মাসে একবার)</li>
+      <li>বাড়ির জন্য home practice sheet</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="note">সিদ্ধান্তের আগে নিজে এসে দেখুন — <strong>প্রথম ৪টি ডেমো ক্লাস সম্পূর্ণ ফ্রি!</strong> আজকের ছোট্ট তারকাই আগামী দিনের আত্মবিশ্বাসী বক্তা।</div>
+    <div class="cta-row">
+      <a class="cta-wa" href="https://wa.me/8801859180732" target="_blank" rel="noreferrer">WhatsApp-এ মেসেজ করুন</a>
+    </div>
+    <p class="addr"><strong>GenAlfa Academy</strong><br />Shanti Company Road, Feni</p>
   </section>
 </main>
 

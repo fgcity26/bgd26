@@ -110,6 +110,15 @@
   .footer-in .small{margin:.25rem 0 0;font-size:.75rem}
   .footer-links{display:flex;flex-wrap:wrap;gap:1rem;font-size:.75rem}
   .footer-links a:hover{color:var(--brand-700)}
+
+  .quicknav{position:sticky;top:68px;z-index:15;display:flex;gap:.5rem;overflow-x:auto;padding:.6rem 0;background:#fff;scrollbar-width:none}
+  .quicknav a{flex:0 0 auto;background:var(--brand-50);border:1px solid var(--brand-100);color:var(--brand-700);border-radius:9999px;padding:.45rem .9rem;font-size:.9rem;font-weight:700}
+  .quicknav a:hover{background:var(--brand-100)}
+  .choose{display:grid;gap:.75rem;margin-top:1rem}
+  @media(min-width:640px){.choose{grid-template-columns:repeat(3,1fr)}}
+  .choose a{border:2px solid var(--brand-600);border-radius:1rem;padding:1rem;text-align:center;font-weight:700;color:var(--brand-700);background:#fff}
+  .choose a span{display:block;font-size:.85rem;font-weight:500;color:var(--ink-500);margin-top:.3rem;line-height:1.6}
+  #toTop{position:fixed;right:1rem;bottom:1rem;z-index:30;background:var(--brand-600);color:#fff;border:0;border-radius:9999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 </style>
 </head>
 <body>
@@ -150,6 +159,15 @@
     <div class="stat"><span class="big">৬–১০ মিনিট</span><span class="small">একটানা কথা বলা (Level 5)</span></div>
   </div>
 
+
+  <nav class="quicknav" aria-label="EduTech navigation">
+    <a href="#courses">🌟 কোর্স</a><a href="#vocabulary">📚 শব্দভান্ডার</a><a href="#crochet">🧶 Crochet বই</a><a href="#why">কেন এই কোর্স?</a><a href="#levels">Level</a><a href="#contact">যোগাযোগ</a>
+  </nav>
+  <div class="choose">
+    <a href="#courses">🌟 English কোর্স<span>বয়স ৭–১০ · ফ্রি ডেমো ক্লাস</span></a>
+    <a href="#vocabulary">📚 শব্দের বই<span>Class 1–5 · PDF দেখুন</span></a>
+    <a href="#crochet">🧶 Crochet বই<span>মাত্র ৳৯৯ · English + বাংলা</span></a>
+  </div>
 
   <section class="block" id="courses">
     <h2>আমাদের কোর্স (Courses)</h2>
@@ -192,7 +210,7 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="why">
     <h2>কেন এই কোর্স?</h2>
     <div class="cards">
       <div class="card"><h3>প্রথম ধাপ থেকেই মুখ খুলবে</h3><p>Level 1-এ ১ মিনিট থেকে ধাপে ধাপে Level 5-এ ৬–১০ মিনিট একটানা English-এ কথা বলা।</p></div>
@@ -204,7 +222,7 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block" id="levels">
     <h2>৫টি Level — কথা বলার লক্ষ্য</h2>
     <table class="levels">
       <tr><th>Level</th><th>ক্লাস</th><th>কথা বলার লক্ষ্য</th></tr>
@@ -235,7 +253,7 @@
     </ul>
   </section>
 
-  <section class="block">
+  <section class="block" id="contact">
     <div class="note">সিদ্ধান্তের আগে নিজে এসে দেখুন — <strong>প্রথম ৪টি ডেমো ক্লাস সম্পূর্ণ ফ্রি!</strong> আজকের ছোট্ট তারকাই আগামী দিনের আত্মবিশ্বাসী বক্তা।</div>
     <div class="cta-row">
       <a class="cta-wa" href="https://wa.me/8801859180732" target="_blank" rel="noreferrer">WhatsApp-এ মেসেজ করুন</a>
@@ -243,6 +261,7 @@
     <p class="addr"><strong>GenAlfa Academy</strong><br />Shanti Company Road, Feni</p>
   </section>
 </main>
+<button id="toTop" aria-label="উপরে যান" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <footer>
   <div class="wrap footer-in">

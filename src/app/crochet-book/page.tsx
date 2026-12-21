@@ -32,7 +32,7 @@ const GALLERY = [
 const FAQS = [
   {
     q: "বইটি কীভাবে পাব?",
-    a: "এটি একটি PDF বই। Send Money করে WhatsApp-এ মেসেজ পাঠালেই PDFটি আপনার WhatsApp-এ পাঠিয়ে দেওয়া হবে।",
+    a: "এটি একটি PDF বই। bKash Payment করে WhatsApp-এ মেসেজ পাঠালেই PDFটি আপনার WhatsApp-এ পাঠিয়ে দেওয়া হবে।",
   },
   {
     q: "মোবাইলে পড়া যাবে কি?",
@@ -48,7 +48,7 @@ const FAQS = [
   },
   {
     q: "পেমেন্ট কীভাবে করব?",
-    a: "Send Money করুন ৳৯৯ এই নম্বরে: 01859-180732। তারপর নিচের ফর্মে অর্ডার পাঠান অথবা সরাসরি WhatsApp-এ স্ক্রিনশট পাঠান।",
+    a: "bKash Payment করুন ৳৯৯ এই নম্বরে: 01849420000। তারপর নিচের ফর্মে অর্ডার পাঠান অথবা সরাসরি WhatsApp-এ স্ক্রিনশট পাঠান।",
   },
   {
     q: "অফার শেষ হলে দাম কত হবে?",
@@ -173,8 +173,8 @@ export default function CrochetBookLanding() {
           <ol className="mt-4 space-y-2.5 text-sm text-ink-700">
             <li className="flex gap-2.5">
               <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-rose-600 text-xs font-bold text-white">১</span>
-              <span><strong className="font-semibold text-ink-900">Send Money করুন ৳৯৯</strong> এই নম্বরে:{" "}
-                <span className="rounded-lg bg-rose-50 px-2 py-0.5 font-mono text-base font-bold text-rose-700 ring-1 ring-rose-200">01859-180732</span>
+              <span><strong className="font-semibold text-ink-900">bKash Payment করুন ৳৯৯</strong> এই নম্বরে:{" "}
+                <span className="rounded-lg bg-rose-50 px-2 py-0.5 font-mono text-base font-bold text-rose-700 ring-1 ring-rose-200">01849420000</span>
               </span>
             </li>
             <li className="flex gap-2.5">
@@ -186,6 +186,7 @@ export default function CrochetBookLanding() {
               <span><strong className="font-semibold text-ink-900">PDF পেয়ে যাবেন</strong> আপনার WhatsApp-এ — মোবাইলেই পড়া শুরু করুন।</span>
             </li>
           </ol>
+          <div className="mt-4 text-center"><img src="/bkash-qr.jpg" alt="bKash QR 01849420000" className="mx-auto w-44 rounded-xl" /></div>
           <div className="mt-6 border-t border-slate-100 pt-5">
             <OrderForm />
           </div>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>EduTech Admin · bgd26</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:1rem;color:#0f172a}h1{font-size:1.4rem}.box{border:1px solid #e2e8f0;border-radius:1rem;padding:1rem;margin:1rem 0}input,button,select{font-size:1rem;padding:.6rem;border-radius:.5rem;border:1px solid #cbd5e1}button{background:#006a4e;color:#fff;border:0;font-weight:700;cursor:pointer}button.red{background:#b91c1c}label{display:block;margin:.4rem 0}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e2e8f0;padding:.5rem;text-align:left;font-size:.9rem}#msg{font-weight:700;color:#006a4e}</style></head>
+<body>
+<h1>EduTech Download Admin</h1>
+<p>Payment পেলে ক্রেতার mobile number এখানে যোগ করুন। ওই number-ই তার download password।</p>
+<div class="box"><label>Admin password <input type="password" id="pw" autocomplete="current-password"/></label>
+<button id="load">List দেখুন</button> <span id="msg"></span></div>
+<div class="box"><h2>নতুন number যোগ করুন</h2>
+<label>নাম <input id="name" placeholder="ক্রেতার নাম"/></label>
+<label>Mobile number <input id="mobile" inputmode="numeric" placeholder="01XXXXXXXXX"/></label>
+<div id="books"></div>
+<button id="add">যোগ করুন</button></div>
+<div class="box"><h2>অনুমতি পাওয়া number</h2><table><thead><tr><th>Mobile</th><th>নাম</th><th>বই</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="box"><h2>বই upload (প্রথমবার)</h2>
+<p>আগে "Course + Vocabulary বই বসান" চাপুন। তারপর Crochet বই দুটো upload করুন।</p>
+<button id="seed">Course + Vocabulary বই বসান</button><br/><br/>
+<label>Crochet English PDF <input type="file" id="upEn" accept="application/pdf"/></label>
+<label>Crochet Bangla PDF <input type="file" id="upBn" accept="application/pdf"/></label>
+<button id="upload">Crochet বই upload করুন</button></div>
+<script>
+const BOOKS=[['all','সব বই'],['course','English Course Book'],['vocab1','Vocabulary Class 1'],['vocab2','Vocabulary Class 2'],['vocab3','Vocabulary Class 3'],['vocab4','Vocabulary Class 4'],['vocab5','Vocabulary Class 5'],['crochet-en','Crochet English'],['crochet-bn','Crochet Bangla']];
+document.getElementById('books').innerHTML=BOOKS.map(b=>'<label><input type="checkbox" value="'+b[0]+'"/> '+b[1]+'</label>').join('');
+const pw=()=>document.getElementById('pw').value;
+const msg=t=>document.getElementById('msg').textContent=t;
+async function api(body){const r=await fetch('/api/edutech',{method:'POST',headers:{'Content-Type':'application/json','x-admin-password':pw()},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||r.status);return j;}
+function render(entries){document.getElementById('rows').innerHTML=(entries||[]).map(e=>'<tr><td>'+e.mobile+'</td><td>'+(e.name||'')+'</td><td>'+e.books.join(', ')+'</td><td><button class="red" onclick="removeNum(\''+e.mobile+'\')">বাদ দিন</button></td></tr>').join('')||'<tr><td colspan="4">কেউ নেই</td></tr>';}
+window.removeNum=async m=>{try{render((await api({action:'admin-remove',mobile:m})).entries);msg('বাদ দেওয়া হয়েছে');}catch(e){msg('Error: '+e.message);}};
+document.getElementById('load').onclick=async()=>{try{render((await api({action:'admin-list'})).entries);msg('ঠিক আছে');}catch(e){msg('Error: '+e.message+' (password/setup যাচাই করুন)');}};
+document.getElementById('add').onclick=async()=>{const books=[...document.querySelectorAll('#books input:checked')].map(i=>i.value);try{render((await api({action:'admin-add',mobile:document.getElementById('mobile').value,name:document.getElementById('name').value,books})).entries);msg('যোগ হয়েছে');}catch(e){msg('Error: '+e.message);}};
+document.getElementById('seed').onclick=async()=>{msg('বসানো হচ্ছে...');try{const j=await api({action:'admin-seed'});msg('হয়ে গেছে: '+j.done.join(' '));}catch(e){msg('Error: '+e.message);}};
+async function fileB64(id){const f=document.getElementById(id).files[0];if(!f)return null;const buf=await f.arrayBuffer();let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s);}
+document.getElementById('upload').onclick=async()=>{msg('Upload হচ্ছে...');try{const en=await fileB64('upEn'),bn=await fileB64('upBn');if(en)await api({action:'admin-upload',book:'crochet-en',dataBase64:en});if(bn)await api({action:'admin-upload',book:'crochet-bn',dataBase64:bn});msg('Crochet বই upload হয়েছে');}catch(e){msg('Error: '+e.message);}};
+</script></body></html>

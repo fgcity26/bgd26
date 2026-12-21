@@ -205,7 +205,7 @@
         <strong id="viewerTitle">PDF</strong>
         <button type="button" class="viewer-close" id="viewerClose">✕ বন্ধ করুন</button>
       </div>
-      <iframe id="pdfFrame" title="PDF viewer"></iframe>
+      <iframe id="pdfFrame" title="PDF viewer" src="about:blank"></iframe>
     </div>
     <p class="viewer-note">বইগুলো এখানেই পড়া যাবে। Download করতে payment-এর পর পাওয়া mobile number password হিসেবে লাগবে।</p>
   </section>
@@ -334,7 +334,7 @@
   });
   document.getElementById('viewerClose').addEventListener('click',function(){
     viewer.classList.remove('open');
-    frame.src='about:blank';
+    frame.removeAttribute('src');
   });
   viewer.addEventListener('contextmenu',function(e){e.preventDefault();});
 })();

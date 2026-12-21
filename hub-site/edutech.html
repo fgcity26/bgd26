@@ -79,6 +79,26 @@
   .addr{margin-top:2rem;text-align:center;font-size:.95rem;color:var(--ink-500);line-height:1.8}
   .addr strong{color:var(--ink-900)}
 
+
+  /* Courses + Vocabulary + PDF viewer */
+  .course-card{border:2px solid var(--brand-600);border-radius:1.25rem;padding:1.25rem;background:var(--brand-50)}
+  .course-card h3{margin:0 0 .5rem;font-size:1.25rem;color:var(--brand-700)}
+  .course-card p{margin:0 0 .75rem;font-size:.95rem;color:#1e293b;line-height:1.75}
+  .vocab-grid{display:grid;gap:.75rem}
+  @media(min-width:640px){.vocab-grid{grid-template-columns:repeat(3,1fr)}}
+  .vocab-card{border:1px solid var(--line);border-radius:1rem;padding:1rem;background:#fff;text-align:center}
+  .vocab-card h3{margin:0 0 .35rem;font-size:1.1rem;color:var(--brand-700)}
+  .vocab-card p{margin:0 0 .8rem;font-size:.85rem;color:var(--ink-500);line-height:1.6}
+  .view-btn{display:inline-block;background:var(--brand-600);color:#fff;border:0;border-radius:.625rem;padding:.65rem 1.2rem;font-size:.95rem;font-weight:700;cursor:pointer;font-family:inherit}
+  .view-btn:hover{background:var(--brand-700)}
+  #pdfViewer{display:none;margin-top:2rem;border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:#0f172a}
+  #pdfViewer.open{display:block}
+  .viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1rem;background:var(--hero);color:#fff}
+  .viewer-bar strong{font-size:.95rem}
+  .viewer-close{background:#fff;color:var(--hero);border:0;border-radius:.5rem;padding:.4rem .9rem;font-weight:700;cursor:pointer;font-family:inherit}
+  #pdfFrame{display:block;width:100%;height:78vh;border:0;background:#fff}
+  .viewer-note{margin:.6rem 0 0;font-size:.8rem;color:var(--ink-500);text-align:center}
+
   /* Footer */
   footer{border-top:1px solid var(--line);background:#f8fafc}
   .footer-in{display:flex;flex-direction:column;gap:.75rem;padding:2rem 0;font-size:.875rem;color:var(--ink-500)}
@@ -126,6 +146,37 @@
     <div class="stat"><span class="big">প্রায় ১ মাস</span><span class="small">প্রতি Level</span></div>
     <div class="stat"><span class="big">৬–১০ মিনিট</span><span class="small">একটানা কথা বলা (Level 5)</span></div>
   </div>
+
+
+  <section class="block" id="courses">
+    <h2>আমাদের কোর্স (Courses)</h2>
+    <div class="course-card">
+      <h3>🌟 Speak English, Little Stars!</h3>
+      <p>বয়স ৭–১০ · NCTB Class 1–5 · ৫ Level × ১৬ ক্লাস = মোট ৮০ ক্লাস (70 teaching + 5 mock test + 5 final exam) · প্রতি Level প্রায় ১ মাস। Level 1-এ ১ মিনিট থেকে Level 5-এ ৬–১০ মিনিট একটানা কথা বলা। Story Time, Let's Act!, chant আর শিক্ষকের তত্ত্বাবধানে AI speaking assistant Tiger-এর সঙ্গে practice। <strong>প্রথম ৪টি ডেমো ক্লাস সম্পূর্ণ ফ্রি!</strong></p>
+      <button type="button" class="view-btn" data-pdf="/edutech-pdf/speak-english-little-stars-course-book.pdf" data-title="Speak English, Little Stars! — সম্পূর্ণ কোর্স বই (96 পৃষ্ঠা)">📖 কোর্স বই দেখুন (View Course Book)</button>
+    </div>
+  </section>
+
+  <section class="block" id="vocabulary">
+    <h2>শব্দভান্ডার — Class অনুযায়ী (Vocabulary by Class)</h2>
+    <p style="margin:0 0 1rem;font-size:.95rem;color:#334155;line-height:1.75">NCTB <em>English for Today</em> Class 1–5-এর শব্দ — Basic, Advanced ও Verbs আলাদা করে, বাংলা উচ্চারণ, বাংলা অর্থ, synonyms, antonyms আর সহজ বাক্যসহ।</p>
+    <div class="vocab-grid">
+      <div class="vocab-card"><h3>Class 1</h3><p>182 শব্দ<br />Basic · Advanced · Verbs</p><button type="button" class="view-btn" data-pdf="/edutech-pdf/vocabulary-class-1.pdf" data-title="Vocabulary — Class 1">📖 PDF দেখুন</button></div>
+      <div class="vocab-card"><h3>Class 2</h3><p>393 শব্দ<br />Basic · Advanced · Verbs</p><button type="button" class="view-btn" data-pdf="/edutech-pdf/vocabulary-class-2.pdf" data-title="Vocabulary — Class 2">📖 PDF দেখুন</button></div>
+      <div class="vocab-card"><h3>Class 3</h3><p>548 শব্দ<br />Basic · Advanced · Verbs</p><button type="button" class="view-btn" data-pdf="/edutech-pdf/vocabulary-class-3.pdf" data-title="Vocabulary — Class 3">📖 PDF দেখুন</button></div>
+      <div class="vocab-card"><h3>Class 4</h3><p>430 শব্দ<br />Basic · Advanced · Verbs</p><button type="button" class="view-btn" data-pdf="/edutech-pdf/vocabulary-class-4.pdf" data-title="Vocabulary — Class 4">📖 PDF দেখুন</button></div>
+      <div class="vocab-card"><h3>Class 5</h3><p>459 শব্দ<br />Basic · Advanced · Verbs</p><button type="button" class="view-btn" data-pdf="/edutech-pdf/vocabulary-class-5.pdf" data-title="Vocabulary — Class 5">📖 PDF দেখুন</button></div>
+    </div>
+
+    <div id="pdfViewer" oncontextmenu="return false">
+      <div class="viewer-bar">
+        <strong id="viewerTitle">PDF</strong>
+        <button type="button" class="viewer-close" id="viewerClose">✕ বন্ধ করুন</button>
+      </div>
+      <iframe id="pdfFrame" title="PDF viewer"></iframe>
+    </div>
+    <p class="viewer-note">বইগুলো এখানেই পড়া যাবে — download-এর ব্যবস্থা রাখা হয়নি।</p>
+  </section>
 
   <section class="block">
     <h2>কেন এই কোর্স?</h2>
@@ -234,5 +285,26 @@
 })();
 </script>
 
+
+<script>
+(function(){
+  var viewer=document.getElementById('pdfViewer');
+  var frame=document.getElementById('pdfFrame');
+  var title=document.getElementById('viewerTitle');
+  document.querySelectorAll('.view-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      title.textContent=btn.getAttribute('data-title');
+      frame.src=btn.getAttribute('data-pdf')+'#toolbar=0&navpanes=0&scrollbar=1';
+      viewer.classList.add('open');
+      viewer.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  document.getElementById('viewerClose').addEventListener('click',function(){
+    viewer.classList.remove('open');
+    frame.src='about:blank';
+  });
+  viewer.addEventListener('contextmenu',function(e){e.preventDefault();});
+})();
+</script>
 </body>
 </html>

@@ -1,1 +1,1 @@
-module.exports=(req,res)=>{res.status(200).json({ok:true,gate:"test"})};
+module.exports=(req,res)=>{res.status(404).json({error:"not_found"})};

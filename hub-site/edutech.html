@@ -343,7 +343,7 @@
 <script>
 document.querySelectorAll('.dl-btn').forEach(function(btn){
   btn.addEventListener('click',async function(){
-    var mobile=prompt('Download password হিসেবে আপনার mobile number দিন (01XXXXXXXXX):');
+    var mobile=await askMobile();
     if(!mobile)return;
     btn.disabled=true;var old=btn.textContent;btn.textContent='অপেক্ষা করুন...';
     try{
@@ -359,5 +359,26 @@ document.querySelectorAll('.dl-btn').forEach(function(btn){
 });
 </script>
 <script>document.getElementById('whyBtn').addEventListener('click',function(){var d=document.getElementById('whyDetails');var open=d.style.display!=='none';d.style.display=open?'none':'block';this.textContent=open?'কেন এই কোর্স?':'কেন এই কোর্স? ✕ বন্ধ করুন';});</script>
+<div id="dlModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:center;justify-content:center;padding:1rem">
+ <div style="background:#fff;border-radius:1rem;padding:1.5rem;max-width:22rem;width:100%;text-align:center">
+  <h3 style="margin:0 0 .5rem">Download password</h3>
+  <p style="margin:0 0 1rem;font-size:.9rem;color:#475569">আপনার mobile number দিন (01XXXXXXXXX)</p>
+  <input id="dlMobile" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" style="width:100%;padding:.7rem;border:1px solid #cbd5e1;border-radius:.625rem;font-size:1.05rem;text-align:center;box-sizing:border-box">
+  <div style="display:flex;gap:.5rem;margin-top:1rem">
+   <button id="dlCancel" style="flex:1;padding:.7rem;border:1px solid #cbd5e1;background:#fff;border-radius:.625rem;font-weight:700;cursor:pointer">বাতিল</button>
+   <button id="dlGo" style="flex:1;padding:.7rem;border:0;background:#006a4e;color:#fff;border-radius:.625rem;font-weight:700;cursor:pointer">Download</button>
+  </div>
+ </div>
+</div>
+<script>
+function askMobile(){return new Promise(function(resolve){
+ var m=document.getElementById('dlModal'),i=document.getElementById('dlMobile');
+ m.style.display='flex';i.value='';setTimeout(function(){i.focus();},50);
+ function done(v){m.style.display='none';document.getElementById('dlGo').onclick=null;document.getElementById('dlCancel').onclick=null;resolve(v);}
+ document.getElementById('dlGo').onclick=function(){done(i.value.trim());};
+ document.getElementById('dlCancel').onclick=function(){done(null);};
+ i.onkeydown=function(e){if(e.key==='Enter')done(i.value.trim());};
+});}
+</script>
 </body>
 </html>

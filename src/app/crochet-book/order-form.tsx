@@ -26,9 +26,9 @@ export default function OrderForm() {
       `মোবাইল: ${phone.trim()}`,
     ];
     if (payLast.trim()) {
-      lines.push(`যে নম্বর থেকে Send Money করেছি তার শেষ ডিজিট: ${payLast.trim()}`);
+      lines.push(`যে নম্বর থেকে bKash Payment করেছি তার শেষ ডিজিট: ${payLast.trim()}`);
     }
-    lines.push("আমি ৳৯৯ Send Money করেছি 01859-180732 নম্বরে। অনুগ্রহ করে PDFটি পাঠিয়ে দিন।");
+    lines.push("আমি ৳৯৯ bKash Payment করেছি 01849420000 নম্বরে। অনুগ্রহ করে PDFটি পাঠিয়ে দিন।");
     window.open(`${SHOP_WHATSAPP_LINK}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
   }
 
@@ -47,7 +47,7 @@ export default function OrderForm() {
         <input id="cb-phone" className={inputCls} value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01XXXXXXXXX" inputMode="tel" autoComplete="tel" />
       </div>
       <div>
-        <label className={labelCls} htmlFor="cb-pay">Send Money করা নম্বরের শেষ ৪ ডিজিট (ঐচ্ছিক)</label>
+        <label className={labelCls} htmlFor="cb-pay">bKash Payment করা নম্বরের শেষ ৪ ডিজিট (ঐচ্ছিক)</label>
         <input id="cb-pay" className={inputCls} value={payLast} onChange={(e) => setPayLast(e.target.value)} placeholder="যেমন: 1234" inputMode="numeric" maxLength={4} />
       </div>
       {error && <p className="rounded-xl bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 ring-1 ring-rose-200">{error}</p>}

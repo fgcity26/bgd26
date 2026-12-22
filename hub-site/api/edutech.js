@@ -8,6 +8,10 @@ const BOOKS = {
   vocab3: { file: 'edutech/books/vocab3.pdf', name: 'Vocabulary-Class-3.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-3.pdf' },
   vocab4: { file: 'edutech/books/vocab4.pdf', name: 'Vocabulary-Class-4.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-4.pdf' },
   vocab5: { file: 'edutech/books/vocab5.pdf', name: 'Vocabulary-Class-5.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-5.pdf' },
+  vocab6: { file: 'edutech/books/vocab6.pdf', name: 'Vocabulary-Class-6.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-6.pdf' },
+  vocab7: { file: 'edutech/books/vocab7.pdf', name: 'Vocabulary-Class-7.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-7.pdf' },
+  vocab8: { file: 'edutech/books/vocab8.pdf', name: 'Vocabulary-Class-8.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-8.pdf' },
+  vocab9: { file: 'edutech/books/vocab9.pdf', name: 'Vocabulary-Class-9.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-9.pdf' },
   'crochet-en': { file: 'edutech/books/crochet-en.pdf', name: 'Crochet-Handbook-English.pdf' },
   'crochet-bn': { file: 'edutech/books/crochet-bn.pdf', name: 'Crochet-Handbook-Bangla.pdf' },
 };

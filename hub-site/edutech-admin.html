@@ -13,12 +13,11 @@
 <div id="books"></div>
 <button id="add">যোগ করুন</button></div>
 <div class="box"><h2>অনুমতি পাওয়া number</h2><table><thead><tr><th>Mobile</th><th>নাম</th><th>বই</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
-<div class="box"><h2>বই upload (প্রথমবার)</h2>
-<p>আগে "Course + Vocabulary বই বসান" চাপুন। তারপর Crochet বই দুটো upload করুন।</p>
-<button id="seed">Course + Vocabulary বই বসান</button><br/><br/>
-<label>Crochet English PDF <input type="file" id="upEn" accept="application/pdf"/></label>
-<label>Crochet Bangla PDF <input type="file" id="upBn" accept="application/pdf"/></label>
-<button id="upload">Crochet বই upload করুন</button></div>
+<div class="box"><h2>সম্পূর্ণ বই upload (download gate)</h2>
+<p>Public page-এ এখন প্রতিটি বইয়ের <strong>প্রথম ৩০% preview</strong> থাকে। <strong>সম্পূর্ণ (full) PDF</strong> শুধু এখানে upload করলেই download gate-এ যাবে — একবারে সবগুলো file বেছে নিন, নাম দেখে নিজে নিজে ঠিক বইয়ে বসবে।</p>
+<label>সম্পূর্ণ PDF file গুলো বাছুন <input type="file" id="upAll" accept="application/pdf" multiple/></label>
+<button id="upload">সম্পূর্ণ বই upload করুন</button>
+<p id="upLog" style="font-size:.9rem"></p></div>
 <script>
 const BOOKS=[['all','সব বই'],['course','English Course Book'],['vocab1','Vocabulary Class 1'],['vocab2','Vocabulary Class 2'],['vocab3','Vocabulary Class 3'],['vocab4','Vocabulary Class 4'],['vocab5','Vocabulary Class 5'],['vocab6','Vocabulary Class 6'],['vocab7','Vocabulary Class 7'],['vocab8','Vocabulary Class 8'],['vocab9','Vocabulary Class 9'],['vocab11-12','Vocabulary Class 11–12'],['wordpower','Word Power Companion Book'],['wordpower-roots','Word Power Roots Book'],['crochet-en','Crochet English'],['crochet-bn','Crochet Bangla']];
 document.getElementById('books').innerHTML=BOOKS.map(b=>'<label><input type="checkbox" value="'+b[0]+'"/> '+b[1]+'</label>').join('');
@@ -29,7 +28,7 @@ function render(entries){document.getElementById('rows').innerHTML=(entries||[])
 window.removeNum=async m=>{try{render((await api({action:'admin-remove',mobile:m})).entries);msg('বাদ দেওয়া হয়েছে');}catch(e){msg('Error: '+e.message);}};
 document.getElementById('load').onclick=async()=>{try{render((await api({action:'admin-list'})).entries);msg('ঠিক আছে');}catch(e){msg('Error: '+e.message+' (password/setup যাচাই করুন)');}};
 document.getElementById('add').onclick=async()=>{const books=[...document.querySelectorAll('#books input:checked')].map(i=>i.value);try{render((await api({action:'admin-add',mobile:document.getElementById('mobile').value,name:document.getElementById('name').value,books})).entries);msg('যোগ হয়েছে');}catch(e){msg('Error: '+e.message);}};
-document.getElementById('seed').onclick=async()=>{msg('বসানো হচ্ছে...');try{const j=await api({action:'admin-seed'});msg('হয়ে গেছে: '+j.done.join(' '));}catch(e){msg('Error: '+e.message);}};
-async function fileB64(id){const f=document.getElementById(id).files[0];if(!f)return null;const buf=await f.arrayBuffer();let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s);}
-document.getElementById('upload').onclick=async()=>{msg('Upload হচ্ছে...');try{const en=await fileB64('upEn'),bn=await fileB64('upBn');if(en)await api({action:'admin-upload',book:'crochet-en',dataBase64:en});if(bn)await api({action:'admin-upload',book:'crochet-bn',dataBase64:bn});msg('Crochet বই upload হয়েছে');}catch(e){msg('Error: '+e.message);}};
+const FILEMAP={'speak-english-little-stars-course-book.pdf':'course','vocabulary-class-1.pdf':'vocab1','vocabulary-class-2.pdf':'vocab2','vocabulary-class-3.pdf':'vocab3','vocabulary-class-4.pdf':'vocab4','vocabulary-class-5.pdf':'vocab5','vocabulary-class-6.pdf':'vocab6','vocabulary-class-7.pdf':'vocab7','vocabulary-class-8.pdf':'vocab8','vocabulary-class-9.pdf':'vocab9','vocabulary-class-11-12.pdf':'vocab11-12','word-power-companion.pdf':'wordpower','word-power-roots-prefixes-suffixes.pdf':'wordpower-roots','crochet-handbook-english.pdf':'crochet-en','crochet-handbook-bangla.pdf':'crochet-bn'};
+async function fileB64(f){const buf=await f.arrayBuffer();let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s);}
+document.getElementById('upload').onclick=async()=>{const files=[...document.getElementById('upAll').files];const log=document.getElementById('upLog');if(!files.length){msg('আগে file বাছুন');return;}log.innerHTML='';let ok=0;for(const f of files){const book=FILEMAP[f.name.toLowerCase()];if(!book){log.innerHTML+='❌ '+f.name+' — নাম মেলেনি, বাদ<br/>';continue;}msg('Upload হচ্ছে: '+f.name);try{await api({action:'admin-upload',book,dataBase64:await fileB64(f)});ok++;log.innerHTML+='✅ '+f.name+' → '+book+'<br/>';}catch(e){log.innerHTML+='❌ '+f.name+' — '+e.message+'<br/>';}}msg(ok+'টি সম্পূর্ণ বই gate-এ বসেছে');};
 </script></body></html>

@@ -20,7 +20,7 @@
 <label>Crochet Bangla PDF <input type="file" id="upBn" accept="application/pdf"/></label>
 <button id="upload">Crochet বই upload করুন</button></div>
 <script>
-const BOOKS=[['all','সব বই'],['course','English Course Book'],['vocab1','Vocabulary Class 1'],['vocab2','Vocabulary Class 2'],['vocab3','Vocabulary Class 3'],['vocab4','Vocabulary Class 4'],['vocab5','Vocabulary Class 5'],['vocab6','Vocabulary Class 6'],['vocab7','Vocabulary Class 7'],['vocab8','Vocabulary Class 8'],['vocab9','Vocabulary Class 9'],['crochet-en','Crochet English'],['crochet-bn','Crochet Bangla']];
+const BOOKS=[['all','সব বই'],['course','English Course Book'],['vocab1','Vocabulary Class 1'],['vocab2','Vocabulary Class 2'],['vocab3','Vocabulary Class 3'],['vocab4','Vocabulary Class 4'],['vocab5','Vocabulary Class 5'],['vocab6','Vocabulary Class 6'],['vocab7','Vocabulary Class 7'],['vocab8','Vocabulary Class 8'],['vocab9','Vocabulary Class 9'],['vocab11-12','Vocabulary Class 11–12'],['crochet-en','Crochet English'],['crochet-bn','Crochet Bangla']];
 document.getElementById('books').innerHTML=BOOKS.map(b=>'<label><input type="checkbox" value="'+b[0]+'"/> '+b[1]+'</label>').join('');
 const pw=()=>document.getElementById('pw').value;
 const msg=t=>document.getElementById('msg').textContent=t;

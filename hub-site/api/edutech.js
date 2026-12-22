@@ -2,19 +2,19 @@ const { put, get } = require('@vercel/blob');
 const crypto = require('crypto');
 
 const BOOKS = {
-  course: { file: 'edutech/books/course.pdf', name: 'Speak-English-Little-Stars-Course-Book.pdf', seed: 'https://bgd26.com/edutech-pdf/speak-english-little-stars-course-book.pdf' },
-  vocab1: { file: 'edutech/books/vocab1.pdf', name: 'Vocabulary-Class-1.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-1.pdf' },
-  vocab2: { file: 'edutech/books/vocab2.pdf', name: 'Vocabulary-Class-2.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-2.pdf' },
-  vocab3: { file: 'edutech/books/vocab3.pdf', name: 'Vocabulary-Class-3.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-3.pdf' },
-  vocab4: { file: 'edutech/books/vocab4.pdf', name: 'Vocabulary-Class-4.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-4.pdf' },
-  vocab5: { file: 'edutech/books/vocab5.pdf', name: 'Vocabulary-Class-5.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-5.pdf' },
-  vocab6: { file: 'edutech/books/vocab6.pdf', name: 'Vocabulary-Class-6.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-6.pdf' },
-  vocab7: { file: 'edutech/books/vocab7.pdf', name: 'Vocabulary-Class-7.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-7.pdf' },
-  vocab8: { file: 'edutech/books/vocab8.pdf', name: 'Vocabulary-Class-8.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-8.pdf' },
-  vocab9: { file: 'edutech/books/vocab9.pdf', name: 'Vocabulary-Class-9.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-9.pdf' },
-  'vocab11-12': { file: 'edutech/books/vocab11-12.pdf', name: 'Vocabulary-Class-11-12.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-11-12.pdf' },
-  wordpower: { file: 'edutech/books/wordpower.pdf', name: 'Word-Power-English-Root-to-Result-Companion.pdf', seed: 'https://bgd26.com/edutech-pdf/word-power-companion.pdf' },
-  'wordpower-roots': { file: 'edutech/books/wordpower-roots.pdf', name: 'Word-Power-Roots-Prefixes-Suffixes.pdf', seed: 'https://bgd26.com/edutech-pdf/word-power-roots-prefixes-suffixes.pdf' },
+  course: { file: 'edutech/books/course.pdf', name: 'Speak-English-Little-Stars-Course-Book.pdf' },
+  vocab1: { file: 'edutech/books/vocab1.pdf', name: 'Vocabulary-Class-1.pdf' },
+  vocab2: { file: 'edutech/books/vocab2.pdf', name: 'Vocabulary-Class-2.pdf' },
+  vocab3: { file: 'edutech/books/vocab3.pdf', name: 'Vocabulary-Class-3.pdf' },
+  vocab4: { file: 'edutech/books/vocab4.pdf', name: 'Vocabulary-Class-4.pdf' },
+  vocab5: { file: 'edutech/books/vocab5.pdf', name: 'Vocabulary-Class-5.pdf' },
+  vocab6: { file: 'edutech/books/vocab6.pdf', name: 'Vocabulary-Class-6.pdf' },
+  vocab7: { file: 'edutech/books/vocab7.pdf', name: 'Vocabulary-Class-7.pdf' },
+  vocab8: { file: 'edutech/books/vocab8.pdf', name: 'Vocabulary-Class-8.pdf' },
+  vocab9: { file: 'edutech/books/vocab9.pdf', name: 'Vocabulary-Class-9.pdf' },
+  'vocab11-12': { file: 'edutech/books/vocab11-12.pdf', name: 'Vocabulary-Class-11-12.pdf' },
+  wordpower: { file: 'edutech/books/wordpower.pdf', name: 'Word-Power-English-Root-to-Result-Companion.pdf' },
+  'wordpower-roots': { file: 'edutech/books/wordpower-roots.pdf', name: 'Word-Power-Roots-Prefixes-Suffixes.pdf' },
   'crochet-en': { file: 'edutech/books/crochet-en.pdf', name: 'Crochet-Handbook-English.pdf' },
   'crochet-bn': { file: 'edutech/books/crochet-bn.pdf', name: 'Crochet-Handbook-Bangla.pdf' },
 };
@@ -100,16 +100,9 @@ module.exports = async (req, res) => {
       return json(res, 200, { ok: true, entries: data.entries });
     }
     if (action === 'admin-seed') {
-      const done = [];
-      for (const [id, book] of Object.entries(BOOKS)) {
-        if (!book.seed) continue;
-        const resp = await fetch(book.seed);
-        if (!resp.ok) { done.push(id + ':fetch_failed'); continue; }
-        const buf = Buffer.from(await resp.arrayBuffer());
-        await put(book.file, buf, { access: 'private', allowOverwrite: true, contentType: 'application/pdf' });
-        done.push(id + ':ok');
-      }
-      return json(res, 200, { ok: true, done });
+      // Public PDFs are 30% previews now; full books must be uploaded via admin-upload
+      // so a full book is never fetched from a public URL.
+      return json(res, 400, { error: 'use_admin_upload', message: 'Public PDF ekhon 30% preview. Sompurno boi admin page theke upload korun.' });
     }
     if (action === 'admin-upload') {
       const book = BOOKS[body.book];

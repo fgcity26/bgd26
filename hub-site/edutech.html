@@ -162,7 +162,7 @@
 
 
   <nav class="quicknav" aria-label="EduTech navigation">
-    <a href="#courses">🌟 কোর্স</a><a href="#vocabulary">📚 শব্দভান্ডার</a><a href="#crochet">🧶 Crochet বই</a><a href="#levels">Level</a><a href="#contact">যোগাযোগ</a>
+    <a href="#courses">🌟 কোর্স</a><a href="#vocabulary">📚 শব্দভান্ডার</a><a href="#crochet">🧶 Crochet বই</a><a href="#levels" id="levelNav">Level</a><a href="#contact">যোগাযোগ</a>
   </nav>
   <div class="choose">
     <a href="#courses">🌟 English কোর্স<span>বয়স ৭–১০ · ফ্রি ডেমো ক্লাস</span></a>
@@ -401,5 +401,6 @@ function askMobile(){return new Promise(function(resolve){
  i.onkeydown=function(e){if(e.key==='Enter')done(i.value.trim());};
 });}
 </script>
+<script>document.getElementById('levelNav').addEventListener('click',function(e){e.preventDefault();var d=document.getElementById('whyDetails');d.style.display='block';document.getElementById('whyBtn').textContent='কেন এই কোর্স? ✕ বন্ধ করুন';document.getElementById('levels').scrollIntoView({behavior:'smooth'});});</script>
 </body>
 </html>

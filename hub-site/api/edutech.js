@@ -14,6 +14,7 @@ const BOOKS = {
   vocab9: { file: 'edutech/books/vocab9.pdf', name: 'Vocabulary-Class-9.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-9.pdf' },
   'vocab11-12': { file: 'edutech/books/vocab11-12.pdf', name: 'Vocabulary-Class-11-12.pdf', seed: 'https://bgd26.com/edutech-pdf/vocabulary-class-11-12.pdf' },
   wordpower: { file: 'edutech/books/wordpower.pdf', name: 'Word-Power-English-Root-to-Result-Companion.pdf', seed: 'https://bgd26.com/edutech-pdf/word-power-companion.pdf' },
+  'wordpower-roots': { file: 'edutech/books/wordpower-roots.pdf', name: 'Word-Power-Roots-Prefixes-Suffixes.pdf', seed: 'https://bgd26.com/edutech-pdf/word-power-roots-prefixes-suffixes.pdf' },
   'crochet-en': { file: 'edutech/books/crochet-en.pdf', name: 'Crochet-Handbook-English.pdf' },
   'crochet-bn': { file: 'edutech/books/crochet-bn.pdf', name: 'Crochet-Handbook-Bangla.pdf' },
 };

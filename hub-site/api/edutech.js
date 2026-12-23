@@ -1,4 +1,4 @@
-const { put, get } = require('@vercel/blob');
+const { put, get, list, del } = require('@vercel/blob');
 const crypto = require('crypto');
 
 const BOOKS = {
@@ -45,7 +45,7 @@ async function readData() {
   } catch (e) { return { entries: [] }; }
 }
 async function writeData(data) {
-  await put(DATA, JSON.stringify(data), { access: 'private', allowOverwrite: true, contentType: 'application/json' });
+  await put(DATA, JSON.stringify(data), { access: 'private', allowOverwrite: true, addRandomSuffix: false, contentType: 'application/json' });
 }
 function json(res, code, obj) { res.status(code).json(obj); }
 
@@ -111,8 +111,47 @@ module.exports = async (req, res) => {
       if (!book || !body.dataBase64) return json(res, 400, { error: 'bad_upload' });
       const buf = Buffer.from(body.dataBase64, 'base64');
       if (buf.length < 1000 || buf.slice(0, 4).toString() !== '%PDF') return json(res, 400, { error: 'not_pdf' });
-      await put(book.file, buf, { access: 'private', allowOverwrite: true, contentType: 'application/pdf' });
+      await put(book.file, buf, { access: 'private', allowOverwrite: true, addRandomSuffix: false, contentType: 'application/pdf' });
       return json(res, 200, { ok: true, book: body.book, size: buf.length });
+    }
+    if (action === 'admin-books' || action === 'admin-dedupe') {
+      // Each book lives at one fixed pathname, so re-uploading overwrites the
+      // same copy. This lists what is really in the gate and, for dedupe,
+      // deletes only non-canonical copies (e.g. random-suffix leftovers)
+      // whose canonical book is present. Canonical books are never deleted.
+      const canonical = new Map(Object.entries(BOOKS).map(([k, b]) => [b.file, k]));
+      const blobs = [];
+      let cursor;
+      do {
+        const page = await list({ prefix: 'edutech/books/', limit: 1000, cursor });
+        blobs.push(...page.blobs);
+        cursor = page.hasMore ? page.cursor : undefined;
+      } while (cursor);
+      const present = new Set(blobs.map(b => b.pathname).filter(p => canonical.has(p)));
+      const extras = blobs.filter(b => !canonical.has(b.pathname));
+      const deletable = extras.filter(b => {
+        const stem = b.pathname.replace(/\.pdf$/i, '');
+        return [...canonical.keys()].some(p => present.has(p) && stem.startsWith(p.replace(/\.pdf$/i, '')));
+      });
+      let deleted = [];
+      if (action === 'admin-dedupe' && deletable.length) {
+        await del(deletable.map(b => b.pathname));
+        deleted = deletable.map(b => b.pathname);
+      }
+      const remaining = blobs.filter(b => !deleted.includes(b.pathname));
+      return json(res, 200, {
+        ok: true,
+        totalBooks: Object.keys(BOOKS).length,
+        presentCount: present.size,
+        missing: [...canonical.entries()].filter(([p]) => !present.has(p)).map(([, k]) => k),
+        books: Object.entries(BOOKS).map(([k, b]) => {
+          const hit = blobs.find(x => x.pathname === b.file);
+          return { book: k, file: b.file, present: !!hit, size: hit ? hit.size : 0, uploadedAt: hit ? hit.uploadedAt : null };
+        }),
+        totalBlobs: remaining.length,
+        extras: remaining.filter(b => !canonical.has(b.pathname)).map(b => ({ pathname: b.pathname, size: b.size })),
+        deleted,
+      });
     }
     return json(res, 400, { error: 'unknown_action' });
   } catch (e) {

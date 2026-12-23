@@ -17,6 +17,8 @@ const BOOKS = {
   'wordpower-roots': { file: 'edutech/books/wordpower-roots.pdf', name: 'Word-Power-Roots-Prefixes-Suffixes.pdf' },
   'crochet-en': { file: 'edutech/books/crochet-en.pdf', name: 'Crochet-Handbook-English.pdf' },
   'crochet-bn': { file: 'edutech/books/crochet-bn.pdf', name: 'Crochet-Handbook-Bangla.pdf' },
+  'export-bn': { file: 'edutech/books/export-bn.pdf', name: 'Adhunik-Roptani-Byabsha-Bangla.pdf' },
+  'export-en': { file: 'edutech/books/export-en.pdf', name: 'Modern-Export-Business-English.pdf' },
 };
 const DATA = 'edutech/allowed.json';
 

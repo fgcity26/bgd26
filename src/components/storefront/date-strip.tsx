@@ -44,15 +44,21 @@ function buildLine(now: Date) {
   const b = bengaliDate(y, m, d);
   const bengali = `${toBn(b.day)} ${BN_MONTHS[b.month]} ${toBn(b.year)} বঙ্গাব্দ`;
 
-  const hijriParts = new Intl.DateTimeFormat("bn-u-ca-islamic", {
+  // Hardcoded Bangla Hijri month names: the bn locale month name from Intl
+  // is wrong/inconsistent on some mobile browsers, so take only the numbers.
+  const HIJRI_MONTHS = [
+    "মহররম", "সফর", "রবিউল আউয়াল", "রবিউস সানি",
+    "জমাদিউল আউয়াল", "জমাদিউস সানি", "রজব", "শাবান",
+    "রমজান", "শাওয়াল", "জিলকদ", "জিলহজ",
+  ];
+  const hijriParts = new Intl.DateTimeFormat("en-u-ca-islamic", {
     timeZone: "Asia/Dhaka",
     day: "numeric",
-    month: "long",
+    month: "numeric",
     year: "numeric",
   }).formatToParts(now);
-  const hp = (type: string) => hijriParts.find((part) => part.type === type)?.value ?? "";
-  // The Intl era label is generic ("যুগ" in Bangla), so name the calendar explicitly.
-  const hijri = `${hp("day")} ${hp("month")} ${hp("year")} হিজরি`;
+  const hp = (type: string) => Number(hijriParts.find((part) => part.type === type)?.value ?? 0);
+  const hijri = `${toBn(hp("day"))} ${HIJRI_MONTHS[hp("month") - 1]} ${toBn(hp("year"))} হিজরি`;
 
   return `${gregorian}  |  ${bengali}  |  ${hijri}  |`;
 }

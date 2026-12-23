@@ -135,9 +135,10 @@
     var bengali = toBn(b.day) + " " + BN_MONTHS[b.month] + " " + toBn(b.year) + " বঙ্গাব্দ";
     var hijri = "";
     try {
-      var hp = new Intl.DateTimeFormat("bn-u-ca-islamic", { timeZone: "Asia/Dhaka", day: "numeric", month: "long", year: "numeric" }).formatToParts(now);
-      var hget = function(t){ for (var i=0;i<hp.length;i++) if (hp[i].type===t) return hp[i].value; return ""; };
-      hijri = hget("day") + " " + hget("month") + " " + hget("year") + " হিজরি";
+      var HIJRI_MONTHS = ["মহররম","সফর","রবিউল আউয়াল","রবিউস সানি","জমাদিউল আউয়াল","জমাদিউস সানি","রজব","শাবান","রমজান","শাওয়াল","জিলকদ","জিলহজ"];
+      var hp = new Intl.DateTimeFormat("en-u-ca-islamic", { timeZone: "Asia/Dhaka", day: "numeric", month: "numeric", year: "numeric" }).formatToParts(now);
+      var hget = function(t){ for (var i=0;i<hp.length;i++) if (hp[i].type===t) return Number(hp[i].value); return 0; };
+      hijri = toBn(hget("day")) + " " + HIJRI_MONTHS[hget("month") - 1] + " " + toBn(hget("year")) + " হিজরি";
     } catch (e) { hijri = ""; }
     var line = gregorian + "  |  " + bengali + (hijri ? "  |  " + hijri : "") + "  |";
     var spans = "";

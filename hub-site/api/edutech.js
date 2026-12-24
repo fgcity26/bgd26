@@ -19,6 +19,8 @@ const BOOKS = {
   'crochet-bn': { file: 'edutech/books/crochet-bn.pdf', name: 'Crochet-Handbook-Bangla.pdf' },
   'export-bn': { file: 'edutech/books/export-bn.pdf', name: 'Adhunik-Roptani-Byabsha-Bangla.pdf' },
   'export-en': { file: 'edutech/books/export-en.pdf', name: 'Modern-Export-Business-English.pdf' },
+  'visa-bn': { file: 'edutech/books/visa-bn.pdf', name: 'Visa-Air-Ticketing-Bangla.pdf' },
+  'visa-en': { file: 'edutech/books/visa-en.pdf', name: 'Visa-Air-Ticketing-English.pdf' },
 };
 const DATA = 'edutech/allowed.json';
 

@@ -23,6 +23,8 @@ const BOOKS = {
   'visa-en': { file: 'edutech/books/visa-en.pdf', name: 'Visa-Air-Ticketing-English.pdf' },
   'wordpower-model': { file: 'edutech/books/wordpower-model.pdf', name: 'Word-Power-Model-Question.pdf' },
   'wordpower-answer': { file: 'edutech/books/wordpower-answer.pdf', name: 'Word-Power-Answer-Key.pdf' },
+  'dropshipping-bn': { file: 'edutech/books/dropshipping-bn.pdf', name: 'Dropshipping-Guide-Bangla.pdf' },
+  'dropshipping-en': { file: 'edutech/books/dropshipping-en.pdf', name: 'Dropshipping-Guide-English.pdf' },
 };
 const DATA = 'edutech/allowed.json';
 

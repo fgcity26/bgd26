@@ -21,6 +21,8 @@ const BOOKS = {
   'export-en': { file: 'edutech/books/export-en.pdf', name: 'Modern-Export-Business-English.pdf' },
   'visa-bn': { file: 'edutech/books/visa-bn.pdf', name: 'Visa-Air-Ticketing-Bangla.pdf' },
   'visa-en': { file: 'edutech/books/visa-en.pdf', name: 'Visa-Air-Ticketing-English.pdf' },
+  'wordpower-model': { file: 'edutech/books/wordpower-model.pdf', name: 'Word-Power-Model-Question.pdf' },
+  'wordpower-answer': { file: 'edutech/books/wordpower-answer.pdf', name: 'Word-Power-Answer-Key.pdf' },
 };
 const DATA = 'edutech/allowed.json';
 

@@ -59,7 +59,7 @@ export default function LedMatrixPanelLanding() {
 
       {/* Announcement bar */}
       <div className="bg-brand-700 px-4 py-1.5 text-center text-xs text-white">
-        5 Sizes Available · 20% Discount · Order Now — BGD26 · সারা দেশে ক্যাশ অন ডেলিভারি
+        🎉 Good News! Good News! Good News! · 5 Sizes Available · 20% Discount · Order Now — BGD26
       </div>
 
       {/* Minimal header: logo + call only */}
@@ -84,8 +84,11 @@ export default function LedMatrixPanelLanding() {
         <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 size-72 rounded-full bg-fuchsia-500/25 blur-3xl" />
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-14">
           <div className="text-center lg:text-left">
-            <p className="inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-300 ring-1 ring-amber-300/40">
-              5 Sizes Available · 20% Discount
+            <p className="text-3xl font-extrabold tracking-tight text-amber-300 sm:text-4xl">
+              🎉 Good News! Good News! Good News!
+            </p>
+            <p className="mt-4 inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-300 ring-1 ring-amber-300/40">
+              5 Sizes Available · 20% Discount · Stock Available
             </p>
             <h1 className="mt-4 bg-gradient-to-r from-emerald-300 via-sky-300 to-fuchsia-300 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl">
               LED Matrix Panel

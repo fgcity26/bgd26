@@ -1,11 +1,11 @@
-export type PanelSize = { size: string; width: string; price: number; label: string };
+export type PanelSize = { size: string; width: string; originalPrice: number; discount: number; price: number; label: string };
 
 export const PANEL_SIZES: PanelSize[] = [
-  { size: "14 Inch", width: "4 Inch", price: 2500, label: "14 Inch × 4 Inch — ৳2,500" },
-  { size: "24 Inch", width: "5 Inch", price: 3600, label: "24 Inch × 5 Inch — ৳3,600" },
-  { size: "36 Inch", width: "8 Inch", price: 5900, label: "36 Inch × 8 Inch — ৳5,900" },
-  { size: "54 Inch", width: "8 Inch", price: 9500, label: "54 Inch × 8 Inch — ৳9,500" },
-  { size: "70 Inch", width: "8 Inch", price: 14900, label: "70 Inch × 8 Inch — ৳14,900" },
+  { size: "14 Inch", width: "4 Inch", originalPrice: 2500, discount: 500, price: 2000, label: "14 Inch × 4 Inch — ৳2,000 (20% discount)" },
+  { size: "24 Inch", width: "5 Inch", originalPrice: 3600, discount: 720, price: 2880, label: "24 Inch × 5 Inch — ৳2,880 (20% discount)" },
+  { size: "36 Inch", width: "8 Inch", originalPrice: 5900, discount: 1180, price: 4720, label: "36 Inch × 8 Inch — ৳4,720 (20% discount)" },
+  { size: "54 Inch", width: "8 Inch", originalPrice: 9500, discount: 1900, price: 7600, label: "54 Inch × 8 Inch — ৳7,600 (20% discount)" },
+  { size: "70 Inch", width: "8 Inch", originalPrice: 14900, discount: 2980, price: 11920, label: "70 Inch × 8 Inch — ৳11,920 (20% discount)" },
 ];
 
 export const DELIVERY_AREAS = [

@@ -33,7 +33,7 @@ export default function BookingForm() {
     }
     setError("");
     const lines = [
-      "আসসালামু আলাইকুম, আমি LED Matrix Panel বুক করতে চাই।",
+      "আসসালামু আলাইকুম, আমি LED Matrix Panel অর্ডার করতে চাই।",
       `নাম: ${name.trim()}`,
       `মোবাইল: ${phone.trim()}`,
       `ঠিকানা: ${address.trim()}`,
@@ -102,10 +102,10 @@ export default function BookingForm() {
       ) : null}
 
       <button type="submit" className="min-h-12 w-full rounded-full bg-brand-700 px-6 text-base font-bold text-white shadow-sm transition hover:bg-brand-800">
-        WhatsApp-এ বুকিং কনফার্ম করুন
+        WhatsApp-এ অর্ডার কনফার্ম করুন
       </button>
       <p className="text-center text-xs text-ink-500">
-        বাটনে চাপলে আপনার তথ্যসহ WhatsApp চ্যাট খুলবে — পাঠালেই বুকিং হয়ে যাবে।
+        বাটনে চাপলে আপনার তথ্যসহ WhatsApp চ্যাট খুলবে — পাঠালেই অর্ডার হয়ে যাবে।
       </p>
     </form>
   );
@@ -119,7 +119,7 @@ export function StickyBookBar() {
           কল করুন
         </a>
         <a href="#book" className="flex min-h-11 flex-1 items-center justify-center rounded-full bg-brand-700 px-4 text-sm font-bold text-white">
-          এখনই বুক করুন
+          Order Now — এখনই অর্ডার করুন
         </a>
       </div>
     </div>

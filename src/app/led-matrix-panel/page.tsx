@@ -8,7 +8,7 @@ import { SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
 export const metadata: Metadata = {
   title: "LED Matrix Panel — বুকিং চলছে",
   description:
-    "Programmable LED Matrix Panel for shop advertising — change offers and messages anytime from a mobile app. 5 sizes from ৳2,500. Current stock finished; book now for the next batch, cash on delivery.",
+    "Programmable LED Matrix Panel for shop advertising — change offers and messages anytime from a mobile app. 5 sizes available with 20% discount, from ৳2,000. Current stock finished; book now for the next batch, cash on delivery.",
   alternates: { canonical: "/led-matrix-panel" },
 };
 
@@ -59,7 +59,7 @@ export default function LedMatrixPanelLanding() {
 
       {/* Announcement bar */}
       <div className="bg-brand-700 px-4 py-1.5 text-center text-xs text-white">
-        সারা দেশে ক্যাশ অন ডেলিভারি · বর্তমান স্টক শেষ — পরের ব্যাচের বুকিং চলছে
+        5 Sizes Available · 20% Discount · Order Now — BGD26 · সারা দেশে ক্যাশ অন ডেলিভারি
       </div>
 
       {/* Minimal header: logo + call only */}
@@ -85,7 +85,7 @@ export default function LedMatrixPanelLanding() {
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2 lg:py-14">
           <div className="text-center lg:text-left">
             <p className="inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-300 ring-1 ring-amber-300/40">
-              Stock শেষ · Next batch booking open
+              5 Sizes Available · 20% Discount
             </p>
             <h1 className="mt-4 bg-gradient-to-r from-emerald-300 via-sky-300 to-fuchsia-300 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl">
               LED Matrix Panel
@@ -95,7 +95,8 @@ export default function LedMatrixPanelLanding() {
               প্রতিদিন নতুন প্রচারণা। মোবাইল অ্যাপ দিয়ে লেখা বদলান যেকোনো সময়।
             </p>
             <p className="mt-5 text-2xl font-extrabold text-white">
-              {taka(PANEL_SIZES[0].price)} <span className="text-sm font-medium text-slate-400">থেকে শুরু · ৫টি সাইজ</span>
+              <span className="mr-2 text-base font-medium text-slate-400 line-through">{taka(PANEL_SIZES[0].originalPrice)}</span>
+              {taka(PANEL_SIZES[0].price)} <span className="text-sm font-medium text-amber-300">থেকে শুরু · 20% Discount · ৫টি সাইজ</span>
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
               <a href="#book" className="inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-7 text-base font-bold text-white shadow-lg shadow-emerald-500/30 hover:from-emerald-400 hover:to-teal-400">
@@ -131,6 +132,31 @@ export default function LedMatrixPanelLanding() {
       </section>
 
       <main className="mx-auto w-full max-w-6xl space-y-12 px-4 py-10 sm:px-6">
+        {/* Ad video */}
+        <section className="overflow-hidden rounded-3xl bg-slate-950 text-center ring-1 ring-slate-800">
+          <div className="px-5 pt-6">
+            <h2 className="text-2xl font-extrabold text-white">5 Sizes Available</h2>
+            <p className="mt-1 text-base font-bold text-amber-300">20% Discount — Order Now</p>
+            <p className="mt-1 text-sm text-slate-300">BGD26 · shop.bgd26.com</p>
+          </div>
+          <video
+            src="/bgd26-led-ad.mp4"
+            poster="/led-matrix-panel.jpg"
+            controls
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="mt-5 aspect-video w-full bg-black object-cover"
+          />
+          <div className="px-5 py-5">
+            <a href="#book" className="inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-8 text-base font-bold text-white shadow-lg shadow-emerald-500/30 hover:from-emerald-400 hover:to-teal-400">
+              Order Now — BGD26
+            </a>
+          </div>
+        </section>
+
         {/* Stock notice */}
         <section className="rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 px-5 py-6 text-center ring-1 ring-amber-200 sm:px-8">
           <h2 className="text-xl font-bold text-amber-900">বর্তমান স্টক শেষ</h2>
@@ -177,23 +203,25 @@ export default function LedMatrixPanelLanding() {
 
         {/* Sizes */}
         <section>
-          <h2 className="text-center text-xl font-bold text-ink-900">সব সাইজ ও দাম</h2>
-          <p className="mt-2 text-center text-sm text-ink-500">মোট ৫টি সাইজ আসছে পরের ব্যাচে — জায়গা অনুযায়ী পছন্দের সাইজ বুক করুন।</p>
+          <h2 className="text-center text-xl font-bold text-ink-900">5 Sizes Available — সব সাইজ ও দাম</h2>
+          <p className="mt-2 text-center text-sm text-ink-500">প্রতিটি সাইজে 20% Discount — Original Price থেকে Discount Amount বাদ দিয়ে Discount Price দেওয়া হলো।</p>
           <div className="mx-auto mt-5 max-w-2xl overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-            <table className="w-full text-sm">
+            <table className="w-full text-xs sm:text-sm">
               <thead>
                 <tr className="bg-brand-700 text-left text-white">
-                  <th className="px-4 py-2.5 font-semibold">সাইজ (দৈর্ঘ্য)</th>
-                  <th className="px-4 py-2.5 font-semibold">প্রস্থ</th>
-                  <th className="px-4 py-2.5 font-semibold">মূল্য</th>
+                  <th className="px-3 py-2.5 font-semibold sm:px-4">Size</th>
+                  <th className="px-3 py-2.5 font-semibold sm:px-4">Original Price</th>
+                  <th className="px-3 py-2.5 font-semibold sm:px-4">Discount</th>
+                  <th className="px-3 py-2.5 font-semibold sm:px-4">Price</th>
                 </tr>
               </thead>
               <tbody className="text-ink-600">
                 {PANEL_SIZES.map((s, i) => (
                   <tr key={s.size} className={"border-t border-slate-200 " + (i % 2 === 1 ? "bg-slate-50" : "bg-white")}>
-                    <td className="px-4 py-2.5 font-semibold text-ink-900">{s.size}</td>
-                    <td className="px-4 py-2.5">{s.width}</td>
-                    <td className="px-4 py-2.5 font-bold text-brand-700">{taka(s.price)}</td>
+                    <td className="px-3 py-2.5 font-semibold text-ink-900 sm:px-4">{s.size} × {s.width}</td>
+                    <td className="px-3 py-2.5 line-through sm:px-4">{taka(s.originalPrice)}</td>
+                    <td className="px-3 py-2.5 font-semibold text-rose-600 sm:px-4">-20% ({taka(s.discount)})</td>
+                    <td className="px-3 py-2.5 font-bold text-brand-700 sm:px-4">{taka(s.price)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -233,7 +261,7 @@ export default function LedMatrixPanelLanding() {
           <h2 className="text-2xl font-bold">ব্যাচের স্টক সীমিত — আগে বুক করলে আগে পাবেন</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-white/85">কল করুন অথবা ফর্মে বুক করে রাখুন। স্টক এলেই সবার আগে আপনার কাছে খবর যাবে।</p>
           <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="#book" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 text-base font-bold text-brand-800 shadow-lg sm:w-auto">এখনই বুক করুন</a>
+            <a href="#book" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 text-base font-bold text-brand-800 shadow-lg sm:w-auto">Order Now — এখনই বুক করুন</a>
             <a href="tel:+8801859180732" className="inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-base font-semibold text-white ring-1 ring-white/70 hover:bg-white/10 sm:w-auto">কল করুন</a>
           </div>
         </section>

@@ -6,9 +6,9 @@ import { PANEL_SIZES, taka } from "./sizes";
 import { SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
 
 export const metadata: Metadata = {
-  title: "LED Matrix Panel — বুকিং চলছে",
+  title: "LED Matrix Panel — Stock Available, Order Now",
   description:
-    "Programmable LED Matrix Panel for shop advertising — change offers and messages anytime from a mobile app. 5 sizes available with 20% discount, from ৳2,000. Current stock finished; book now for the next batch, cash on delivery.",
+    "Programmable LED Matrix Panel for shop advertising — change offers and messages anytime from a mobile app. 5 sizes available with 20% discount, from ৳2,000. Stock available — order now, cash on delivery.",
   alternates: { canonical: "/led-matrix-panel" },
 };
 
@@ -28,12 +28,12 @@ const TICKER_COLORS = ["text-emerald-400", "text-sky-400", "text-fuchsia-400", "
 
 const FAQS = [
   {
-    q: "স্টক কবে আসবে?",
-    a: "পরের ব্যাচ শীঘ্রই আসছে। নির্দিষ্ট তারিখ এখনই বলা যাচ্ছে না — তবে বুক করে রাখলে স্টক এলেই সবার আগে আপনাকে কল করে জানানো হবে।",
+    q: "স্টক আছে কি?",
+    a: "হ্যাঁ, স্টক available আছে। এখনই অর্ডার করুন — ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিন।",
   },
   {
-    q: "বুক করতে কি অগ্রিম টাকা লাগবে?",
-    a: "না। বুকিং সম্পূর্ণ ফ্রি। পণ্য হাতে পেয়ে ক্যাশ অন ডেলিভারিতে মূল্য পরিশোধ করবেন।",
+    q: "অর্ডার করতে কি অগ্রিম টাকা লাগবে?",
+    a: "না। অর্ডার করতে অগ্রিম টাকা লাগবে না। পণ্য হাতে পেয়ে ক্যাশ অন ডেলিভারিতে মূল্য পরিশোধ করবেন।",
   },
   {
     q: "ডেলিভারি চার্জ কত?",
@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "প্যানেলে কি বাংলা লেখা দেখানো যাবে?",
-    a: "অ্যাপ থেকে নিজের পছন্দমতো text, emoji আর animation দেওয়া যায়। কোনো কিছু নিয়ে সন্দেহ থাকলে বুকিংয়ের সময় WhatsApp-এ জিজ্ঞেস করে নিন।",
+    a: "অ্যাপ থেকে নিজের পছন্দমতো text, emoji আর animation দেওয়া যায়। কোনো কিছু নিয়ে সন্দেহ থাকলে অর্ডারের সময় WhatsApp-এ জিজ্ঞেস করে নিন।",
   },
   {
     q: "পণ্যে সমস্যা থাকলে কী হবে?",
@@ -100,7 +100,7 @@ export default function LedMatrixPanelLanding() {
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
               <a href="#book" className="inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-7 text-base font-bold text-white shadow-lg shadow-emerald-500/30 hover:from-emerald-400 hover:to-teal-400">
-                এখনই বুক করুন
+                Order Now — এখনই অর্ডার করুন
               </a>
               <a href={SHOP_WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center justify-center rounded-full px-7 text-base font-semibold text-white ring-1 ring-white/40 hover:bg-white/10">
                 WhatsApp-এ জিজ্ঞেস করুন
@@ -159,10 +159,9 @@ export default function LedMatrixPanelLanding() {
 
         {/* Stock notice */}
         <section className="rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 px-5 py-6 text-center ring-1 ring-amber-200 sm:px-8">
-          <h2 className="text-xl font-bold text-amber-900">বর্তমান স্টক শেষ</h2>
+          <h2 className="text-xl font-bold text-amber-900">Stock Available — স্টক আছে</h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-amber-900">
-            Present stock is finished. পরের ব্যাচের স্টক সীমিত — যারা আগে বুক করবেন, তারাই আগে
-            পাবেন। নিচের ফর্মে বুক করে রাখুন, স্টক এলেই আমরা কল করব।
+            Stock available now. ৫টি সাইজেই 20% discount চলছে — এখনই অর্ডার করুন, ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিন।
           </p>
         </section>
 
@@ -231,14 +230,14 @@ export default function LedMatrixPanelLanding() {
 
         {/* Booking form */}
         <section id="book" className="mx-auto max-w-2xl scroll-mt-6 rounded-3xl bg-white px-5 py-6 shadow-xl ring-2 ring-brand-600 sm:px-8">
-          <h2 className="text-center text-xl font-bold text-ink-900">পরের ব্যাচের জন্য বুক করুন</h2>
-          <p className="mt-1 text-center text-sm text-ink-500">ফর্মটি পূরণ করুন — বুকিং সম্পূর্ণ ফ্রি, অগ্রিম টাকা লাগবে না।</p>
+          <h2 className="text-center text-xl font-bold text-ink-900">এখনই অর্ডার করুন</h2>
+          <p className="mt-1 text-center text-sm text-ink-500">ফর্মটি পূরণ করুন — স্টক available আছে, অগ্রিম টাকা লাগবে না।</p>
           <div className="mt-5">
             <BookingForm />
           </div>
           <ol className="mt-6 space-y-2 border-t border-slate-100 pt-4 text-sm text-ink-600">
-            <li><strong className="font-semibold text-ink-900">১. বুক করুন —</strong> ফর্ম পূরণ করে WhatsApp-এ পাঠালেই বুকিং নোট হয়ে যাবে।</li>
-            <li><strong className="font-semibold text-ink-900">২. কনফার্ম কল —</strong> স্টক এলেই আমরা ফোন করে বুকিং কনফার্ম করব।</li>
+            <li><strong className="font-semibold text-ink-900">১. অর্ডার করুন —</strong> ফর্ম পূরণ করে WhatsApp-এ পাঠালেই অর্ডার নোট হয়ে যাবে।</li>
+            <li><strong className="font-semibold text-ink-900">২. কনফার্ম কল —</strong> আমরা ফোন করে অর্ডার কনফার্ম করব।</li>
             <li><strong className="font-semibold text-ink-900">৩. ক্যাশ অন ডেলিভারি —</strong> পণ্য হাতে পেয়ে টাকা দিন, ডেলিভারির সময় চেক করে নিন।</li>
           </ol>
         </section>
@@ -258,10 +257,10 @@ export default function LedMatrixPanelLanding() {
 
         {/* Final CTA */}
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-800 via-brand-700 to-teal-600 px-5 py-8 text-center text-white sm:px-8">
-          <h2 className="text-2xl font-bold">ব্যাচের স্টক সীমিত — আগে বুক করলে আগে পাবেন</h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-white/85">কল করুন অথবা ফর্মে বুক করে রাখুন। স্টক এলেই সবার আগে আপনার কাছে খবর যাবে।</p>
+          <h2 className="text-2xl font-bold">Stock Available — এখনই অর্ডার করুন</h2>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-white/85">কল করুন অথবা ফর্মে অর্ডার করুন। 20% discount-এ এখনই অর্ডার করুন।</p>
           <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="#book" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 text-base font-bold text-brand-800 shadow-lg sm:w-auto">Order Now — এখনই বুক করুন</a>
+            <a href="#book" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 text-base font-bold text-brand-800 shadow-lg sm:w-auto">Order Now — এখনই অর্ডার করুন</a>
             <a href="tel:+8801859180732" className="inline-flex min-h-12 w-full items-center justify-center rounded-full px-6 text-base font-semibold text-white ring-1 ring-white/70 hover:bg-white/10 sm:w-auto">কল করুন</a>
           </div>
         </section>

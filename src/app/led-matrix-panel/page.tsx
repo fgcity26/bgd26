@@ -6,9 +6,9 @@ import { PANEL_SIZES, taka } from "./sizes";
 import { SHOP_WHATSAPP_LINK } from "@/lib/storefront/contact";
 
 export const metadata: Metadata = {
-  title: "LED Matrix Panel — Stock Available, Order Now",
+  title: "LED Matrix Panel — STOCK LIMITED, Order Now",
   description:
-    "Programmable LED Matrix Panel for shop advertising — change offers and messages anytime from a mobile app. 5 sizes available with 20% discount, from ৳2,000. Stock available — order now, cash on delivery.",
+    "Programmable LED Matrix Panel for shop advertising — change offers and messages anytime from a mobile app. 5 sizes available with 20% discount, from ৳2,000. STOCK LIMITED — order now, cash on delivery.",
   alternates: { canonical: "/led-matrix-panel" },
 };
 
@@ -30,7 +30,7 @@ const TICKER_COLORS = ["text-emerald-400", "text-sky-400", "text-fuchsia-400", "
 const FAQS = [
   {
     q: "স্টক আছে কি?",
-    a: "হ্যাঁ, স্টক available আছে। এখনই অর্ডার করুন — ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিন।",
+    a: "হ্যাঁ, STOCK LIMITED — স্টক সীমিত। এখনই অর্ডার করুন — ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিন।",
   },
   {
     q: "অর্ডার করতে কি অগ্রিম টাকা লাগবে?",
@@ -60,7 +60,7 @@ export default function LedMatrixPanelLanding() {
 
       {/* Announcement bar */}
       <div className="bg-brand-700 px-4 py-1.5 text-center text-xs text-white">
-        🎉 Good News! Good News! Good News! · 5 Sizes Available · 20% Discount · Order Now — BGD26
+        🎉 Good News! Good News! Good News! · 5 Sizes Available · 20% Discount · STOCK LIMITED · Order Now — BGD26
       </div>
 
       {/* Minimal header: logo + call only */}
@@ -89,7 +89,7 @@ export default function LedMatrixPanelLanding() {
               🎉 Good News! Good News! Good News!
             </p>
             <p className="mt-4 inline-block rounded-full bg-amber-400/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-amber-300 ring-1 ring-amber-300/40">
-              5 Sizes Available · 20% Discount · Stock Available
+              5 Sizes Available · 20% Discount · STOCK LIMITED
             </p>
             <h1 className="mt-4 bg-gradient-to-r from-emerald-300 via-sky-300 to-fuchsia-300 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-5xl">
               LED Matrix Panel
@@ -189,9 +189,9 @@ export default function LedMatrixPanelLanding() {
 
         {/* Stock notice */}
         <section className="rounded-3xl bg-gradient-to-r from-amber-50 to-orange-50 px-5 py-6 text-center ring-1 ring-amber-200 sm:px-8">
-          <h2 className="text-xl font-bold text-amber-900">Stock Available — স্টক আছে</h2>
+          <h2 className="text-xl font-bold text-amber-900">STOCK LIMITED — স্টক সীমিত, এখনই অর্ডার করুন</h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-amber-900">
-            Stock available now. ৫টি সাইজেই 20% discount চলছে — এখনই অর্ডার করুন, ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিন।
+            Stock limited. ৫টি সাইজেই 20% discount চলছে — এখনই অর্ডার করুন, ক্যাশ অন ডেলিভারিতে পণ্য হাতে পেয়ে টাকা দিন।
           </p>
         </section>
 
@@ -261,7 +261,7 @@ export default function LedMatrixPanelLanding() {
         {/* Booking form */}
         <section id="book" className="mx-auto max-w-2xl scroll-mt-6 rounded-3xl bg-white px-5 py-6 shadow-xl ring-2 ring-brand-600 sm:px-8">
           <h2 className="text-center text-xl font-bold text-ink-900">এখনই অর্ডার করুন</h2>
-          <p className="mt-1 text-center text-sm text-ink-500">ফর্মটি পূরণ করুন — স্টক available আছে, অগ্রিম টাকা লাগবে না।</p>
+          <p className="mt-1 text-center text-sm text-ink-500">ফর্মটি পূরণ করুন — স্টক সীমিত, অগ্রিম টাকা লাগবে না।</p>
           <div className="mt-5">
             <BookingForm />
           </div>
@@ -287,7 +287,7 @@ export default function LedMatrixPanelLanding() {
 
         {/* Final CTA */}
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-800 via-brand-700 to-teal-600 px-5 py-8 text-center text-white sm:px-8">
-          <h2 className="text-2xl font-bold">Stock Available — এখনই অর্ডার করুন</h2>
+          <h2 className="text-2xl font-bold">STOCK LIMITED — এখনই অর্ডার করুন</h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-white/85">কল করুন অথবা ফর্মে অর্ডার করুন। 20% discount-এ এখনই অর্ডার করুন।</p>
           <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="#book" className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-white px-6 text-base font-bold text-brand-800 shadow-lg sm:w-auto">Order Now — এখনই অর্ডার করুন</a>

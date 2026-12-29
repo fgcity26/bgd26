@@ -18,6 +18,7 @@ const FEATURES = [
   { title: "নিজের পছন্দমতো Text", body: "SALE, DISCOUNT, NEW ARRIVAL, SPECIAL OFFER — প্রতিদিন নতুন মেসেজ সাজান নিজের মতো করে।", tint: "bg-sky-50 ring-sky-200", dot: "bg-sky-500" },
   { title: "৫টি ভিন্ন সাইজ", body: "ছোট কাউন্টার থেকে বড় শোরুম — দোকানের জায়গা অনুযায়ী সাইজ বেছে নিন।", tint: "bg-amber-50 ring-amber-200", dot: "bg-amber-500" },
   { title: "Remote Control সঙ্গে", body: "অ্যাপ ছাড়াও রিমোট দিয়ে দূর থেকে ডিসপ্লে বদলানো যায়।", tint: "bg-violet-50 ring-violet-200", dot: "bg-violet-500" },
+  { title: "Digital Watch — Clock ও Date", body: "শুধু বিজ্ঞাপন নয় — Digital Watch হিসেবেও ব্যবহার করুন। Clock মোডে সময় আর Date মোডে তারিখ ও বার জ্বলজ্বল করে দেখাবে দোকান, অফিস বা বাসায়।", tint: "bg-cyan-50 ring-cyan-200", dot: "bg-cyan-500" },
   { title: "Flexible ও USB Power", body: "বাঁকানো যায় এমন পাতলা প্যানেল, চলে USB পাওয়ারে — লাগানো সহজ, ঝামেলা নেই।", tint: "bg-rose-50 ring-rose-200", dot: "bg-rose-500" },
 ];
 
@@ -157,6 +158,32 @@ export default function LedMatrixPanelLanding() {
             <a href="#book" className="inline-flex min-h-12 items-center justify-center rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-8 text-base font-bold text-white shadow-lg shadow-emerald-500/30 hover:from-emerald-400 hover:to-teal-400">
               Order Now — BGD26
             </a>
+          </div>
+        </section>
+
+        {/* Real shop use — digital watch */}
+        <section className="overflow-hidden rounded-3xl bg-slate-950 text-center ring-1 ring-slate-800">
+          <div className="px-5 pt-6">
+            <h2 className="text-2xl font-extrabold text-white">দোকানে আসল ব্যবহার দেখুন</h2>
+            <p className="mt-1 text-base font-bold text-amber-300">Digital Watch হিসেবেও ব্যবহার করা যায় — Clock ও Date</p>
+            <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-300">ভিডিওতে দেখুন: দোকানের উপরে চলমান রঙিন লেখায় প্রচারণা, আর ভেতরে প্যানেলে Digital Watch-এর মতো সময়, তারিখ ও বার। একই প্যানেল — বিজ্ঞাপনও, ঘড়িও।</p>
+          </div>
+          <video
+            src="/bgd26-led-digital-watch.mp4"
+            poster="/bgd26-led-digital-watch-poster.jpg"
+            controls
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="mt-5 aspect-video w-full bg-black object-cover"
+          />
+          <div className="flex flex-wrap justify-center gap-2 px-5 py-5">
+            <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-200 ring-1 ring-white/15">✓ চলমান বিজ্ঞাপন</span>
+            <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-200 ring-1 ring-white/15">✓ Digital Watch — সময়</span>
+            <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-200 ring-1 ring-white/15">✓ Date ও বার</span>
+            <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-slate-200 ring-1 ring-white/15">✓ মোবাইল অ্যাপে বদলান</span>
           </div>
         </section>
 

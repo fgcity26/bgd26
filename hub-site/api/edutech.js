@@ -25,6 +25,8 @@ const BOOKS = {
   'wordpower-answer': { file: 'edutech/books/wordpower-answer.pdf', name: 'Word-Power-Answer-Key.pdf' },
   'dropshipping-bn': { file: 'edutech/books/dropshipping-bn.pdf', name: 'Dropshipping-Guide-Bangla.pdf' },
   'dropshipping-en': { file: 'edutech/books/dropshipping-en.pdf', name: 'Dropshipping-Guide-English.pdf' },
+  'academic-word-power': { file: 'edutech/books/academic-word-power.pdf', name: 'Academic-Word-Power.pdf' },
+  'academic-word-power-answer': { file: 'edutech/books/academic-word-power-answer.pdf', name: 'Academic-Word-Power-Answer-Book.pdf' },
 };
 const DATA = 'edutech/allowed.json';
 

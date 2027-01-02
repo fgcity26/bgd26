@@ -27,6 +27,20 @@ const BOOKS = {
   'dropshipping-en': { file: 'edutech/books/dropshipping-en.pdf', name: 'Dropshipping-Guide-English.pdf' },
   'academic-word-power': { file: 'edutech/books/academic-word-power.pdf', name: 'Academic-Word-Power.pdf' },
   'academic-word-power-answer': { file: 'edutech/books/academic-word-power-answer.pdf', name: 'Academic-Word-Power-Answer-Book.pdf' },
+  'olympiad-beginners': { file: 'edutech/books/olympiad-beginners.pdf', name: 'English-Olympiad-Beginners-Practice-Book.pdf' },
+  'olympiad-beginners-answer': { file: 'edutech/books/olympiad-beginners-answer.pdf', name: 'English-Olympiad-Beginners-Answer-Key.pdf' },
+  'olympiad-kids': { file: 'edutech/books/olympiad-kids.pdf', name: 'English-Olympiad-Kids-Practice-Book.pdf' },
+  'olympiad-kids-answer': { file: 'edutech/books/olympiad-kids-answer.pdf', name: 'English-Olympiad-Kids-Answer-Key.pdf' },
+  'olympiad-small-starts': { file: 'edutech/books/olympiad-small-starts.pdf', name: 'English-Olympiad-Small-Starts-Practice-Book.pdf' },
+  'olympiad-small-starts-answer': { file: 'edutech/books/olympiad-small-starts-answer.pdf', name: 'English-Olympiad-Small-Starts-Answer-Key.pdf' },
+  'olympiad-juniors': { file: 'edutech/books/olympiad-juniors.pdf', name: 'English-Olympiad-Juniors-Practice-Book.pdf' },
+  'olympiad-juniors-answer': { file: 'edutech/books/olympiad-juniors-answer.pdf', name: 'English-Olympiad-Juniors-Answer-Key.pdf' },
+  'olympiad-high-flyers': { file: 'edutech/books/olympiad-high-flyers.pdf', name: 'English-Olympiad-High-Flyers-Practice-Book.pdf' },
+  'olympiad-high-flyers-answer': { file: 'edutech/books/olympiad-high-flyers-answer.pdf', name: 'English-Olympiad-High-Flyers-Answer-Key.pdf' },
+  'olympiad-trailblazers': { file: 'edutech/books/olympiad-trailblazers.pdf', name: 'English-Olympiad-Trailblazers-Practice-Book.pdf' },
+  'olympiad-trailblazers-answer': { file: 'edutech/books/olympiad-trailblazers-answer.pdf', name: 'English-Olympiad-Trailblazers-Answer-Key.pdf' },
+  'olympiad-seniors': { file: 'edutech/books/olympiad-seniors.pdf', name: 'English-Olympiad-Seniors-Practice-Book.pdf' },
+  'olympiad-seniors-answer': { file: 'edutech/books/olympiad-seniors-answer.pdf', name: 'English-Olympiad-Seniors-Answer-Key.pdf' },
 };
 const DATA = 'edutech/allowed.json';
 
